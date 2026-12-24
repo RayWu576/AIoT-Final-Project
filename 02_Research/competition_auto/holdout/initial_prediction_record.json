@@ -1,0 +1,47 @@
+{
+  "status": "predicted",
+  "kind": "frozen_external_clip",
+  "in_sample": false,
+  "arrival_csv_exported": false,
+  "scope": "One additional clip from the same public source. Unclassified foreground is compared against motor-vehicle crossings. No road-axis control input.",
+  "background_empty_certified": false,
+  "first_frame_policy": "Use the first frame as the fixed background even when occupied; never select another frame.",
+  "tolerance_s": 0.25,
+  "protocol_sha256": "24b31d3dd27890c9a810ec9febe9ba4ea4f038634b6e14123bcc7ed38c90a34a",
+  "protocol_frozen_utc": "2026-12-07T14:12:34Z",
+  "detector_inputs_sha256": {
+    "vision.py": "4526c4455abe206016773df18566cf3854c4e3ed38104538bff0ae89719be9bf",
+    "vision/intel_parking.json": "482b685d1d7d636ad49bc362c4e609b6ba1b2f306b3cacc84114253c76fb1cea",
+    "vision/vision_blobs.py": "5f8e09db705ea91d7d47e4a12d3bdd13504dd341eef4d74f0e57de5e120336d3",
+    "cuda_motion.py": "7afc2edf0b27ed840cbc8cbb49ee80c02eb9e34cce241e104c2d3645a4a4ab2e",
+    "vision_assets/decode.py": "f78721f3bde3a6c947df202e75e52b3f0bde6b42cd15baeb8ab4a6f8312c447c"
+  },
+  "source": "person-bicycle-car-detection.mp4",
+  "source_sha256": "452b11b7e0efbd019f1d9570d0c790e90416ad4ad29eec6003872d08443140ef",
+  "source_url": "https://github.com/intel-iot-devkit/sample-videos/blob/57978890822836f2b4743852f04f62fc511757e4/person-bicycle-car-detection.mp4",
+  "license": "CC BY 4.0",
+  "frames": 647,
+  "duration_s": 53.916667,
+  "first_pts_s": 0.0,
+  "last_pts_s": 53.8333333,
+  "source_fps": 12.00000480000192,
+  "source_frame_size": [
+    768,
+    432
+  ],
+  "normalized_frame": [
+    768,
+    432
+  ],
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3060 Ti",
+  "gpu_kernel_calls": 647,
+  "fallback_reason": null,
+  "invalid_intervals": [],
+  "elapsed_processing_seconds": 2.765669,
+  "prediction_counts": {
+    "image_up": 2
+  },
+  "predictions_sha256": "32def8b4e6547c2eb3da5d6de0af19121756ac864c6170390f8ba04a85d1c6b0",
+  "predictions_saved_utc": "2026-12-07T14:13:56.999389+00:00"
+}

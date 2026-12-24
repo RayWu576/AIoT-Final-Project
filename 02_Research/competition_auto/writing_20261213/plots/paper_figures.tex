@@ -1,0 +1,23 @@
+% Keep the folder name plots and include \usepackage{graphicx} in the preamble.
+% Copy just one figure block if the journal limits exhibits.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{plots/figures/01_cutoff.pdf}
+  \caption{Green splits that differ from the full-window policy on the same 7,296 states. Each cutoff gives the time between the last observation and the cycle boundary $T$. The vertical positions index the eight tested cutoffs. The highlighted square marks the 300~ms comparison.}
+  \label{fig:ta-cutoff}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{plots/figures/02_timing.pdf}
+  \caption{Timing projections for 256 KV260 preparation durations with a fixed observation cutoff of 10~ms. The dashed curve counts tables absent at sampling. The solid curve counts plans that miss the deadline after buffering the earlier input. The vertical difference counts recovered cases. RTL simulation checks 11 discrete launch leads, including values outside the plotted range.}
+  \label{fig:ta-timing}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{plots/figures/03_delay.pdf}
+  \caption{Mean delay per trip at the 300~ms cutoff minus that at 10~ms. Intervals use 10,000 paired bootstrap resamples of the 48 seed blocks. First arrivals are the earliest eligible detections per boundary in the final second after five quiet seconds on the same axis. Squares exclude pairs with any emergency braking warning in either run. This exclusion changes the traffic mix.}
+  \label{fig:ta-delay}
+\end{figure}
+

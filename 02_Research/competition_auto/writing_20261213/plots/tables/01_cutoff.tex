@@ -1,0 +1,22 @@
+% Requires \usepackage{booktabs} in the preamble.
+\begin{table}[t]
+\centering
+\caption{Plan disagreement with full observation at $T$ across 7,296 matched states. The last sample arrives $h$~ms before $T$.}
+\label{tab:ta-01-cutoff}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$h$ (ms) & Different plans & Share (\%) \\
+\midrule
+10 & 7 & 0.096 \\
+20 & 18 & 0.247 \\
+50 & 55 & 0.754 \\
+100 & 111 & 1.521 \\
+250 & 292 & 4.002 \\
+280 & 317 & 4.345 \\
+300 & 335 & 4.592 \\
+500 & 549 & 7.525 \\
+\bottomrule
+\end{tabular}
+\end{table}

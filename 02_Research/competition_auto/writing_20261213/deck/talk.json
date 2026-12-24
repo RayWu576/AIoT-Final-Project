@@ -1,0 +1,726 @@
+[
+  {
+    "i": 1,
+    "seconds": 30,
+    "start": "00:00",
+    "end": "00:30",
+    "text": [
+      "Internet of Things",
+      "Separating Preparation Time\nfrom Observation Cutoff\nin Fixed-Cycle Traffic Signal Control",
+      "TrafficAgent   ·   Group 13",
+      "Po Sheng Wei",
+      "Jen Kai Chen",
+      "Chi Jui Wu",
+      "7114056191",
+      "7115056001",
+      "7115056004"
+    ],
+    "zh": "固定週期號誌的配時準備與觀測截止時間",
+    "cue": "先說明開始計算和停止觀測的時間，再帶入北上車的例子。",
+    "script": "大家好，我們是第 13 組。今天的研究把固定週期號誌控制中的 2 個時間點分開。第 1 個是開始計算配時的時間，第 2 個是停止接收車流資料的時間。\n我們的系統叫做 TrafficAgent。它可以先算好 4 組配時，讓偵測器繼續觀察。即使有輛車在切換前 17 毫秒才出現，控制器仍能把它納入考量。",
+    "trans": "先從既有的號誌控制方法談起。",
+    "source": "TrafficAgent_Draft.tex, title. SUMO reference trajectory and matched measurements on the KV260.",
+    "table": null
+  },
+  {
+    "i": 2,
+    "seconds": 45,
+    "start": "00:30",
+    "end": "01:15",
+    "text": [
+      "TrafficAgent",
+      "RELATED WORK",
+      "02",
+      "Traffic sensing and the control deadline",
+      "A later sample includes more traffic but leaves less time to compute a plan",
+      "Wei et al., IntelliLight, KDD 2018. TrafficAgent uses a fixed 30 s cycle.",
+      "Adaptive traffic signals",
+      "IntelliLight uses deep reinforcement learning to choose a signal action from the observed traffic state.",
+      "Early decisions",
+      "A plan fixed before the next vehicle arrives cannot account for that detection.",
+      "Our approach",
+      "We hold the policy fixed and move the calculation earlier. The last sample selects a prepared plan."
+    ],
+    "zh": "動態配時也有計算期限",
+    "cue": "由既有研究帶到本研究的取樣時間與寫入期限。",
+    "script": "根據車流動態來調整綠燈，已經有不少實作先例。例如 IntelliLight 利用深度強化學習，從路口狀態學習如何控制號誌。這類方法要先定義觀察哪些車流資訊，以及控制器可以採取哪些動作。\n我們把焦點放在動作選定的時間。太早決定，接下來進入偵測區的車輛就影響不了配時。等到最後才開始算，控制器又可能來不及寫入。\n因此我們固定交通政策，比較不同的計算順序，觀察能保留多少末段資訊。",
+    "trans": "接著用模擬路口裡的 1 輛北上車說明。",
+    "source": "H. Wei, G. Zheng, H. Yao and Z. Li, IntelliLight: A Reinforcement Learning Approach for Intelligent Traffic Light Control, KDD 2018. https://doi.org/10.1145/3219819.3220096\nTrafficAgent_Draft.tex, Problem and design.",
+    "table": null
+  },
+  {
+    "i": 3,
+    "seconds": 60,
+    "start": "01:15",
+    "end": "02:15",
+    "text": [
+      "TrafficAgent",
+      "MOTIVATION",
+      "03",
+      "A northbound car changes the next green split",
+      "A detection 17 ms before the boundary moves 2 s of green from east–west to north–south",
+      "TrafficAgent, SUMO simulation of an arrival in the last second of the cycle",
+      "The intersection",
+      "Each 30 s cycle has 24 s of green, 4 s of yellow and 2 s of all-red time. T marks the start of the next cycle.",
+      "The late arrival",
+      "A car enters the northbound detector 80 m upstream at T − 17 ms. The left bit tracks NS traffic and the right bit tracks EW traffic.",
+      "The next green split",
+      "At T − 20 ms, code 00 gives NS 11 s and EW 13 s. At T − 10 ms, code 10 gives NS 13 s and EW 11 s."
+    ],
+    "zh": "1 輛北上車讓南北向多了 2 秒綠燈",
+    "cue": "先說明偵測值左右位元，再讀倒數 20、17 和 10 毫秒。",
+    "script": "我們用 SUMO 車流模擬軟體建立路口。每個週期 30 秒，南北向和東西向各有 2 秒黃燈和 1 秒全紅，扣掉這 6 秒，剩下 24 秒綠燈可以分配。用 T 代表下一輪開始的時刻。最後 1 秒，路口各方向都亮紅燈。\n偵測值的左邊代表南北向，右邊代表東西向。該方向在這 1 秒內偵測到至少 1 輛車就記 1，沒有就記 0。倒數 20 毫秒時是 00，南北向分到 11 秒，東西向 13 秒。\n倒數約 17 毫秒時，1 輛北上車進入停止線前 80 公尺的偵測區。倒數 10 毫秒再讀，偵測值變成 10，南北向改分到 13 秒。",
+    "trans": "接下來把這輛車放進系統架構。",
+    "source": "TrafficAgent, SUMO reference trajectory. The northbound car enters 17.04 ms before the boundary.",
+    "table": null
+  },
+  {
+    "i": 4,
+    "seconds": 75,
+    "start": "02:15",
+    "end": "03:30",
+    "text": [
+      "TrafficAgent",
+      "SYSTEM FRAMEWORK",
+      "04",
+      "TrafficAgent system framework",
+      "The processor prepares the plans and the FPGA selects one from the last observation",
+      "TrafficAgent, training records, SUMO replay and KV260 controller design",
+      "Synthetic queues",
+      "CART and 3 Double DQNs",
+      "Final bits and occupancy flags",
+      "SUMO traffic history",
+      "MicroBlaze prepares plans",
+      "FPGA selector and register",
+      "Offline training fixes the model parameters. The KV260 replays recorded SUMO inputs."
+    ],
+    "zh": "系統架構與軟硬體分工",
+    "cue": "先看上排訓練，再走下排資料路徑，最後指向右側暫存器。",
+    "script": "架構圖左上角是離線訓練。先用簡化的排隊模擬器產生車流，訓練 1 棵決策樹和 3 個 Double DQN 網路。訓練結束就固定樹的判斷條件和網路權重。板上只用這些參數做推論。\n左下角的 SUMO 用來模擬車輛在路口的移動。我們把它產生的車流紀錄存下來，送到 KV260 開發板重播。中間的 MicroBlaze 是在 FPGA 裡實作的處理器，負責讀取排隊紀錄，算出候選配時。\n右側的選擇電路接收候選表、最新的 2 個偵測位元和占用率旗標。表格備妥後，它會選定配時，把編號寫進板上的暫存器。這就是延遲量測的終點。",
+    "trans": "先看計算和偵測在時間上怎麼重疊。",
+    "source": "deck/verifyModel/provenance.json and deck/verifyModel/README.md\nlead_sweep_20261213/reference/client.c, prepare.c, steps.c and measure.sv. Board measurements stop at the local register.",
+    "table": null
+  },
+  {
+    "i": 5,
+    "seconds": 50,
+    "start": "03:30",
+    "end": "04:20",
+    "text": [
+      "TrafficAgent",
+      "TIMING",
+      "05",
+      "Sensing continues during computation",
+      "Preparation begins 300 ms before T and the detector keeps collecting data until T − 10 ms",
+      "TrafficAgent, timing illustration using the longest preparation time in 256 KV260 cases",
+      "Commit early",
+      "A decision at T − 300 ms fixes NS green at 11 s before the car arrives.",
+      "",
+      "Prepare early",
+      "The table can be ready before the last sample selects 13 s of NS green.",
+      ""
+    ],
+    "zh": "計算開始後，偵測器繼續收集車流",
+    "cue": "深綠色看備表，淺綠色看偵測。圖中採用整批最長的備表時間。",
+    "script": "圖上的 T 是週期切換點。把開始備表到切換的時間叫作 L，把最後取樣到切換的時間叫作小寫 h。取樣就是讀取當時的偵測值。\n假設在倒數 300 毫秒直接決定配時，當時是 00，這輛北上車還沒出現。換成提前備表，控制器也在倒數 300 毫秒開始算，但偵測器仍繼續工作。\n這裡用整批量到最長的 277.58 毫秒畫出備表時間。到了倒數 10 毫秒，最新的偵測值已經包含這輛車，因此能選到 10 對應的配時。",
+    "trans": "這段重疊時間就是備表可用的預算。",
+    "source": "TrafficAgent, Cycle timeline and plots/data/measured.csv. The illustration uses the longest preparation time in this batch.",
+    "table": null
+  },
+  {
+    "i": 6,
+    "seconds": 45,
+    "start": "04:20",
+    "end": "05:05",
+    "text": [
+      "TrafficAgent",
+      "TIMING",
+      "06",
+      "The controller has 290 ms to prepare the table",
+      "The available time runs from the start of preparation to the final sample",
+      "TrafficAgent, projected timing margins using KV260 preparation times for 256 states",
+      "B = L − h",
+      "The lead L includes both preparation time and the final h milliseconds before T.",
+      "The northbound example leaves 22.57 ms before sampling. The slowest case leaves 12.42 ms."
+    ],
+    "zh": "備表可用的時間是 290 毫秒",
+    "cue": "由左邊公式帶到右表，再比較 22.57 和 12.42 毫秒。",
+    "script": "如果要在取樣前就把表算好，可用時間 B 等於 L 減掉 h。開始得越早，L 越大。越接近切換才取樣，h 越小，留給最後寫入的時間也越少。\n以 L 等於 300 毫秒、h 等於 10 毫秒為例，備表有 290 毫秒。剛才路口的 4 組配時花了 267.43 毫秒，所以還有 22.57 毫秒。整批最慢的樣本也剩下 12.42 毫秒。\n這些餘裕是用實測時間代入公式算出來的。",
+    "trans": "接下來說明每組候選配時的計算方式。",
+    "source": "plots/data/trials.csv and plots/data/thresholds.csv. Timing margins use recorded durations.",
+    "table": [
+      [
+        "Symbol",
+        "Meaning",
+        "Example"
+      ],
+      [
+        "L",
+        "Start lead",
+        "300 ms"
+      ],
+      [
+        "h",
+        "Cutoff lead",
+        "10 ms"
+      ],
+      [
+        "B",
+        "Time before sampling",
+        "290 ms"
+      ]
+    ]
+  },
+  {
+    "i": 7,
+    "seconds": 70,
+    "start": "05:05",
+    "end": "06:15",
+    "text": [
+      "TrafficAgent",
+      "MODEL TRAINING",
+      "07",
+      "A decision tree proposes the initial split",
+      "The tree learns from 9 possible green durations, from 8 to 16 s in 1 s steps",
+      "TrafficAgent, decision tree training records and reconstructed detector inputs",
+      "Traffic state in NS, EW order",
+      "Training labels",
+      "For each state, the simulator tries all 9 splits and sums both queues over the next 30 s.",
+      "The split with the smallest sum becomes the label.",
+      "Fast inference",
+      "The tree uses the first 4 inputs and returns a split through a series of threshold tests."
+    ],
+    "zh": "決策樹用 4 項資料提出初步配時",
+    "cue": "左表每格都是南北在前、東西在後。指出前 2 列的變化。",
+    "script": "先看左表，格子裡前面的數字代表南北向，後面代表東西向。北上車出現後，南北向的估計排隊量從 3 變成 4，本輪有偵測到車的秒數從 6 變成 7。前 2 輪的紀錄維持原樣。\n我們先用 CART 分類決策樹做初步配時。它只讀前 2 列，共 4 個數字。南北向可以分 8 到 16 秒，每次差 1 秒，所以有 9 種選擇。東西向就用 24 秒扣掉南北向的秒數。\n訓練時，先讓簡化的排隊模擬器對每筆狀態試算這 9 種選擇。把未來 30 秒內，每秒估計的排隊量加總，選總和最小的配時當標籤。決策樹從這些標籤學到判斷條件，推論時只要逐層比較就能快速給出建議。",
+    "trans": "前 2 輪的車流紀錄則留給神經網路。",
+    "source": "TrafficAgent, timing_sensitivity/tree_grid.py, training_states and teacher_costs.\nTrafficAgent, archived policy inputs and decision tree reconstruction.",
+    "table": [
+      [
+        "Input pair",
+        "Code 00",
+        "Code 10"
+      ],
+      [
+        "Estimated queue",
+        "3, 0",
+        "4, 0"
+      ],
+      [
+        "Detection time, current",
+        "6, 9 s",
+        "7, 9 s"
+      ],
+      [
+        "1 cycle earlier",
+        "6, 6 s",
+        "6, 6 s"
+      ],
+      [
+        "2 cycles earlier",
+        "9, 8 s",
+        "9, 8 s"
+      ]
+    ]
+  },
+  {
+    "i": 8,
+    "seconds": 80,
+    "start": "06:15",
+    "end": "07:35",
+    "text": [
+      "TrafficAgent",
+      "MODEL TRAINING",
+      "08",
+      "Double DQN accounts for future queues",
+      "Each network scores 9 green durations using the current state and 2 earlier cycles",
+      "Van Hasselt, Guez and Silver, AAAI 2016. TrafficAgent, Double DQN training records",
+      "8 inputs",
+      "32 ReLU units",
+      "16 ReLU units",
+      "9 Q values",
+      "Reward per cycle",
+      "r = −(sum of both queues over 30 s) / 600",
+      "Training target",
+      "y = r + 0.90 × target Q value for the chosen action",
+      "The online network chooses the next action. The target network estimates its value.",
+      "Each of the 3 networks trained on 60,800 states. The controller uses fixed weights during inference."
+    ],
+    "zh": "Double DQN 用 3 輪車流評估後續排隊",
+    "cue": "沿著網路層次讀到 9 個分數，再說明訓練目標。",
+    "script": "決策樹的標籤只看下一輪。如果連續幾輪都有車往同個方向集中，就有理由把後續排隊也納入考量。我們選 Double DQN，因為綠燈長度已經分成 9 種離散動作，網路可以同時替它們評分。\n輸入是剛才的 8 個數字。經過 32 個和 16 個神經元的隱藏層，輸出 9 個 Q 值。Q 值越高，表示模型預期接下來幾輪的累積排隊代價越低。\n訓練時，把每輪累積排隊量取負值，再除以 600 作為回饋。公式裡的 r 就是本輪回饋。線上網路在下個狀態選出動作，目標網路替這個動作估分。把分數乘上 0.9，再加回本輪回饋，就是這次學習的目標。分開選動作和估分，可以降低過度高估的風險。",
+    "trans": "訓練完成後，我們保留 3 個獨立訓練的網路。",
+    "source": "H. van Hasselt, A. Guez and D. Silver, Deep Reinforcement Learning with Double Q-learning, AAAI 2016. https://ojs.aaai.org/index.php/AAAI/article/view/10295\nTrafficAgent, timing_sensitivity/train_grid.py and deck/verifyModel/provenance.json. Each model used 3,738 Adam updates at a learning rate of 0.001.",
+    "table": null
+  },
+  {
+    "i": 9,
+    "seconds": 70,
+    "start": "07:35",
+    "end": "08:45",
+    "text": [
+      "TrafficAgent",
+      "INFERENCE",
+      "09",
+      "The controller limits neural corrections",
+      "A local search keeps each network’s recommendation within 2 s of the tree’s proposal",
+      "TrafficAgent, fixed hybrid policy and directional demand rules",
+      "Persistent demand",
+      "If the same direction leads for 3 cycles by at least 24 detected seconds in total, the queue model compares all 9 splits.",
+      "Heavy traffic",
+      "Otherwise, the controller keeps the tree proposal under high load, for example when either queue estimate reaches 10.",
+      "Local correction",
+      "The 3 networks rank nearby splits by total Q value. The controller accepts a change only if the mean gain exceeds its standard deviation."
+    ],
+    "zh": "只有模型的評分差夠明確，才調整配時",
+    "cue": "從上往下區分持續偏流、高負載和一般車流。",
+    "script": "上板後，控制器只做推論，所有參數都固定。先看車流有沒有長時間偏向同個方向。假如連續 3 輪都是南北向比較忙，累計偵測秒數相差至少 24 秒，就直接用排隊模型試算各個配時。東西向較忙時也適用。\n如果沒有持續偏流，再檢查負載。例如有個方向的估計排隊量達到 10，就保留決策樹的結果。\n其他情況才交給 3 個網路。為了限制調整幅度，候選秒數最多偏離決策樹 2 秒。我們把 3 個網路的 Q 值加總，找出分數最高的秒數，再看它比原建議多出多少分。只有平均增益高於增益的標準差才調整。這樣可以避免某個網路的高分單獨左右決策。",
+    "trans": "把這套規則代回北上車出現後的路口狀態。",
+    "source": "TrafficAgent, frozen/submission_study/model.py, decide. The load guard also covers sustained high detection counts.\nTrafficAgent, frozen/occupancy_20261212/policy.py, directional symmetry.",
+    "table": null
+  },
+  {
+    "i": 10,
+    "seconds": 85,
+    "start": "08:45",
+    "end": "10:10",
+    "text": [
+      "TrafficAgent",
+      "INFERENCE",
+      "10",
+      "Code 10 gives north–south traffic 13 s",
+      "The controller evaluates both input orders and expresses both results as north–south green time",
+      "TrafficAgent, offline reconstruction with the fixed tree and network weights",
+      "Q gain from 9 s to 11 s",
+      "The mean gain of 0.154 exceeds the standard deviation of 0.066.",
+      "North–south first",
+      "The tree proposes 9 s. The networks select 11 s from the allowed range of 8 to 11 s.",
+      "East–west first",
+      "The policy gives EW 8 s, leaving NS 16 s.",
+      "Combined split",
+      "The mean of 11 and 16 is 13.5 s. Rounding toward 12 gives a 13 s / 11 s split."
+    ],
+    "zh": "偵測值 10 如何得到南北向 13 秒",
+    "cue": "左邊說明 Q 值差，右邊把東西向的建議換算回南北向。",
+    "script": "回到剛才的北上車。偵測值是 10，只代表南北向偵測到車，和綠燈有幾秒沒有直接關係。\n先讓南北向排在輸入最前面。決策樹建議 9 秒，最多調整 2 秒，又不能少於 8 秒，所以網路只在 8 到 11 秒之間比較。合計分數最高的是 11 秒。\n左表每列都是 11 秒的分數減去 9 秒的分數。3 個差值平均是 0.154，大於標準差 0.066，所以接受 11 秒。這些數值是模型評分差，沒有秒數單位。\n為了降低輸入順序的影響，我們對調方向再算。這次東西向得到 8 秒，換算回南北向就是 16 秒。把 11 和 16 平均得到 13.5 秒。遇到半秒就往均分的 12 秒靠近，最後南北向分到 13 秒，東西向 11 秒。",
+    "trans": "另外 3 種偵測值也用相同的程序計算。",
+    "source": "TrafficAgent, frozen model replay, code 10 in both input orders. The Q values come from offline reconstruction. The board records only the final plan and timing.",
+    "table": [
+      [
+        "Network",
+        "Q gain"
+      ],
+      [
+        "1",
+        "0.157"
+      ],
+      [
+        "2",
+        "0.234"
+      ],
+      [
+        "3",
+        "0.071"
+      ],
+      [
+        "Mean",
+        "0.154"
+      ]
+    ]
+  },
+  {
+    "i": 11,
+    "seconds": 70,
+    "start": "10:10",
+    "end": "11:20",
+    "text": [
+      "TrafficAgent",
+      "METHOD",
+      "11",
+      "TrafficAgent, candidate plans for the northbound arrival without an occupancy override",
+      "Four plans for the\nfinal second",
+      "Keep the known history",
+      "The controller retains the queue estimates and earlier detections at the start of the last second.",
+      "Vary the final 2 bits",
+      "The left bit records NS traffic. The right bit records EW traffic.",
+      "Select at the cutoff",
+      "The northbound car changes the index from 00 to 10. NS green rises from 11 to 13 s."
+    ],
+    "zh": "2 個方向的偵測結果，對應 4 組配時",
+    "cue": "逐位讀出 00、01、10、11。每列的綠燈合計都是 24 秒。",
+    "script": "這張表就是剛才說的候選表，事先把它算好的過程就叫備表。控制器保留這個路口在前 29 秒累積的資訊，以及前幾輪的車流紀錄，只改變最後 1 秒的偵測結果。\n表格左邊是偵測值。00 表示都沒偵測到車，南北向 11 秒，東西向 13 秒。01 表示只有東西向有車，南北向就分到 9 秒。10 是剛才的例子，南北向有 13 秒。11 表示都有車，這次各分 12 秒。\n要注意這張表只適用於當時的車流狀態。即使下次又讀到 10，排隊長度和先前的車流可能已經改變，控制器就要重新算表。",
+    "trans": "部分路口狀態還可以省下整張表的計算。",
+    "source": "TrafficAgent, reconstructed candidate plans for the northbound arrival. The 4 codes give 11, 9, 13 and 12 s of NS green.",
+    "table": [
+      [
+        "NS / EW",
+        "NS green",
+        "EW green"
+      ],
+      [
+        "00",
+        "11 s",
+        "13 s"
+      ],
+      [
+        "01",
+        "9 s",
+        "15 s"
+      ],
+      [
+        "10",
+        "13 s",
+        "11 s"
+      ],
+      [
+        "11",
+        "12 s",
+        "12 s"
+      ]
+    ]
+  },
+  {
+    "i": 12,
+    "seconds": 60,
+    "start": "11:20",
+    "end": "12:20",
+    "text": [
+      "TrafficAgent",
+      "COMPUTATION COST",
+      "12",
+      "Priority rules reduce table preparation",
+      "A confirmed occupancy override lets the processor skip all 4 candidate calculations",
+      "TrafficAgent, occupancy rules and candidate counts across 7,296 decisions",
+      "Occupancy threshold",
+      "A lane with a vehicle present for at least 15 s of a 30 s cycle reaches 50% occupancy.",
+      "A single qualifying direction gets 16 s of green. If both qualify, each gets 12 s.",
+      "Average work per decision",
+      "The rule skips 1,553 tables. The other 5,743 decisions require 4 candidates each.",
+      "This reduces the count from 29,184 to 22,972 candidates, or 3.15 per decision."
+    ],
+    "zh": "占用率觸發優先配時時，可以省下備表",
+    "cue": "先說 50% 門檻，再從 7,296 次決策算出平均 3.15 組。",
+    "script": "另一種判斷依據是占用率，意思是偵測區有車的時間占整個週期的比例。30 秒內累積有車 15 秒，就達到 50%。控制器也會參考前 2 輪的紀錄。\n只有南北向達標就給南北向 16 秒，東西向剩 8 秒。只有東西向達標就反過來。雙方都達標則各 12 秒。只要事先確定會用優先規則，就可以省下備表，最後仍依取樣時的旗標選擇配時。\n在 7,296 次決策裡，有 1,553 次能跳過備表，剩下 5,743 次各算 4 組，平均每次算 3.15 組。和每次都算 4 組相比，總共少算了 6,212 組，減少約 21.29%。",
+    "trans": "接著看表備好以後，板上的電路做了哪些事。",
+    "source": "plots/data/work.csv, full_scorings and skip_by_mask. The controller evaluates 22,972 candidates versus 29,184 with 4 candidates per decision.",
+    "table": null
+  },
+  {
+    "i": 13,
+    "seconds": 55,
+    "start": "12:20",
+    "end": "13:15",
+    "text": [
+      "TrafficAgent",
+      "EXPERIMENTAL SETUP",
+      "13",
+      "From CPU training to FPGA timing measurements",
+      "The KV260 FPGA contains both the MicroBlaze processor and the circuit that selects the final plan.",
+      "TrafficAgent, KV260 calibration and timer traces, SUMO 1.28.0 and separate CUDA video test",
+      "Host CPU",
+      "Intel Core Ultra 5 225",
+      "Train models and run SUMO",
+      "MicroBlaze CPU",
+      "32-bit soft processor",
+      "Prepare candidate plans",
+      "FPGA selector",
+      "Write the prepared plan",
+      "1 clock cycle (20.73 ns)",
+      "The RTX 3060 Ti generated foreground masks in a separate video test.\nThe timing experiment used SUMO traces and ran without the GPU or the KV260 Arm CPU."
+    ],
+    "zh": "實驗環境與軟硬體分工",
+    "cue": "從左到右說明主機與板上分工，再指出影片偵測和計時實驗的資料來源。",
+    "script": "左邊是主機的 CPU。我們用它訓練決策樹和 3 個 Double DQN，再用 SUMO 模擬路口，存下車流資料。\n中間和右邊都在 KV260 的 FPGA 裡。中間的 MicroBlaze 是用 FPGA 邏輯做出的 32 位元處理器，負責模型推論和備表。右邊的電路收到最新偵測值，就查表並寫入暫存器。\n板上時脈約 48.25 MHz，表格備妥後，查表和寫入只需 1 個 clock cycle，約 20.73 奈秒。\n在獨立的影片測試中，RTX 3060 Ti 把移動的區域標出來，交給 CPU 追蹤車輛。這次直接重播 SUMO 資料，計時範圍不含顯示卡和板上的 Arm 處理器。",
+    "trans": "接下來先看取樣時間對配時的影響。",
+    "source": "TrafficAgent, timing_sensitivity/train_grid.py and tree_grid.py, short_lead_20261213/micro.py and cpu/measured/metadata.json, kv_e2e_20261213/firmware/NOTES.md, rtl/measure.sv and board/calibration.csv, holdout/initial_prediction_record.json. See deck/TrafficAgent_Experiment.drawio.",
+    "table": null
+  },
+  {
+    "i": 14,
+    "seconds": 60,
+    "start": "13:15",
+    "end": "14:15",
+    "text": [
+      "TrafficAgent",
+      "EVALUATION",
+      "14",
+      "Later samples match the full observation more often",
+      "The share of decisions that differ drops from 4.592% at 300 ms to 0.096% at 10 ms",
+      "TrafficAgent, paired SUMO observations across 384 scenarios and 7,296 decisions",
+      "The benchmark uses all detections through the end of the cycle. Each scenario contributes 19 decisions.",
+      "At 300 ms, 335 plans differ from the benchmark. At 100 ms, 111 differ. At 10 ms, 7 differ.",
+      "Agreement measures sensitivity to missing data. We evaluate vehicle delay separately."
+    ],
+    "zh": "越晚取樣，配時越接近完整觀測",
+    "cue": "先看比較基準，沿著圖的倒數 300、100 和 10 毫秒讀差異。",
+    "script": "把車流記錄到週期結束，再用整段紀錄決定配時，我們稱為完整觀測。它沒有預留運算時間，適合拿來當比較基準。\n我們用 48 組隨機產生的車流，搭配 4 種需求和 2 種路口方向，得到 384 個情境。每個情境有 19 次決策，共 7,296 次。\n固定這些路口狀態，只改變最後取樣的時間。倒數 300 毫秒取樣時，有 335 次配時和完整觀測不同，約占 4.6%。延到倒數 100 毫秒，剩下 111 次。到倒數 10 毫秒，只剩 7 次。",
+    "trans": "要用上這份資料，控制器也要趕得上寫入期限。",
+    "source": "plots/data/cutoffs.csv, different_from_full and different_pct. The comparison holds detector histories fixed.",
+    "table": null
+  },
+  {
+    "i": 15,
+    "seconds": 50,
+    "start": "14:15",
+    "end": "15:05",
+    "text": [
+      "TrafficAgent",
+      "EVALUATION",
+      "15",
+      "Three methods use the same final observation",
+      "The timer runs from the final observation to the write at the local register",
+      "TrafficAgent, KV260 timing experiment with a 10 ms response deadline",
+      "If the input changes, validation requires a second calculation. The early start gives it a 10 ms head start before the final sample."
+    ],
+    "zh": "3 種方法共用相同的配時規則",
+    "cue": "從左至右說明取樣之前和之後的差別。",
+    "script": "為了比較有沒有提前備表的差別，我們把相同的車流資料交給 3 種方法。計時從最後的偵測值可讀開始，到板上的暫存器收到配時為止，期限是 10 毫秒。\n第 1 種等取樣才開始算。第 2 種在倒數 20 毫秒先算 1 組，最終的輸入相同就沿用，有變化就重算。第 3 種預先把可能的結果都準備好，取樣後只做選取。\n這裡把第 3 種方法的備表時間分開記錄，才能看清楚它把哪些工作移到取樣之前。",
+    "trans": "先看剛才那輛北上車的情況。",
+    "source": "TrafficAgent, KV260 firmware and local timing circuit. The single-plan method begins 20 ms before the cycle ends.",
+    "table": [
+      [
+        "Method",
+        "Before sampling",
+        "At the final sample",
+        "Main cost"
+      ],
+      [
+        "Direct",
+        "Retain history",
+        "Calculate a plan",
+        "Full calculation"
+      ],
+      [
+        "Validate",
+        "Calculate 1 plan",
+        "Reuse or recalculate",
+        "Possible second run"
+      ],
+      [
+        "Prepare a table",
+        "Prepare 4 plans",
+        "Select or override",
+        "Extra preparation"
+      ]
+    ]
+  },
+  {
+    "i": 16,
+    "seconds": 60,
+    "start": "15:05",
+    "end": "16:05",
+    "text": [
+      "TrafficAgent",
+      "EVALUATION",
+      "16",
+      "The late arrival forces a second calculation",
+      "All 3 methods assign 13 s to north–south traffic in the northbound example",
+      "TrafficAgent, KV260 measurements for the northbound arrival",
+      "The first calculation starts 10 ms before the sample and takes 65.92 ms. The input changes from 00 to 10 while it runs.",
+      "The table takes 267.43 ms to prepare. With the table ready, selection and writing take 1 clock cycle."
+    ],
+    "zh": "北上車進入偵測區後，先算 1 組就得重算",
+    "cue": "比較最右側的結果。先算 1 組的 2 段時間會重疊。",
+    "script": "這 3 種做法都算出南北向 13 秒，差別在於何時能寫入。第 1 列收到偵測值 10 才開始算，花了 65.53 毫秒，已經超過期限。\n第 2 列提前算的那組是依照 00，原先預計給南北向 11 秒。過了 10 毫秒，計算還沒完成，偵測值就變成 10。控制器要等原本的計算結束再重算，取樣後總共等了 121.45 毫秒。\n第 3 列事前花了 267.43 毫秒準備候選表。等到看到 10，電路選出南北向 13 秒那列，經過 1 個 clock cycle 就完成寫入。",
+    "trans": "接著把相同的比較擴大到整批資料。",
+    "source": "plots/data/trials.csv, pre_us and post_us. The preparation interval and the final response overlap for the validation method.",
+    "table": [
+      [
+        "Method",
+        "Preparation",
+        "Sample to register",
+        "10 ms deadline"
+      ],
+      [
+        "Direct",
+        "None",
+        "65.53 ms",
+        "Missed"
+      ],
+      [
+        "Validate",
+        "65.92 ms",
+        "121.45 ms",
+        "Missed"
+      ],
+      [
+        "Prepare a table",
+        "267.43 ms",
+        "1 clock cycle",
+        "Met when ready"
+      ]
+    ]
+  },
+  {
+    "i": 17,
+    "seconds": 60,
+    "start": "16:05",
+    "end": "17:05",
+    "text": [
+      "TrafficAgent",
+      "EVALUATION",
+      "17",
+      "All 256 prepared responses meet the deadline",
+      "The board releases the final input after preparation. Each response takes 1 clock cycle.",
+      "TrafficAgent, 256 paired KV260 measurements per method",
+      "The controller prepared 196 tables. Occupancy rules covered the remaining 60 observations.",
+      "Preparation took up to 277.58 ms. The 10 ms deadline applies only to the response after sampling."
+    ],
+    "zh": "準備完成後，256 筆都在 10 毫秒內寫完",
+    "cue": "先報準時和逾時筆數，再指出測試在準備完成後才送出資料。",
+    "script": "我們用相同的 256 筆車流資料，在開發板上各跑 3 種方法。對於每筆輸入，3 種做法算出的綠燈秒數都相同。\n直接計算有 109 筆準時，147 筆逾時。先算 1 組再核對，有 106 筆準時，150 筆逾時。提早 10 毫秒開始算，仍可能來不及完成原本的計算。\n第 3 列有 196 筆需要備表，另外 60 筆使用優先規則。這組測試等準備工作完成，才送出最後的偵測值，因此 256 筆的選取與寫入都只花 1 個 clock cycle。整批最長的事前準備時間是 277.58 毫秒。",
+    "trans": "直接計算會逾時的原因，可以從它實際執行的工作看出來。",
+    "source": "plots/data/measured.csv, plots/data/work.csv and plots/data/trials.csv. The test batch includes 28 changed and 228 unchanged inputs.",
+    "table": [
+      [
+        "Method",
+        "Within 10 ms",
+        "Over 10 ms",
+        "Total"
+      ],
+      [
+        "Direct",
+        "109",
+        "147",
+        "256"
+      ],
+      [
+        "Validate",
+        "106",
+        "150",
+        "256"
+      ],
+      [
+        "Prepare a table",
+        "256",
+        "0",
+        "256"
+      ]
+    ]
+  },
+  {
+    "i": 18,
+    "seconds": 55,
+    "start": "17:05",
+    "end": "18:00",
+    "text": [
+      "TrafficAgent",
+      "EVALUATION",
+      "18",
+      "All direct misses involve neural scoring",
+      "The controller finishes its other 3 decision paths within 10 ms",
+      "TrafficAgent, KV260 direct measurements grouped by the decision path reconstructed offline",
+      "The first 3 paths finish in microseconds. The neural path takes a median of 66.23 milliseconds.",
+      "Each measurement covers the complete decision path on this implementation."
+    ],
+    "zh": "逾時集中在需要神經網路評分的情況",
+    "cue": "前 3 列是微秒，最後 1 列是毫秒。只比較取樣後直接算的方法。",
+    "script": "把直接計算的 256 筆結果，按照控制器執行的工作分組。表裡列的是各組的中位數，也就是把時間排好後，位在中間的數值。\n前 3 列分別是占用率優先、持續偏流時的排隊試算，以及高負載時的決策樹。這幾組的時間都只有微秒等級。\n最後 1 列需要用 3 個網路評分，整條計算流程的中位數是 66.23 毫秒。這組 147 筆全部超過 10 毫秒。由此可見，在這個開發板實作中，最值得提早處理的是包含神經網路評分的計算。",
+    "trans": "最後回到路口，看車輛實際等了多久。",
+    "source": "plots/data/by_path.csv, direct method. Path labels come from offline replay. Time covers the full path from the final observation to the local register.",
+    "table": [
+      [
+        "Direct decision path",
+        "Cases",
+        "Median response",
+        "Over 10 ms"
+      ],
+      [
+        "Occupancy priority",
+        "60",
+        "4.48 µs",
+        "0"
+      ],
+      [
+        "Persistent demand",
+        "40",
+        "70.57 µs",
+        "0"
+      ],
+      [
+        "Tree under high load",
+        "9",
+        "19.96 µs",
+        "0"
+      ],
+      [
+        "Neural scoring",
+        "147",
+        "66.23 ms",
+        "147"
+      ]
+    ]
+  },
+  {
+    "i": 19,
+    "seconds": 75,
+    "start": "18:00",
+    "end": "19:15",
+    "text": [
+      "TrafficAgent",
+      "DISCUSSION",
+      "19",
+      "Vehicle delay varies across traffic scenarios",
+      "The northbound car waits 0 s under both plans, even though its direction gains 2 s of green",
+      "TrafficAgent, paired SUMO simulations with 174,856 vehicle trips per policy",
+      "Delay by sampling time",
+      "Across 384 traffic scenarios",
+      "118 had less delay",
+      "114 had more delay",
+      "152 had no change",
+      "Mean delay fell by 25.7 ms per trip in the simulation. The 95% confidence interval was −6.8 to +58.7 ms."
+    ],
+    "zh": "配時改變後，整體車輛延誤的變化",
+    "cue": "先看北上車的停等，再看全體平均和右側 384 個情境。",
+    "script": "回到模擬路口。南北向綠燈雖然從 11 秒增加到 13 秒，但那輛北上車在 2 次模擬裡都沒有停等。多出來的 2 秒可能讓後面的車趕得上綠燈，東西向也同時少了 2 秒，所以要把所有方向放在一起看。\n我們讓相同的車流分別使用倒數 300 毫秒和 10 毫秒取樣的配時，都假設控制器能準時寫入。把車輛停等和排隊進入路網的時間加起來，每車平均延誤從 17.862 秒降到 17.836 秒，平均差約 26 毫秒。\n384 個情境裡，118 個延誤減少，114 個增加，152 個沒有變化。如果把早取樣的延誤減去晚取樣的延誤，平均差的 95% 信賴區間從 −6.8 到 +58.7 毫秒，涵蓋 0。不同車流下，延誤有增有減。",
+    "trans": "最後回到控制器能多用到哪些車流資訊。",
+    "source": "plots/data/closed_loop.csv, network delay under both policies. Paired resampling uses the same traffic scenarios.\nTrafficAgent, matched vehicle trajectory with 0 s delay at both cutoffs.",
+    "table": [
+      [
+        "Measure",
+        "300 ms",
+        "10 ms"
+      ],
+      [
+        "NS green in the example",
+        "11 s",
+        "13 s"
+      ],
+      [
+        "Northbound car wait",
+        "0 s",
+        "0 s"
+      ],
+      [
+        "Mean delay per trip",
+        "17.862 s",
+        "17.836 s"
+      ]
+    ]
+  },
+  {
+    "i": 20,
+    "seconds": 45,
+    "start": "19:15",
+    "end": "20:00",
+    "text": [
+      "TrafficAgent",
+      "CONCLUSION AND FUTURE WORK",
+      "20",
+      "Early preparation preserves a late observation",
+      "The northbound arrival changes the next green split from 11 s / 13 s to 13 s / 11 s",
+      "TrafficAgent, paired SUMO observations and KV260 register measurements",
+      "Timing and computation",
+      "Future work",
+      "At 10 ms, 7 of 7,296 plans differ from the full observation. The controller averages 3.15 candidates per decision.",
+      "We plan to measure dynamic power and test how many intersections a single processor can serve within 10 ms.",
+      "Once the table is ready, the FPGA selects and writes the plan in 1 clock cycle."
+    ],
+    "zh": "結論與未來工作",
+    "cue": "從北上車回顧成果，再指出功耗與多路口測試的方向。",
+    "script": "那輛北上車在倒數 17 毫秒才進入偵測區。我們提前算好配時，等到倒數 10 毫秒才取樣，讓南北向綠燈從 11 秒增加到 13 秒。\n代價是每次平均要算 3.15 組配時。表格備好後，只要 1 個 clock cycle 就能選出配時並寫入暫存器。\n後續研究會比較啟用優先規則前後的動態功耗，再逐步增加路口數，測試 1 顆處理器能同時替幾個路口在 10 毫秒內完成寫入。",
+    "trans": "我的報告到這裡，謝謝大家。",
+    "source": "plots/data/cutoffs.csv, work.csv, trials.csv and measured.csv. Timing ends at the local register.",
+    "table": null
+  }
+]

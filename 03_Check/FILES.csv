@@ -1,0 +1,316 @@
+﻿相對路徑,用途,原始位置或來源,整理方式
+01_Report/Clock_edges.pdf,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/diagrams/Clock_edges.pdf,閱讀副本
+01_Report/Cycle_timeline.pdf,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/diagrams/Cycle_timeline.pdf,閱讀副本
+01_Report/README.md,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,研讀版,新增
+01_Report/Selector_datapath.pdf,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/diagrams/Selector_datapath.pdf,閱讀副本
+01_Report/TrafficAgent.drawio,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/diagrams/TrafficAgent.drawio,閱讀副本
+01_Report/TrafficAgent_Experiment.drawio,主機 CPU、RTX 3060 Ti、MicroBlaze 和 FPGA 的分工。,TrafficAgent/competition_auto/writing_20261213/deck/TrafficAgent_Experiment.drawio,閱讀副本
+01_Report/TrafficAgent_Framework.drawio,第 4 頁系統架構，離線訓練與驗證。,TrafficAgent/competition_auto/writing_20261213/deck/TrafficAgent_Framework.drawio,閱讀副本
+01_Report/TrafficAgent_Recording_10min.pdf,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/script/TrafficAgent_Recording_10min.pdf,閱讀副本
+01_Report/TrafficAgent_Slides_20min.pdf,第 13 頁是實驗環境，第 14 頁開始 Evaluation。,課堂簡報含參考文獻附錄,依投影片畫面編為 PDF
+01_Report/TrafficAgent_Studio.html,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/web/TrafficAgent_Studio.html,閱讀副本
+01_Report/TrafficAgent_Talk_20min.pdf,先看 10 分 15 秒動畫網頁或 21 頁投影片，再依頁碼追查原始資料。,TrafficAgent/competition_auto/writing_20261213/script/TrafficAgent_Talk_20min.pdf,閱讀副本
+02_Research/DATA_GUIDE.md,用 CSV 欄位核對投影片的實驗數字,研讀版,新增
+02_Research/README.md,用資料導讀查欄位與計算方式，從實驗目錄回到程式和韌體。,研讀版,新增
+02_Research/competition_auto/README.md,依序查訓練、路口、板上計時、跨情境比較與圖稿。,研讀版,新增
+02_Research/competition_auto/dqn_lab/README.md,網路前向運算、折扣係數與訓練情境。,研讀版,新增
+02_Research/competition_auto/dqn_lab/paired.py,網路前向運算、折扣係數與訓練情境。,TrafficAgent/competition_auto/dqn_lab/paired.py,原檔
+02_Research/competition_auto/dqn_lab/train.py,網路前向運算、折扣係數與訓練情境。,TrafficAgent/competition_auto/dqn_lab/train.py,原檔
+02_Research/competition_auto/holdout/README.md,第 13 頁的 RTX 3060 Ti 用途，與號誌計時分開。,研讀版,新增
+02_Research/competition_auto/holdout/initial_prediction_record.json,第 13 頁的 RTX 3060 Ti 用途，與號誌計時分開。,TrafficAgent/competition_auto/holdout/initial_prediction_record.json,原檔
+02_Research/competition_auto/kv_e2e_20261213/KV260_Pilot.pdf,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,TrafficAgent/competition_auto/kv_e2e_20261213/KV260_Pilot.pdf,原檔
+02_Research/competition_auto/kv_e2e_20261213/README.md,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/analyze.py,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,TrafficAgent/competition_auto/kv_e2e_20261213/analyze.py,移除線材識別碼
+02_Research/competition_auto/kv_e2e_20261213/board/README.md,計時封包、768 筆量測、依推論路徑分類及時脈校準。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/board/by_path.csv,計時封包、768 筆量測、依推論路徑分類及時脈校準。,TrafficAgent/competition_auto/kv_e2e_20261213/board/by_path.csv,原檔
+02_Research/competition_auto/kv_e2e_20261213/board/calibration.csv,計時封包、768 筆量測、依推論路徑分類及時脈校準。,TrafficAgent/competition_auto/kv_e2e_20261213/board/calibration.csv,原檔
+02_Research/competition_auto/kv_e2e_20261213/board/measurements.txt,計時封包、768 筆量測、依推論路徑分類及時脈校準。,TrafficAgent/competition_auto/kv_e2e_20261213/board/result.log,擷取校正與量測列
+02_Research/competition_auto/kv_e2e_20261213/board/summary.csv,計時封包、768 筆量測、依推論路徑分類及時脈校準。,TrafficAgent/competition_auto/kv_e2e_20261213/board/summary.csv,原檔
+02_Research/competition_auto/kv_e2e_20261213/board/trials.csv,計時封包、768 筆量測、依推論路徑分類及時脈校準。,TrafficAgent/competition_auto/kv_e2e_20261213/board/trials.csv,原檔
+02_Research/competition_auto/kv_e2e_20261213/build.tcl,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,TrafficAgent/competition_auto/kv_e2e_20261213/build.tcl,原檔
+02_Research/competition_auto/kv_e2e_20261213/by_path.py,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,TrafficAgent/competition_auto/kv_e2e_20261213/by_path.py,原檔
+02_Research/competition_auto/kv_e2e_20261213/data/README.md,"將 7,296 筆來源狀態對應到實際測試順序。",研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/data/cases.mem,"將 7,296 筆來源狀態對應到實際測試順序。",TrafficAgent/competition_auto/kv_e2e_20261213/data/cases.mem,原檔
+02_Research/competition_auto/kv_e2e_20261213/data/inputs.csv,"將 7,296 筆來源狀態對應到實際測試順序。",TrafficAgent/competition_auto/kv_e2e_20261213/data/inputs.csv,原檔
+02_Research/competition_auto/kv_e2e_20261213/data/order.csv,"將 7,296 筆來源狀態對應到實際測試順序。",TrafficAgent/competition_auto/kv_e2e_20261213/data/order.csv,原檔
+02_Research/competition_auto/kv_e2e_20261213/data/pack.py,"將 7,296 筆來源狀態對應到實際測試順序。",TrafficAgent/competition_auto/kv_e2e_20261213/data/pack.py,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/NOTES.md,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/NOTES.md,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/README.md,追蹤處理器如何讀資料、推論、備表。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/firmware/build.py,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/build.py,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/client.c,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/client.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/crt.S,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/crt.S,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/firmware.json,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/firmware.json,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/firmware.mem,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/firmware.mem,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/host_mock.log,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/host_mock.log,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/image_mock.log,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/image_mock.log,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/mb_check.c,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/mb_check.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/mock.c,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/mock.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/mock.py,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/mock.py,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/ram.ld,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/ram.ld,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/README.md,追蹤分段計算與推論函式。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/kernel.c,追蹤分段計算與推論函式。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/kernel.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/producer.c,追蹤分段計算與推論函式。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/producer.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/producer.h,追蹤分段計算與推論函式。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/producer.h,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/README.md,對照高占用條件、候選索引和配時。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/model/README.md,供韌體載入的完整決策樹與神經網路參數。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/model/fine_model.h,供韌體載入的完整決策樹與神經網路參數。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/ref/model/fine_model.h,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/model/fine_parameters.h,供韌體載入的完整決策樹與神經網路參數。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/ref/model/fine_parameters.h,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/occ.c,對照高占用條件、候選索引和配時。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/ref/occ.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/occ.h,對照高占用條件、候選索引和配時。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/ref/occ.h,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/ref/prepare.c,對照高占用條件、候選索引和配時。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/ref/prepare.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/src/staged.c,追蹤分段計算與推論函式。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/src/staged.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/firmware/steps.c,追蹤處理器如何讀資料、推論、備表。,TrafficAgent/competition_auto/kv_e2e_20261213/firmware/steps.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/host/README.md,讀取板上計數器和校準時脈的 Tcl 程式片段。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/host/timing.inc,讀取板上計數器和校準時脈的 Tcl 程式片段。,TrafficAgent/competition_auto/kv_e2e_20261213/host/timing.inc,原檔
+02_Research/competition_auto/kv_e2e_20261213/images/README.md,對應板測版本的位元流和探針配置，研讀時無需下載到板子。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/images/e2e.bit,對應板測版本的位元流和探針配置，研讀時無需下載到板子。,TrafficAgent/competition_auto/kv_e2e_20261213/images/e2e.bit,原檔
+02_Research/competition_auto/kv_e2e_20261213/images/e2e.ltx,對應板測版本的位元流和探針配置，研讀時無需下載到板子。,TrafficAgent/competition_auto/kv_e2e_20261213/images/e2e.ltx,原檔
+02_Research/competition_auto/kv_e2e_20261213/pilot_report.py,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,TrafficAgent/competition_auto/kv_e2e_20261213/pilot_report.py,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/README.md,查資源、時序、布線與設計檢查結果。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/reports/area.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/area.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/bus_skew.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/bus_skew.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/clocks.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/clocks.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/drc.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/drc.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/hierarchy.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/hierarchy.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/route.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/route.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/timing.rpt,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/timing.rpt,原檔
+02_Research/competition_auto/kv_e2e_20261213/reports/xsim_stdout.log,查資源、時序、布線與設計檢查結果。,TrafficAgent/competition_auto/kv_e2e_20261213/reports/xsim_stdout.log,移除本機路徑
+02_Research/competition_auto/kv_e2e_20261213/rtl/README.md,從 top.sv 看到 measure.sv，確認計時起點及寫入條件。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/rtl/engine.sv,從 top.sv 看到 measure.sv，確認計時起點及寫入條件。,TrafficAgent/competition_auto/kv_e2e_20261213/rtl/engine.sv,原檔
+02_Research/competition_auto/kv_e2e_20261213/rtl/measure.sv,從 top.sv 看到 measure.sv，確認計時起點及寫入條件。,TrafficAgent/competition_auto/kv_e2e_20261213/rtl/measure.sv,原檔
+02_Research/competition_auto/kv_e2e_20261213/rtl/top.sv,從 top.sv 看到 measure.sv，確認計時起點及寫入條件。,TrafficAgent/competition_auto/kv_e2e_20261213/rtl/top.sv,原檔
+02_Research/competition_auto/kv_e2e_20261213/sim/README.md,以模擬驗證電路行為，計時資料另見 board。,研讀版,新增
+02_Research/competition_auto/kv_e2e_20261213/sim/run.py,以模擬驗證電路行為，計時資料另見 board。,TrafficAgent/competition_auto/kv_e2e_20261213/sim/run.py,原檔
+02_Research/competition_auto/kv_e2e_20261213/sim/shim.c,以模擬驗證電路行為，計時資料另見 board。,TrafficAgent/competition_auto/kv_e2e_20261213/sim/shim.c,原檔
+02_Research/competition_auto/kv_e2e_20261213/sim/tb.sv,以模擬驗證電路行為，計時資料另見 board。,TrafficAgent/competition_auto/kv_e2e_20261213/sim/tb.sv,原檔
+02_Research/competition_auto/kv_e2e_20261213/test_analyze.py,用 256 筆相同輸入比較 3 種排程，先看 board，再讀 rtl 與 firmware。,TrafficAgent/competition_auto/kv_e2e_20261213/test_analyze.py,移除線材識別碼
+02_Research/competition_auto/lead_sweep_20261213/KV260_LeadSweep.pdf,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,output/TrafficAgent_LeadSweep_20261213/KV260_LeadSweep.pdf,原檔
+02_Research/competition_auto/lead_sweep_20261213/README.md,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/closed.py,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/closed.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/closed/README.md,配時實際回饋到 SUMO，逐組比較延誤和警告。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/closed/braking.csv,配時實際回饋到 SUMO，逐組比較延誤和警告。,TrafficAgent/competition_auto/lead_sweep_20261213/closed/braking.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/closed/runs.csv,配時實際回饋到 SUMO，逐組比較延誤和警告。,TrafficAgent/competition_auto/lead_sweep_20261213/closed/runs.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/closed/states.csv,配時實際回饋到 SUMO，逐組比較延誤和警告。,TrafficAgent/competition_auto/lead_sweep_20261213/closed/states.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/closed/targets.csv,配時實際回饋到 SUMO，逐組比較延誤和警告。,TrafficAgent/competition_auto/lead_sweep_20261213/closed/targets.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/control/README.md,同一筆車流有 8 個取樣時點及完整觀測基準。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/control/inputs.csv,同一筆車流有 8 個取樣時點及完整觀測基準。,TrafficAgent/competition_auto/lead_sweep_20261213/control/inputs.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/control/proof.csv,同一筆車流有 8 個取樣時點及完整觀測基準。,TrafficAgent/competition_auto/lead_sweep_20261213/control/proof.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/controls.py,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/controls.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/README.md,查板上配對、前次閉迴路結果與可重用的軌跡。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/data/baseline_proof.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/baseline_proof.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/calibration.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/calibration.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/cases.mem,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/cases.mem,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/inputs.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/inputs.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/order.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/order.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/prior_braking.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/prior_braking.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/prior_closed_loop.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/prior_closed_loop.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/prior_runs.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/prior_runs.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/prior_targets.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/prior_targets.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/data/trials.csv,查板上配對、前次閉迴路結果與可重用的軌跡。,TrafficAgent/competition_auto/lead_sweep_20261213/data/trials.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures.py,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/figures.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Buffered_selector.drawio,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Buffered_selector.drawio,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Buffered_selector.pdf,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Buffered_selector.pdf,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Buffered_selector.svg,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Buffered_selector.svg,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Lead_time.pdf,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Lead_time.pdf,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Lead_time.svg,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Lead_time.svg,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Plan_agreement.pdf,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Plan_agreement.pdf,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/Plan_agreement.svg,補充觀測截止、提前量與暫存式選擇器的圖。,TrafficAgent/competition_auto/lead_sweep_20261213/figures/Plan_agreement.svg,原檔
+02_Research/competition_auto/lead_sweep_20261213/figures/README.md,補充觀測截止、提前量與暫存式選擇器的圖。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/firmware_check/README.md,由指令模型核對韌體操作，硬體耗時以實測為準。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/firmware_check/firmware.mem,由指令模型核對韌體操作，硬體耗時以實測為準。,TrafficAgent/competition_auto/lead_sweep_20261213/firmware_check/firmware.mem,原檔
+02_Research/competition_auto/lead_sweep_20261213/firmware_check/mb_check.c,由指令模型核對韌體操作，硬體耗時以實測為準。,TrafficAgent/competition_auto/lead_sweep_20261213/firmware_check/mb_check.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/firmware_check/mock.c,由指令模型核對韌體操作，硬體耗時以實測為準。,TrafficAgent/competition_auto/lead_sweep_20261213/firmware_check/mock.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/firmware_check/run.py,由指令模型核對韌體操作，硬體耗時以實測為準。,TrafficAgent/competition_auto/lead_sweep_20261213/firmware_check/run.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/goal.json,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/goal.json,原檔
+02_Research/competition_auto/lead_sweep_20261213/paired.py,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/paired.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/reference/README.md,交叉核對韌體與電路實作。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/reference/client.c,交叉核對韌體與電路實作。,TrafficAgent/competition_auto/lead_sweep_20261213/reference/client.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/reference/kernel.c,交叉核對韌體與電路實作。,TrafficAgent/competition_auto/lead_sweep_20261213/reference/kernel.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/reference/measure.sv,交叉核對韌體與電路實作。,TrafficAgent/competition_auto/lead_sweep_20261213/reference/measure.sv,原檔
+02_Research/competition_auto/lead_sweep_20261213/reference/occ.c,交叉核對韌體與電路實作。,TrafficAgent/competition_auto/lead_sweep_20261213/reference/occ.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/reference/prepare.c,交叉核對韌體與電路實作。,TrafficAgent/competition_auto/lead_sweep_20261213/reference/prepare.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/reference/steps.c,交叉核對韌體與電路實作。,TrafficAgent/competition_auto/lead_sweep_20261213/reference/steps.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/report.py,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/report.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/README.md,優先讀 cutoffs、work、measured 和 closed_loop。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/results/closed_loop.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/closed_loop.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/cutoffs.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/firmware.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/firmware.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/measured.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/measured.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/paired_seed.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/paired_seed.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/sensitivity.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/sensitivity.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/sweep.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/sweep.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/thresholds.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/thresholds.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/verified.json,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/verified.json,原檔
+02_Research/competition_auto/lead_sweep_20261213/results/work.csv,優先讀 cutoffs、work、measured 和 closed_loop。,TrafficAgent/competition_auto/lead_sweep_20261213/results/work.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/README.md,以不同到達時點檢查先收到的資料能否暫存。,研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/rtl/README.source.md,以不同到達時點檢查先收到的資料能否暫存。,TrafficAgent/competition_auto/lead_sweep_20261213/rtl/README.md,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/elastic_selector.sv,以不同到達時點檢查先收到的資料能否暫存。,TrafficAgent/competition_auto/lead_sweep_20261213/rtl/elastic_selector.sv,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/evidence/README.md,"11 個提前量，各 256 筆，共 2,816 筆選取重播。",研讀版,新增
+02_Research/competition_auto/lead_sweep_20261213/rtl/evidence/events.mem,"11 個提前量，各 256 筆，共 2,816 筆選取重播。",TrafficAgent/competition_auto/lead_sweep_20261213/rtl/evidence/events.mem,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/evidence/rtl_events.csv,"11 個提前量，各 256 筆，共 2,816 筆選取重播。",TrafficAgent/competition_auto/lead_sweep_20261213/rtl/evidence/rtl_events.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/evidence/rtl_summary.csv,"11 個提前量，各 256 筆，共 2,816 筆選取重播。",TrafficAgent/competition_auto/lead_sweep_20261213/rtl/evidence/rtl_summary.csv,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/evidence/xsim_stdout.log,"11 個提前量，各 256 筆，共 2,816 筆選取重播。",TrafficAgent/competition_auto/lead_sweep_20261213/rtl/evidence/xsim_stdout.log,移除本機路徑
+02_Research/competition_auto/lead_sweep_20261213/rtl/run.py,以不同到達時點檢查先收到的資料能否暫存。,TrafficAgent/competition_auto/lead_sweep_20261213/rtl/run.py,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/shim.c,以不同到達時點檢查先收到的資料能否暫存。,TrafficAgent/competition_auto/lead_sweep_20261213/rtl/shim.c,原檔
+02_Research/competition_auto/lead_sweep_20261213/rtl/tb.sv,以不同到達時點檢查先收到的資料能否暫存。,TrafficAgent/competition_auto/lead_sweep_20261213/rtl/tb.sv,原檔
+02_Research/competition_auto/lead_sweep_20261213/verify.py,正式結果集中在 results，另外分開保存固定車流、閉迴路與選擇電路模擬。,TrafficAgent/competition_auto/lead_sweep_20261213/verify.py,原檔
+02_Research/competition_auto/short_lead_20261213/README.md,本次評估的基礎路口、決策資料、模型及偵測流程。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/capture.py,本次評估的基礎路口、決策資料、模型及偵測流程。,TrafficAgent/competition_auto/short_lead_20261213/capture.py,原檔
+02_Research/competition_auto/short_lead_20261213/cpu/README.md,第 13 頁 CPU 型號的來源。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/cpu/measured/README.md,主機 CPU、作業系統和本機編譯器。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/cpu/measured/metadata.json,主機 CPU、作業系統和本機編譯器。,TrafficAgent/competition_auto/short_lead_20261213/cpu/measured/metadata.json,原檔
+02_Research/competition_auto/short_lead_20261213/design50.json,本次評估的基礎路口、決策資料、模型及偵測流程。,TrafficAgent/competition_auto/short_lead_20261213/design50.json,原檔
+02_Research/competition_auto/short_lead_20261213/events10.py,本次評估的基礎路口、決策資料、模型及偵測流程。,TrafficAgent/competition_auto/short_lead_20261213/events10.py,原檔
+02_Research/competition_auto/short_lead_20261213/final10/README.md,前期同批軌跡為正式比較提供基準及重播對照。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/final10/actions.csv,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/actions.csv,原檔
+02_Research/competition_auto/short_lead_20261213/final10/braking.csv,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/braking.csv,原檔
+02_Research/competition_auto/short_lead_20261213/final10/changes.csv,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/changes.csv,原檔
+02_Research/competition_auto/short_lead_20261213/final10/design.json,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/design.json,原檔
+02_Research/competition_auto/short_lead_20261213/final10/done.json,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/done.json,原檔
+02_Research/competition_auto/short_lead_20261213/final10/paired.csv,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/paired.csv,原檔
+02_Research/competition_auto/short_lead_20261213/final10/runs.csv,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/runs.csv,原檔
+02_Research/competition_auto/short_lead_20261213/final10/targets.csv,前期同批軌跡為正式比較提供基準及重播對照。,TrafficAgent/competition_auto/short_lead_20261213/final10/targets.csv,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/README.md,重跑本研究時要保留的路口、配時規則和訓練參數。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/extension_20261212/README.md,由此進入 SUMO 路網定義。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/README.md,固定路口使用的 XML 檔案。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/README.md,路網幾何、偵測位置和基礎車流。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/junction.net.xml,路網幾何、偵測位置和基礎車流。,TrafficAgent/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/junction.net.xml,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/loops.add.xml,路網幾何、偵測位置和基礎車流。,TrafficAgent/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/loops.add.xml,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/traffic.rou.xml,路網幾何、偵測位置和基礎車流。,TrafficAgent/competition_auto/short_lead_20261213/frozen/extension_20261212/sumo/scene/traffic.rou.xml,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/occupancy_20261212/README.md,查看 50% 門檻和南北、東西互換後的取整原則。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/occupancy_20261212/policy.py,查看 50% 門檻和南北、東西互換後的取整原則。,TrafficAgent/competition_auto/short_lead_20261213/frozen/occupancy_20261212/policy.py,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/README.md,以固定決策樹及 3 個 Double DQN 輸出配時。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/inputs/README.md,621 節點 CART、3 份 NPZ 和參數鎖定檔。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/inputs/development_lock.json,621 節點 CART、3 份 NPZ 和參數鎖定檔。,TrafficAgent/competition_auto/short_lead_20261213/frozen/submission_study/inputs/development_lock.json,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/inputs/step1_70701.npz,621 節點 CART、3 份 NPZ 和參數鎖定檔。,TrafficAgent/competition_auto/short_lead_20261213/frozen/submission_study/inputs/step1_70701.npz,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/inputs/step1_70702.npz,621 節點 CART、3 份 NPZ 和參數鎖定檔。,TrafficAgent/competition_auto/short_lead_20261213/frozen/submission_study/inputs/step1_70702.npz,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/inputs/step1_70703.npz,621 節點 CART、3 份 NPZ 和參數鎖定檔。,TrafficAgent/competition_auto/short_lead_20261213/frozen/submission_study/inputs/step1_70703.npz,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/inputs/tree_step1.json,621 節點 CART、3 份 NPZ 和參數鎖定檔。,TrafficAgent/competition_auto/short_lead_20261213/frozen/submission_study/inputs/tree_step1.json,原檔
+02_Research/competition_auto/short_lead_20261213/frozen/submission_study/model.py,以固定決策樹及 3 個 Double DQN 輸出配時。,TrafficAgent/competition_auto/short_lead_20261213/frozen/submission_study/model.py,原檔
+02_Research/competition_auto/short_lead_20261213/micro.py,本次評估的基礎路口、決策資料、模型及偵測流程。,TrafficAgent/competition_auto/short_lead_20261213/micro.py,原檔
+02_Research/competition_auto/short_lead_20261213/snap10/README.md,檢視偵測值或配時在取樣前後的變化。,研讀版,新增
+02_Research/competition_auto/short_lead_20261213/snap10/inputs.csv,檢視偵測值或配時在取樣前後的變化。,TrafficAgent/competition_auto/short_lead_20261213/snap10/inputs.csv,原檔
+02_Research/competition_auto/short_lead_20261213/snap10/proof.csv,檢視偵測值或配時在取樣前後的變化。,TrafficAgent/competition_auto/short_lead_20261213/snap10/proof.csv,原檔
+02_Research/competition_auto/short_lead_20261213/study.py,本次評估的基礎路口、決策資料、模型及偵測流程。,TrafficAgent/competition_auto/short_lead_20261213/study.py,原檔
+02_Research/competition_auto/timing_sensitivity/README.md,主機 CPU 以 Python 和 NumPy 訓練。南北綠燈有 8 到 16 秒共 9 個選項。,研讀版,新增
+02_Research/competition_auto/timing_sensitivity/README.source.md,主機 CPU 以 Python 和 NumPy 訓練。南北綠燈有 8 到 16 秒共 9 個選項。,TrafficAgent/competition_auto/timing_sensitivity/README.md,原檔
+02_Research/competition_auto/timing_sensitivity/models/README.md,3 個固定種子的訓練資訊。,研讀版,新增
+02_Research/competition_auto/timing_sensitivity/models/step1_70701.json,3 個固定種子的訓練資訊。,TrafficAgent/competition_auto/timing_sensitivity/models/step1_70701.json,原檔
+02_Research/competition_auto/timing_sensitivity/models/step1_70702.json,3 個固定種子的訓練資訊。,TrafficAgent/competition_auto/timing_sensitivity/models/step1_70702.json,原檔
+02_Research/competition_auto/timing_sensitivity/models/step1_70703.json,3 個固定種子的訓練資訊。,TrafficAgent/competition_auto/timing_sensitivity/models/step1_70703.json,原檔
+02_Research/competition_auto/timing_sensitivity/train_grid.py,主機 CPU 以 Python 和 NumPy 訓練。南北綠燈有 8 到 16 秒共 9 個選項。,TrafficAgent/competition_auto/timing_sensitivity/train_grid.py,原檔
+02_Research/competition_auto/timing_sensitivity/tree_grid.py,主機 CPU 以 Python 和 NumPy 訓練。南北綠燈有 8 到 16 秒共 9 個選項。,TrafficAgent/competition_auto/timing_sensitivity/tree_grid.py,原檔
+02_Research/competition_auto/writing_20261213/Evidence.md,結論、圖稿、講稿和資料出處。,TrafficAgent/competition_auto/writing_20261213/Evidence.md,原檔
+02_Research/competition_auto/writing_20261213/README.md,結論、圖稿、講稿和資料出處。,研讀版,新增
+02_Research/competition_auto/writing_20261213/README.source.md,結論、圖稿、講稿和資料出處。,TrafficAgent/competition_auto/writing_20261213/README.md,原檔
+02_Research/competition_auto/writing_20261213/TrafficAgent_Draft.tex,結論、圖稿、講稿和資料出處。,TrafficAgent/competition_auto/writing_20261213/TrafficAgent_Draft.tex,原檔
+02_Research/competition_auto/writing_20261213/deck/README.md,20 頁主講內容及 1 頁附錄、逐頁口白、系統架構與第 13 頁硬體分工。,研讀版,新增
+02_Research/competition_auto/writing_20261213/deck/README.source.md,20 頁主講內容及 1 頁附錄、逐頁口白、系統架構與第 13 頁硬體分工。,TrafficAgent/competition_auto/writing_20261213/deck/README.md,原檔
+02_Research/competition_auto/writing_20261213/deck/TrafficAgent_Experiment.drawio,主機 CPU、RTX 3060 Ti、MicroBlaze 和 FPGA 的分工。,TrafficAgent/competition_auto/writing_20261213/deck/TrafficAgent_Experiment.drawio,原檔
+02_Research/competition_auto/writing_20261213/deck/TrafficAgent_Framework.drawio,第 4 頁系統架構，離線訓練與驗證。,TrafficAgent/competition_auto/writing_20261213/deck/TrafficAgent_Framework.drawio,原檔
+02_Research/competition_auto/writing_20261213/deck/references.json,20 頁主講內容及 1 頁附錄、逐頁口白、系統架構與第 13 頁硬體分工。,TrafficAgent/competition_auto/writing_20261213/deck/references.json,原檔
+02_Research/competition_auto/writing_20261213/deck/talk.json,20 頁主講內容及 1 頁附錄、逐頁口白、系統架構與第 13 頁硬體分工。,TrafficAgent/competition_auto/writing_20261213/deck/talk.json,原檔
+02_Research/competition_auto/writing_20261213/deck/verifyModel/README.md,由 8 個特徵重現偵測碼 00、01、10、11 的配時。,研讀版,新增
+02_Research/competition_auto/writing_20261213/deck/verifyModel/README.source.md,由 8 個特徵重現偵測碼 00、01、10、11 的配時。,TrafficAgent/competition_auto/writing_20261213/deck/verifyModel/README.md,原檔
+02_Research/competition_auto/writing_20261213/deck/verifyModel/provenance.json,由 8 個特徵重現偵測碼 00、01、10、11 的配時。,TrafficAgent/competition_auto/writing_20261213/deck/verifyModel/provenance.json,原檔
+02_Research/competition_auto/writing_20261213/deck/verifyModel/replay.py,由 8 個特徵重現偵測碼 00、01、10、11 的配時。,TrafficAgent/competition_auto/writing_20261213/deck/verifyModel/replay.py,原檔
+02_Research/competition_auto/writing_20261213/deck/verifyModel/sample224.csv,由 8 個特徵重現偵測碼 00、01、10、11 的配時。,TrafficAgent/competition_auto/writing_20261213/deck/verifyModel/sample224.csv,原檔
+02_Research/competition_auto/writing_20261213/deck/verifyModel/weights.json,由 8 個特徵重現偵測碼 00、01、10、11 的配時。,TrafficAgent/competition_auto/writing_20261213/deck/verifyModel/weights.json,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Clock_edges.pdf,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Clock_edges.pdf,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Clock_edges.png,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Clock_edges.png,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Clock_edges.svg,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Clock_edges.svg,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Clock_edges.tex,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Clock_edges.tex,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Cycle_timeline.pdf,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Cycle_timeline.pdf,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Cycle_timeline.png,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Cycle_timeline.png,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Cycle_timeline.svg,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Cycle_timeline.svg,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Cycle_timeline.tex,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Cycle_timeline.tex,原檔
+02_Research/competition_auto/writing_20261213/diagrams/README.md,3 組電路圖，各有可編輯版本與輸出檔。,研讀版,新增
+02_Research/competition_auto/writing_20261213/diagrams/README.source.md,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/README.md,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Selector_datapath.pdf,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Selector_datapath.pdf,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Selector_datapath.png,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Selector_datapath.png,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Selector_datapath.svg,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Selector_datapath.svg,原檔
+02_Research/competition_auto/writing_20261213/diagrams/Selector_datapath.tex,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/Selector_datapath.tex,原檔
+02_Research/competition_auto/writing_20261213/diagrams/TrafficAgent.drawio,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/TrafficAgent.drawio,原檔
+02_Research/competition_auto/writing_20261213/diagrams/build.py,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/build.py,原檔
+02_Research/competition_auto/writing_20261213/diagrams/parameters.json,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/parameters.json,原檔
+02_Research/competition_auto/writing_20261213/diagrams/rtl/README.md,用測試平台和波形表核對時脈邊緣。,研讀版,新增
+02_Research/competition_auto/writing_20261213/diagrams/rtl/check_edges.py,用測試平台和波形表核對時脈邊緣。,TrafficAgent/competition_auto/writing_20261213/diagrams/rtl/check_edges.py,原檔
+02_Research/competition_auto/writing_20261213/diagrams/rtl/edge_trace.csv,用測試平台和波形表核對時脈邊緣。,TrafficAgent/competition_auto/writing_20261213/diagrams/rtl/edge_trace.csv,原檔
+02_Research/competition_auto/writing_20261213/diagrams/rtl/elastic_selector.sv,用測試平台和波形表核對時脈邊緣。,TrafficAgent/competition_auto/writing_20261213/diagrams/rtl/elastic_selector.sv,原檔
+02_Research/competition_auto/writing_20261213/diagrams/rtl/shim.c,用測試平台和波形表核對時脈邊緣。,TrafficAgent/competition_auto/writing_20261213/diagrams/rtl/shim.c,原檔
+02_Research/competition_auto/writing_20261213/diagrams/rtl/tb_edges.sv,用測試平台和波形表核對時脈邊緣。,TrafficAgent/competition_auto/writing_20261213/diagrams/rtl/tb_edges.sv,原檔
+02_Research/competition_auto/writing_20261213/diagrams/rtl/xsim_pass.txt,用測試平台和波形表核對時脈邊緣。,TrafficAgent/competition_auto/writing_20261213/diagrams/rtl/xsim_pass.txt,原檔
+02_Research/competition_auto/writing_20261213/diagrams/verify.py,3 組電路圖，各有可編輯版本與輸出檔。,TrafficAgent/competition_auto/writing_20261213/diagrams/verify.py,原檔
+02_Research/competition_auto/writing_20261213/numbers.tex,結論、圖稿、講稿和資料出處。,TrafficAgent/competition_auto/writing_20261213/numbers.tex,原檔
+02_Research/competition_auto/writing_20261213/plots/README.md,由數值表生成圖稿及論文表格。,研讀版,新增
+02_Research/competition_auto/writing_20261213/plots/README.source.md,由數值表生成圖稿及論文表格。,TrafficAgent/competition_auto/writing_20261213/plots/README.md,原檔
+02_Research/competition_auto/writing_20261213/plots/build_plots.py,由數值表生成圖稿及論文表格。,TrafficAgent/competition_auto/writing_20261213/plots/build_plots.py,原檔
+02_Research/competition_auto/writing_20261213/plots/data/README.md,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,研讀版,新增
+02_Research/competition_auto/writing_20261213/plots/data/by_path.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/by_path.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/calibration.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/calibration.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/closed_loop.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/closed_loop.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/cutoffs.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/cutoffs.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/measured.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/measured.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/paired_seed.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/paired_seed.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/rtl_summary.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/rtl_summary.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/thresholds.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/thresholds.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/trials.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/trials.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/vehicle62.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/vehicle62.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/data/work.csv,依簡報頁碼追查 8 個截點、板上計時和車均延誤。,TrafficAgent/competition_auto/writing_20261213/plots/data/work.csv,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/01_cutoff.pdf,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/01_cutoff.pdf,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/01_cutoff.png,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/01_cutoff.png,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/01_cutoff.svg,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/01_cutoff.svg,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/02_timing.pdf,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/02_timing.pdf,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/02_timing.png,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/02_timing.png,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/02_timing.svg,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/02_timing.svg,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/03_delay.pdf,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/03_delay.pdf,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/03_delay.png,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/03_delay.png,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/03_delay.svg,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,TrafficAgent/competition_auto/writing_20261213/plots/figures/03_delay.svg,原檔
+02_Research/competition_auto/writing_20261213/plots/figures/README.md,觀測截點、延遲和閉迴路結果的 PDF、PNG、SVG。,研讀版,新增
+02_Research/competition_auto/writing_20261213/plots/paper_figures.tex,由數值表生成圖稿及論文表格。,TrafficAgent/competition_auto/writing_20261213/plots/paper_figures.tex,原檔
+02_Research/competition_auto/writing_20261213/plots/tables/01_cutoff.tex,文章使用的數表。,TrafficAgent/competition_auto/writing_20261213/plots/tables/01_cutoff.tex,原檔
+02_Research/competition_auto/writing_20261213/plots/tables/02_timing.tex,文章使用的數表。,TrafficAgent/competition_auto/writing_20261213/plots/tables/02_timing.tex,原檔
+02_Research/competition_auto/writing_20261213/plots/tables/03_delay.tex,文章使用的數表。,TrafficAgent/competition_auto/writing_20261213/plots/tables/03_delay.tex,原檔
+02_Research/competition_auto/writing_20261213/plots/tables/README.md,文章使用的數表。,研讀版,新增
+02_Research/competition_auto/writing_20261213/rebuild.py,結論、圖稿、講稿和資料出處。,TrafficAgent/competition_auto/writing_20261213/rebuild.py,原檔
+02_Research/competition_auto/writing_20261213/script/README.md,PDF 適合直接念稿，Markdown 可搜尋和貼入 AI。,研讀版,新增
+02_Research/competition_auto/writing_20261213/script/TrafficAgent_Recording_10min.md,PDF 適合直接念稿，Markdown 可搜尋和貼入 AI。,TrafficAgent/competition_auto/writing_20261213/script/TrafficAgent_Recording_10min.md,原檔
+02_Research/competition_auto/writing_20261213/script/TrafficAgent_Recording_10min.pdf,PDF 適合直接念稿，Markdown 可搜尋和貼入 AI。,TrafficAgent/competition_auto/writing_20261213/script/TrafficAgent_Recording_10min.pdf,原檔
+02_Research/competition_auto/writing_20261213/script/TrafficAgent_Talk_20min.md,PDF 適合直接念稿，Markdown 可搜尋和貼入 AI。,TrafficAgent/competition_auto/writing_20261213/script/TrafficAgent_Talk_20min.md,原檔
+02_Research/competition_auto/writing_20261213/script/TrafficAgent_Talk_20min.pdf,PDF 適合直接念稿，Markdown 可搜尋和貼入 AI。,TrafficAgent/competition_auto/writing_20261213/script/TrafficAgent_Talk_20min.pdf,原檔
+02_Research/competition_auto/writing_20261213/script/build_scripts.py,PDF 適合直接念稿，Markdown 可搜尋和貼入 AI。,TrafficAgent/competition_auto/writing_20261213/script/build_scripts.py,原檔
+02_Research/competition_auto/writing_20261213/web/README.md,開啟 HTML 即可播放 9 幕講解畫面。,研讀版,新增
+02_Research/competition_auto/writing_20261213/web/README.source.md,開啟 HTML 即可播放 9 幕講解畫面。,TrafficAgent/competition_auto/writing_20261213/web/README.md,原檔
+02_Research/competition_auto/writing_20261213/web/TrafficAgent_Studio.html,開啟 HTML 即可播放 9 幕講解畫面。,TrafficAgent/competition_auto/writing_20261213/web/TrafficAgent_Studio.html,原檔
+02_Research/competition_auto/writing_20261213/web/build.py,開啟 HTML 即可播放 9 幕講解畫面。,TrafficAgent/competition_auto/writing_20261213/web/build.py,原檔
+02_Research/competition_auto/writing_20261213/web/narration.json,開啟 HTML 即可播放 9 幕講解畫面。,TrafficAgent/competition_auto/writing_20261213/web/narration.json,原檔
+02_Research/competition_auto/writing_20261213/web/snapshot.json,開啟 HTML 即可播放 9 幕講解畫面。,TrafficAgent/competition_auto/writing_20261213/web/snapshot.json,原檔
+02_Research/competition_auto/writing_20261213/web/studio.html.in,開啟 HTML 即可播放 9 幕講解畫面。,TrafficAgent/competition_auto/writing_20261213/web/studio.html.in,原檔
+02_Research/project/README.md,交通規則與模擬需求的底層程式。,研讀版,新增
+02_Research/project/embedded/README.md,保留訓練程式的既有匯入路徑。,研讀版,新增
+02_Research/project/embedded/model/README.md,了解合成需求和訓練狀態的建立過程。,研讀版,新增
+02_Research/project/embedded/model/synthetic_scenarios.py,了解合成需求和訓練狀態的建立過程。,TrafficAgent/project/embedded/model/synthetic_scenarios.py,原檔
+02_Research/project/embedded/model/train_model.py,了解合成需求和訓練狀態的建立過程。,TrafficAgent/project/embedded/model/train_model.py,原檔
+02_Research/project/traffic_core.py,交通規則與模擬需求的底層程式。,TrafficAgent/project/traffic_core.py,原檔
+03_Check/EVIDENCE.csv,簡報頁碼、指標、分母、來源和欄位,研讀版,新增
+03_Check/FILES.csv,檔名、用途、原始路徑和處理紀錄,研讀版,新增
+03_Check/README.md,依需要安裝套件。只檢查報告和資料時，Python 標準函式庫就夠用。,研讀版,新增
+03_Check/SHA256.csv,用 SHA-256 檢查解壓縮後資料是否完整,研讀版,新增
+03_Check/retrain.py,正式決策樹和 3 個 Double DQN 的重訓入口,研讀版,新增
+03_Check/sumo_sample.py,重跑 1 組情境及 19 次決策,研讀版,新增
+03_Check/verify.py,依需要安裝套件。只檢查報告和資料時，Python 標準函式庫就夠用。,研讀版,新增
+AI_CONTEXT.md,組員和 AI 共用的研究摘要與提問範本,研讀版,新增
+Hw/Conference/README.md,2 頁英文短稿、可編輯的作者資料、LaTeX、向量圖和文獻資料庫。,研讀版,新增
+Hw/Conference/TrafficAgent_ICCE_TW_2027.pdf,ICCE-TW 2027 英文短稿,研讀版,新增
+Hw/Conference/authors.tex,會議稿作者資料,研讀版,新增
+Hw/Conference/cutoffs.pdf,2 頁英文短稿、可編輯的作者資料、LaTeX、向量圖和文獻資料庫。,研讀版,新增
+Hw/Conference/main.tex,會議短稿的 LaTeX 主檔,研讀版,新增
+Hw/Conference/references.bib,2 頁英文短稿、可編輯的作者資料、LaTeX、向量圖和文獻資料庫。,研讀版,新增
+Hw/Group13_Presentation.pdf,21 頁課堂報告投影片,研讀版,新增
+Hw/Group13_Recording_10m15s.pdf,中文錄影口白,研讀版,新增
+Hw/Group13_Talk_20min.pdf,中文逐頁講稿,研讀版,新增
+Hw/README.md,開啟繳交單，核對連結、錄影網頁、簡報和論文 PDF。,研讀版,新增
+Hw/Submission.html,課堂繳交單 · 輸入網址並下載或列印,研讀版,新增
+Hw/index.html,9 幕錄影與 Demo 網頁,研讀版,新增
+README.md,從北上車案例讀懂研究，再回查模擬和板上量測。,研讀版,新增
+START_HERE.html,查詢目錄和離線閱讀說明,研讀版,新增

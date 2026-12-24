@@ -1,0 +1,77 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec 13 04:39:48 2026
+| Host         : DESKTOP-DT8QBKO running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : e2e_top
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                          Instance                          |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| e2e_top                                                    |                                                (top) |       3306 |       3182 |      84 |   40 | 4281 |     46 |      1 |   12 |          3 |
+|   (e2e_top)                                                |                                                (top) |          2 |          2 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
+|   dbg_hub                                                  |                                              dbg_hub |        430 |        410 |      20 |    0 |  741 |      0 |      0 |    0 |          0 |
+|     inst                                                   |                           dbg_hub_xsdbm_v3_0_5_xsdbm |        430 |        410 |      20 |    0 |  741 |      0 |      0 |    0 |          0 |
+|       BSCANID.u_xsdbm_id                                   |                        dbg_hub_xsdbm_v3_0_5_xsdbm_id |        430 |        410 |      20 |    0 |  741 |      0 |      0 |    0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch                    |                    dbg_hub_xsdbm_v3_0_5_bscan_switch |        120 |        120 |       0 |    0 |  125 |      0 |      0 |    0 |          0 |
+|         CORE_XSDB.UUT_MASTER                               |                       dbg_hub_xsdbm_v3_0_5_icon2xsdb |        261 |        241 |      20 |    0 |  554 |      0 |      0 |    0 |          0 |
+|           U_ICON_INTERFACE                                 |                              dbg_hub_xsdbm_v3_0_5_if |        157 |        137 |      20 |    0 |  450 |      0 |      0 |    0 |          0 |
+|             U_CMD6_WR                                      |                           dbg_hub_xsdbm_v3_0_5_wrreg |         41 |         31 |      10 |    0 |  110 |      0 |      0 |    0 |          0 |
+|               U_WR_FIFO                                    |                          dbg_hub_xsdbm_v3_0_5_wrfifo |         39 |         29 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst      |                       dbg_hub_fifo_generator_v13_1_5 |         38 |         28 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                   inst_fifo_gen                            |                 dbg_hub_fifo_generator_v13_1_5_synth |         38 |         28 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                     gconvfifo.rf                           |                           dbg_hub_fifo_generator_top |         38 |         28 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                       grf.rf                               |                       dbg_hub_fifo_generator_ramfifo |         38 |         28 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|             U_CMD4                                         |         dbg_hub_xsdbm_v3_0_5_ctl_reg__parameterized0 |         11 |         11 |       0 |    0 |   62 |      0 |      0 |    0 |          0 |
+|             U_CMD6_RD                                      |                           dbg_hub_xsdbm_v3_0_5_rdreg |         63 |         53 |      10 |    0 |  134 |      0 |      0 |    0 |          0 |
+|               U_RD_FIFO                                    |                          dbg_hub_xsdbm_v3_0_5_rdfifo |         61 |         51 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst      |       dbg_hub_fifo_generator_v13_1_5__parameterized0 |         43 |         33 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                   inst_fifo_gen                            | dbg_hub_fifo_generator_v13_1_5_synth__parameterized0 |         43 |         33 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                     gconvfifo.rf                           |           dbg_hub_fifo_generator_top__parameterized0 |         43 |         33 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                       grf.rf                               |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         43 |         33 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|           U_XSDB_BUS_CONTROLLER                            |                         dbg_hub_xsdbm_v3_0_5_bus_ctl |         66 |         66 |       0 |    0 |   48 |      0 |      0 |    0 |          0 |
+|   debug_port                                               |                                              e2e_vio |       1296 |       1296 |       0 |    0 | 2390 |      0 |      0 |    0 |          0 |
+|     inst                                                   |                                      vio_v3_0_27_vio |       1296 |       1296 |       0 |    0 | 2390 |      0 |      0 |    0 |          0 |
+|       U_XSDB_SLAVE                                         |                                   xsdbs_v1_0_5_xsdbs |         77 |         77 |       0 |    0 |  161 |      0 |      0 |    0 |          0 |
+|       DECODER_INST                                         |                                  vio_v3_0_27_decoder |         47 |         47 |       0 |    0 |   51 |      0 |      0 |    0 |          0 |
+|       PROBE_IN_INST                                        |                             vio_v3_0_27_probe_in_one |       1130 |       1130 |       0 |    0 | 2021 |      0 |      0 |    0 |          0 |
+|       PROBE_OUT_ALL_INST                                   |                            vio_v3_0_27_probe_out_all |         43 |         43 |       0 |    0 |  134 |      0 |      0 |    0 |          0 |
+|         G_PROBE_OUT[2].PROBE_OUT0_INST                     |            vio_v3_0_27_probe_out_one__parameterized1 |         15 |         15 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
+|   processor                                                |                                               engine |       1578 |       1474 |      64 |   40 | 1068 |     46 |      1 |   12 |          3 |
+|     (processor)                                            |                                               engine |        113 |        113 |       0 |    0 |   68 |     32 |      0 |    0 |          0 |
+|     core                                                   |                                                  cpu |       1144 |       1040 |      64 |   40 |  743 |      0 |      0 |    0 |          3 |
+|       U0                                                   |                                           MicroBlaze |       1144 |       1040 |      64 |   40 |  743 |      0 |      0 |    0 |          3 |
+|         MicroBlaze_Core_I                                  |                                      MicroBlaze_Core |       1144 |       1040 |      64 |   40 |  743 |      0 |      0 |    0 |          3 |
+|           Performance.Core                                 |                                       MicroBlaze_GTi |       1142 |       1038 |      64 |   40 |  736 |      0 |      0 |    0 |          3 |
+|             Decode_I                                       |                                           Decode_gti |        719 |        679 |       0 |   40 |  300 |      0 |      0 |    0 |          0 |
+|               (Decode_I)                                   |                                           Decode_gti |        170 |        170 |       0 |    0 |  101 |      0 |      0 |    0 |          0 |
+|               PC_Module_I                                  |                                        PC_Module_gti |        112 |         96 |       0 |   16 |  128 |      0 |      0 |    0 |          0 |
+|                 (PC_Module_I)                              |                                        PC_Module_gti |         16 |          0 |       0 |   16 |   96 |      0 |      0 |    0 |          0 |
+|               PreFetch_Buffer_I1                           |                                  PreFetch_Buffer_gti |        354 |        330 |       0 |   24 |   50 |      0 |      0 |    0 |          0 |
+|                 Instruction_Prefetch_Mux[40].Gen_Instr_DFF |                                           MB_FDR_130 |         88 |         88 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|             Data_Flow_I                                    |                                        Data_Flow_gti |        424 |        360 |      64 |    0 |  403 |      0 |      0 |    0 |          3 |
+|               Barrel_Shifter_I                             |                                   Barrel_Shifter_gti |         72 |         72 |       0 |    0 |  131 |      0 |      0 |    0 |          0 |
+|                 (Barrel_Shifter_I)                         |                                   Barrel_Shifter_gti |         24 |         24 |       0 |    0 |  131 |      0 |      0 |    0 |          0 |
+|               Data_Flow_Logic_I                            |                                      Data_Flow_Logic |          5 |          5 |       0 |    0 |   65 |      0 |      0 |    0 |          0 |
+|               Operand_Select_I                             |                                   Operand_Select_gti |        146 |        146 |       0 |    0 |  144 |      0 |      0 |    0 |          0 |
+|                 (Operand_Select_I)                         |                                   Operand_Select_gti |        107 |        107 |       0 |    0 |  144 |      0 |      0 |    0 |          0 |
+|               Register_File_I                              |                                    Register_File_gti |         64 |          0 |      64 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     mon                                                    |                                              measure |        322 |        322 |       0 |    0 |  257 |     14 |      1 |   12 |          0 |
++------------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

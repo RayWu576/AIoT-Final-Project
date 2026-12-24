@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="540" viewBox="0 0 1260 540">
+  <title>Positive-edge timing examples for the RTL selector, from directed tests 60002 and 60003</title>
+  <rect width="1260" height="540" fill="#FFFFFF" />
+  <text x="13" y="124" fill="#182C27" font-size="26" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">clk</text>
+  <text x="13" y="175" fill="#182C27" font-size="26" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">sample_valid</text>
+  <text x="13" y="226" fill="#182C27" font-size="26" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">table_valid</text>
+  <text x="13" y="277" fill="#182C27" font-size="26" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">complete</text>
+  <text x="13" y="328" fill="#182C27" font-size="26" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">result_valid</text>
+  <text x="13" y="379" fill="#182C27" font-size="26" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">eligible</text>
+  <text x="13" y="430" fill="#182C27" font-size="26" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">deadline_miss</text>
+  <polyline fill="none" points="199,10 199,465" stroke="#BDCEC5" stroke-width="1.9" stroke-dasharray="none" />
+  <polyline fill="none" points="728,10 728,465" stroke="#BDCEC5" stroke-width="1.9" stroke-dasharray="none" />
+  <text x="459.5" y="33" fill="#164F41" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Table at tick 9</text>
+  <rect x="500" y="88" width="81" height="364" fill="#DCEBE3" stroke="none" stroke-width="2.5" />
+  <polyline fill="none" points="257,87 257,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="257" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">7</text>
+  <polyline fill="none" points="338,87 338,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="338" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">8</text>
+  <polyline fill="none" points="419,87 419,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="419" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">9</text>
+  <polyline fill="none" points="500,87 500,453" stroke="#164F41" stroke-width="2.2" stroke-dasharray="none" />
+  <text x="500" y="74" fill="#164F41" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">D = 10</text>
+  <polyline fill="none" points="581,87 581,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="581" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">11</text>
+  <polyline fill="none" points="662,87 662,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="662" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">12</text>
+  <polyline fill="none" points="216.5,129 257,129 257,103 297.5,103 297.5,129 338,129 338,103 378.5,103 378.5,129 419,129 419,103 459.5,103 459.5,129 500,129 500,103 540.5,103 540.5,129 581,129 581,103 621.5,103 621.5,129 662,129 662,103 702.5,103" stroke="#141B18" stroke-width="2.7" stroke-dasharray="none" />
+  <polyline fill="none" points="216.5,180 297.5,180 297.5,154 378.5,154 378.5,180 702.5,180" stroke="#164F41" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="216.5,231 378.5,231 378.5,205 459.5,205 459.5,231 702.5,231" stroke="#8A481D" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="216.5,282 419,282 419,256 702.5,256" stroke="#496359" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="216.5,333 500,333 500,307 581,307 581,333 702.5,333" stroke="#164F41" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="216.5,384 500,384 500,358 581,358 581,384 702.5,384" stroke="#164F41" stroke-width="4" stroke-dasharray="none" />
+  <polyline fill="none" points="216.5,435 702.5,435" stroke="#8A481D" stroke-width="4" stroke-dasharray="none" />
+  <ellipse cx="338" cy="154" rx="5.5" ry="5.5" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <ellipse cx="419" cy="205" rx="5.5" ry="5.5" fill="#8A481D" stroke="none" stroke-width="2.5" />
+  <ellipse cx="500" cy="307" rx="5.5" ry="5.5" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <ellipse cx="500" cy="358" rx="5.5" ry="5.5" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <text x="459.5" y="491" fill="#182C27" font-size="26" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID 1 at tick 10</text>
+  <text x="459.5" y="524" fill="#164F41" font-size="26" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Eligible on the deadline</text>
+  <text x="982.5" y="33" fill="#8A481D" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Table at tick 10</text>
+  <rect x="1023" y="88" width="81" height="364" fill="#F4E8DA" stroke="none" stroke-width="2.5" />
+  <polyline fill="none" points="780,87 780,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="780" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">7</text>
+  <polyline fill="none" points="861,87 861,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="861" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">8</text>
+  <polyline fill="none" points="942,87 942,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="942" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">9</text>
+  <polyline fill="none" points="1023,87 1023,453" stroke="#8A481D" stroke-width="2.2" stroke-dasharray="none" />
+  <text x="1023" y="74" fill="#8A481D" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">D = 10</text>
+  <polyline fill="none" points="1104,87 1104,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="1104" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">11</text>
+  <polyline fill="none" points="1185,87 1185,453" stroke="#BDCEC5" stroke-width="1.5" stroke-dasharray="6,6" />
+  <text x="1185" y="74" fill="#496359" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">12</text>
+  <polyline fill="none" points="739.5,129 780,129 780,103 820.5,103 820.5,129 861,129 861,103 901.5,103 901.5,129 942,129 942,103 982.5,103 982.5,129 1023,129 1023,103 1063.5,103 1063.5,129 1104,129 1104,103 1144.5,103 1144.5,129 1185,129 1185,103 1225.5,103" stroke="#141B18" stroke-width="2.7" stroke-dasharray="none" />
+  <polyline fill="none" points="739.5,180 820.5,180 820.5,154 901.5,154 901.5,180 1225.5,180" stroke="#164F41" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="739.5,231 982.5,231 982.5,205 1063.5,205 1063.5,231 1225.5,231" stroke="#8A481D" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="739.5,282 1023,282 1023,256 1225.5,256" stroke="#496359" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="739.5,333 1104,333 1104,307 1185,307 1185,333 1225.5,333" stroke="#164F41" stroke-width="3.4" stroke-dasharray="none" />
+  <polyline fill="none" points="739.5,384 1225.5,384" stroke="#164F41" stroke-width="4" stroke-dasharray="none" />
+  <polyline fill="none" points="739.5,435 1023,435 1023,409 1104,409 1104,435 1225.5,435" stroke="#8A481D" stroke-width="4" stroke-dasharray="none" />
+  <ellipse cx="861" cy="154" rx="5.5" ry="5.5" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <ellipse cx="1023" cy="205" rx="5.5" ry="5.5" fill="#8A481D" stroke="none" stroke-width="2.5" />
+  <ellipse cx="1104" cy="307" rx="5.5" ry="5.5" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <ellipse cx="1104" cy="384" rx="5.5" ry="5.5" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <text x="982.5" y="491" fill="#182C27" font-size="26" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID 4 at tick 11</text>
+  <text x="982.5" y="524" fill="#8A481D" font-size="26" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Late result excluded</text>
+</svg>

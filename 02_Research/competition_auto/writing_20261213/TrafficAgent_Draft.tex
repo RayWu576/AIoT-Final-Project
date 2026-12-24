@@ -1,0 +1,113 @@
+% Methods and results working draft. No external literature review is included.
+% Compile from the kit root. The standalone diagrams use independent TeX sources.
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\input{numbers}
+\begin{document}
+\title{Separating Preparation Time from Observation Cutoff in Fixed-Cycle Traffic Signal Control}
+\author{\IEEEauthorblockN{Po Sheng Wei\qquad Jen Kai Chen\qquad Chi Jui Wu}}
+\maketitle
+\begin{abstract}
+A controller can start computing early while continuing to accept observations. We evaluate this distinction for a hybrid policy whose final one-second input contains two binary detections and an occupancy override. Across \TASampleN{} matched decision states, closing the observation window 300~ms before the cycle boundary changed \TAEarlyCount{} plans relative to the full-window policy. Closing it 10~ms before the boundary changed \TALateCount{}. A KV260 soft-processor pilot measured a maximum preparation time of \TAPreMax{}~ms for four possible detections. At a simulated 300~ms launch lead, all 256 measured preparation times fit before the 10~ms cutoff. At a simulated lead of 280~ms, independent buffering recovered 46 cases in which the observation arrived first. Across 384 paired traffic scenarios, the mean delay difference per trip between the 300 and 10~ms cutoffs was \TADelay{}~ms (95\% confidence interval, $\TALower{}$ to $\TAUpper{}$~ms). The results quantify a scheduling tradeoff under a fixed input representation.
+\end{abstract}
+
+\section{Problem and design}
+The policy selects the next north--south green duration from 8 to 16~s in one-second steps. The east--west duration receives the remainder of 24~s. Each 30~s cycle contains two 2~s yellow intervals and two 1~s all-red intervals. The final yellow interval ends at second 29. A detection during the last second can therefore change the next split without changing the clearance intervals.
+
+In a SUMO simulation, a northbound car entered a detection zone 80~m upstream just 17.04~ms before the cycle ended. With 20~ms left, the controller would allocate 11~s to the north--south green. With 10~ms left, the detection changed the two-bit index from 00 to 10 and the split to 13~s. The controller can use this late detection to select a precomputed split.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{diagrams/Cycle_timeline.pdf}
+\caption{An illustrative 30~s cycle, its final second, and its final 300~ms. Each row has its own scale. The bottom row projects the longest measured preparation time onto this schedule. The last second is all red.}
+\label{fig:cycle}
+\end{figure*}
+
+
+Let $T$ denote the cycle boundary, $L$ the time allocated from preparation start to $T$, and $h$ the observation cutoff measured backward from $T$. Figure~\ref{fig:cycle} illustrates the two times. A larger $L$ gives the processor more time. A smaller $h$ permits a later observation. We first vary $h$ on matched states. We then hold $h=10$~ms and vary $L$ while retaining the same prefix and preparation work.
+
+At $T-1$~s, the controller freezes the queue estimates, count histories and known occupancy flags. The unknown detection is $b=(b_{\rm NS},b_{\rm EW})\in\{0,1\}^2$. For each combination the controller reconstructs the final counts and computes the unmasked green duration $A[b]$. The fixed policy uses directional rules, a decision tree and a three-network ensemble. It combines the original and axis-swapped predictions. The implementation uses a 50\% peak occupancy threshold across the current and previous two cycles. Occupancy for the current cycle accumulates with a fixed 30~s denominator. Once a known flag is set, at least one override will remain active and the table can be omitted. At the cutoff the final flags determine whether the controller returns 16~s for north--south priority, 8~s for east--west priority, 12~s for both, or $A[b]$ for neither.
+
+Figure~\ref{arch} shows the hardware that matches a pending sample to its table.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{diagrams/Selector_datapath.pdf}
+\caption{Proposed data path with independent sample arrival. The selector accepts events with matching cycle tags and registers a plan 1 clock cycle after both inputs are present. A skipped table still supplies a completion token. The buffered selector was tested in RTL simulation.}
+\label{arch}
+\end{figure*}
+
+\section{Experimental protocol}
+\subsection{Traffic and paired comparisons}
+We ran SUMO 1.28.0 at 10~ms resolution on a simulated intersection with 48 previously used random seeds, four demand profiles and two orientations. Each 600~s demand period starts with a fixed split, followed by 19 decisions. We allow the system to drain before measuring delay. The synthetic detector uses one draw per axis per second, a 10\% missed-detection probability and a false-positive probability of 2\% times the elapsed fraction of the second when no vehicle has been observed. All passive cutoffs within the same second share that draw.
+
+We recorded each alternative split on the trajectory induced by full observation. For cutoff $h$, we report the disagreement fraction
+\begin{equation}
+ d(h)=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\{g_i(h)\ne g_i(0)\}.
+\end{equation}
+The reference $g_i(0)$ has access to the entire window and no computation allowance. Agreement measures fidelity to that policy. A separate closed-loop comparison executes the 300 and 10~ms cutoff policies with identical traffic demand, assuming timely execution. We reuse a reference trajectory only if all 19 actions match, yielding 525 reuses and 243 additional rollouts across 768 policy--scenario pairs. Intervals are percentile estimates from 10,000 paired resamples of the 48 seed blocks. All profiles and orientations for each seed remain together.
+
+\subsection{KV260 pilot}
+We replayed 256 states on a MicroBlaze soft processor in KV260 programmable logic with software double precision. The pilot includes all 28 states whose detection or occupancy bits changed between 20 and 10~ms before the boundary, plus 228 other states. Each state ran three methods in rotating order. Direct evaluation starts at the final sample. Single-candidate validation begins at $T-20$~ms and recomputes when the input changes. Four-candidate preparation uses the frozen prefix. The test circuit released the final input 256 clock cycles after preparation, compressing idle time. This setup isolates the time to select and register the prepared plan.
+
+We measure preparation from the tagged start after prefix acquisition to table submission. The response interval starts when the sample becomes readable and ends at the local plan register. USB/JTAG loads the design and retrieves the measurements. The estimated clock frequency was 48.249885~MHz. We also checked the same firmware image with an instruction model over all \TASampleN{} inputs and all three methods. All 21,888 functional checks passed. Timing data come from the KV260 measurements.
+
+\subsection{Independent sample arrival}
+For each measured preparation duration $P_i$ in clock cycles and frequency $f$ in Hz, let $D=\operatorname{round}(Lf/1000)$ and $S=D-\operatorname{round}(0.010 f)$, with $L$ in milliseconds. The proposed register captures the earlier input and waits for the other. Its receipt time and eligibility are
+\begin{equation}
+ R_i=\max(P_i,S)+1,\qquad R_i\le D.
+\end{equation}
+A table is absent at sampling when $P_i>S$. We used the same 256 durations at every launch lead, assuming unchanged workload and clock. We simulated 11 leads in XSim, advancing timestamps over idle intervals. The 2,816 events are paired replays. The candidate generator is external to this simulation. Two directed tests illustrate the inclusive deadline in Fig.~\ref{fig:edges}.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{diagrams/Clock_edges.pdf}
+\caption{The sample arrives in clock cycle 8. When the table arrives in cycle 9, the register captures the plan in cycle 10, exactly at the deadline. A table arriving in cycle 10 produces a late result in cycle 11. The horizontal scale counts simulated clock cycles.}
+\label{fig:edges}
+\end{figure*}
+
+
+\section{Results}
+\subsection{Observation cutoff and work}
+Figure~\ref{agree} compares all eight cutoffs. At 300~ms, \TAEarlyCount{} of \TASampleN{} splits differed from the full-window reference (\TAEarlyRate{}\%). At 10~ms, \TALateCount{} differed (\TALateRate{}\%). The reduction was \TADifference{} percentage points (95\% paired interval 3.95 to 5.04). A single candidate computed at 300~ms would need 863 input-triggered recomputations at 10~ms. Of those, 328 actually change the split and 503 enter the ensemble path. These are counts on matched states. The hardware timing for validation used the 20~ms starting point.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{plots/figures/01_cutoff.pdf}
+\caption{Disagreement with the full-window policy on identical states across eight observation cutoffs. A later observation changes the data available to the policy. Moving only the preparation start leaves that data unchanged.}
+\label{agree}
+\end{figure}
+
+A known occupancy override eliminated table computation for 1,553 states. The remaining 5,743 states required 22,972 candidate scores, or \TAScores{} scores per state overall. Each score may follow a different computational path. Across all states the direct policy entered the ensemble path 4,208 times, compared with 16,910 candidate entries under staging. These counts distinguish the number of candidate evaluations from the number of neural scoring operations.
+
+\subsection{Timing}
+The direct and single-candidate methods exceeded the nominal 10~ms response budget in 147 and 150 of the 256 pilot cases. Their nearest-rank 99th percentiles were 69.48 and 126.93~ms. With preparation complete, the controller selected and registered the plan in 1 clock cycle (\TATickNs{}~ns) from sample release. Median and maximum preparation times were 256.14 and \TAPreMax{}~ms.
+
+\input{plots/tables/02_timing}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{plots/figures/02_timing.pdf}
+\caption{Projected readiness and deadline failures. The curves use the measured preparation times and a fixed observation cutoff. Table~\ref{tab:ta-02-timing} gives the corresponding RTL checks at selected leads.}
+\label{leads}
+\end{figure}
+
+Figure~\ref{leads} separates a late table from a late plan. At 300~ms, the slowest pilot case left 12.42~ms before sampling. This margin falls to approximately 12.11~ms at the low end of the clock calibration bracket. At 280~ms, buffering allowed 46 late tables to meet the deadline, leaving a minimum of 2.42~ms before $T$. The smallest whole-millisecond lead with no simulated miss in this sample was 278~ms. The margin there was only 0.42~ms, and 277~ms produced four misses.
+
+\subsection{Closed-loop comparison}
+We measured the sum of stopped time and insertion delay per vehicle. Across \TAJourneys{} vehicle trips per policy, the means were 17.8617~s at 300~ms and 17.8360~s at 10~ms. The paired difference (300 minus 10~ms) was \TADelay{}~ms per vehicle, with a 95\% interval from $\TALower{}$ to $\TAUpper{}$~ms. This interval includes zero. With the later cutoff, mean delay fell in 118 scenarios, rose in 114 and stayed the same in 152. Figure~\ref{fig:delay} shows the effect of excluding pairs with braking warnings.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{plots/figures/03_delay.pdf}
+\caption{Paired difference in mean delay per trip for the 300~ms cutoff minus the 10~ms cutoff. The vertical line denotes no difference. Resampling preserves the 48 seed blocks.}
+\label{fig:delay}
+\end{figure}
+
+
+We also tracked the first vehicle detected on a previously quiet axis in the final second. We required the preceding five seconds to be free of detections on that axis, kept the earliest eligible vehicle per boundary and fixed each vehicle identity using the full-window trajectory. Among 484 such vehicles, 22 had lower delay at 10~ms, 11 had higher delay and 451 were unchanged. The estimated mean reduction was 39.3~ms (95\% interval 4.0 to 77.4~ms). Excluding pairs with any emergency-braking warning in either simulation left 341 vehicles and a mean reduction of 25.9~ms (interval $-15.7$ to $70.7$~ms). We treat this subgroup as exploratory. The warning-based restriction is a sensitivity analysis and may itself change the mix of traffic.
+
+\section{Conclusion and Future Work}
+On the KV260, the controller used the final observation to select and register a prepared plan in 1 clock cycle. Moving the cutoff from 300 to 10~ms reduced disagreement with the full-window policy from \TAEarlyCount{} to \TALateCount{} decisions out of \TASampleN{}. The controller evaluated \TAScores{} candidates per decision on average. These timing results apply to the sampled workload, the two-bit detection input and the MicroBlaze implementation.
+
+Future hardware tests will release the sample independently of table completion. Using a common deadline, we will compare validation and table preparation at the same start time. The 300~ms lead provides a reference point, while 280 and 250~ms exercise buffering and deadline handling. We will also compare dynamic power with and without the occupancy shortcut, measure the fraction of timely writes as one processor serves more intersections, and time the complete path from sensor transmission to signal actuation.
+\end{document}

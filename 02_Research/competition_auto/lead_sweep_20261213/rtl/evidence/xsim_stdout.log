@@ -1,0 +1,29 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec 13 04:56:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sweep/xsim_script.tcl
+# xsim {sweep} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+DIRECTED_PASS adjacent simultaneous on_time late stale duplicate malformed reset invalid_start
+LEAD 1000 rows=256 not_ready=0 recovered=0 missed=0
+LEAD 500 rows=256 not_ready=0 recovered=0 missed=0
+LEAD 300 rows=256 not_ready=0 recovered=0 missed=0
+LEAD 288 rows=256 not_ready=0 recovered=0 missed=0
+LEAD 287 rows=256 not_ready=4 recovered=4 missed=0
+LEAD 280 rows=256 not_ready=46 recovered=46 missed=0
+LEAD 278 rows=256 not_ready=59 recovered=59 missed=0
+LEAD 277 rows=256 not_ready=69 recovered=65 missed=4
+LEAD 275 rows=256 not_ready=78 recovered=69 missed=9
+LEAD 250 rows=256 not_ready=138 recovered=4 missed=134
+LEAD 100 rows=256 not_ready=150 recovered=0 missed=150
+SELECTOR_PASS traces=2816
+$finish called at time : 116080 ns : File "PROJECT_ROOT/tmp/kv260/elastic_2/tb.sv" Line 127
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 04:56:09 2026...

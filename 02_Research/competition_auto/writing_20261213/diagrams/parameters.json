@@ -1,0 +1,27 @@
+{
+  "ns_green_s": 11,
+  "lead_ms": 300,
+  "cutoff_ms": 10,
+  "pre_ticks": 13393127,
+  "frequency_hz": 48249884.87421182,
+  "directed": [
+    {
+      "trial": 60002,
+      "S": 8,
+      "P": 9,
+      "D": 10,
+      "table_word": "4321",
+      "sample": 0,
+      "id": 1
+    },
+    {
+      "trial": 60003,
+      "S": 8,
+      "P": 10,
+      "D": 10,
+      "table_word": "4321",
+      "sample": 3,
+      "id": 4
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "purpose": "Sample 224 inference only",
+  "seed": 2067273827,
+  "profile": "balanced",
+  "turn": 0,
+  "cycle": 4,
+  "slot": 224,
+  "source_row_zero_based": 4715,
+  "progress": "10 ms before the cycle boundary",
+  "last_code": "10",
+  "last_occupancy_mask": 0,
+  "prefix": [
+    3,
+    0,
+    6,
+    9,
+    6,
+    6,
+    9,
+    8
+  ],
+  "ns_seconds_by_code": {
+    "00": 11,
+    "01": 9,
+    "10": 13,
+    "11": 12
+  },
+  "plan_id_10": 5,
+  "network_seeds": [
+    70701,
+    70702,
+    70703
+  ],
+  "shape": [
+    8,
+    32,
+    16,
+    9
+  ],
+  "network_tensor_layout": [
+    "W1 [in, hidden1]",
+    "b1",
+    "W2 [hidden1, hidden2]",
+    "b2",
+    "W3 [hidden2, action]",
+    "b3"
+  ],
+  "cart_original_nodes": 621,
+  "cart_retained_nodes": 29,
+  "per_net": {
+    "states": 60800,
+    "simulated_branches": 547200,
+    "updates": 3738,
+    "gamma": 0.9
+  },
+  "weights_sha256": "e3f8e7fa131f1ec579caa36731cef52fcfca68f3522bd577dd17c8ed771381f8",
+  "firmware_image_sha256": "b54e3b04d750b7931b0e8b33e0e7b122c06a32568932ebf2c052c42690ff0612",
+  "source_base": "TrafficAgent/competition_auto",
+  "source_sha256": {
+    "short_lead_20261213/frozen/submission_study/inputs/tree_step1.json": "65b145b131a9249c01cd522f11fc4de65dd58a1d01014c47a1147412c9bd0648",
+    "short_lead_20261213/frozen/submission_study/inputs/development_lock.json": "b6ad6199fe7f1a340d51a10f6bfaaa27853f1eeb00da711d7d340ad6bd8f0b94",
+    "short_lead_20261213/frozen/submission_study/model.py": "3c9b4e6a89e09511af5bae2f506bfc5b0ef17c3fa4b78eba704f1eb885e82911",
+    "short_lead_20261213/frozen/occupancy_20261212/policy.py": "2984cc36f178581ecb800e46fedb76c6cc0bcc97ee68167ee446c3e985b90e8a",
+    "short_lead_20261213/micro.py": "6d91897baa1ce7d5b266dcb0a44e7045525ea9b48f42cf46aa5b394b0cb5feeb",
+    "lead_sweep_20261213/control/inputs.csv": "a529c849c133fa9c9103f5e5de98d35d73e019f6e749653d24ed1b8713758ec1",
+    "lead_sweep_20261213/data/trials.csv": "33923fbd2d14e2649645c72cec5c7161b800ecccf11d02ad9dcdef5196de4aac",
+    "timing_sensitivity/tree_grid.py": "cd3534e8d110c3fedc24a7570d41e391185af2b449e57f84f59c382bc265aaf1",
+    "timing_sensitivity/train_grid.py": "7b44f1472cb4a86787b38be8c6577b5baf95997f3081f09442788ea215a7df60",
+    "timing_sensitivity/README.md": "0c2fa6569952cff56fb1854bcb9a3631b943660e8db85c833735112f0d4ce183",
+    "dqn_lab/paired.py": "44ef6dce399fa9e5c297cc259b7261d11de16a37ccd1d1fc4da8dbf5d70de309",
+    "dqn_lab/train.py": "8f94996c22dd94a623a6af46960373754db1fab9ff734ff864e8bad749504b2a",
+    "kv_e2e_20261213/firmware/firmware.json": "c3a22c431d60bb5064c1ece7b4b474f8c0756a5d9f6042ccd27a114fa5ea9927",
+    "short_lead_20261213/study.py": "e331d5ba058c0ba8abad3a665639024cabef86d4d0d010bf2ea7f8484106455b",
+    "lead_sweep_20261213/controls.py": "1fc1f84c83add8559aea94362a6e97b83b8d41ebc8ad23f7bf3d65b50cb31573",
+    "short_lead_20261213/frozen/submission_study/inputs/step1_70701.npz": "2f7ab81c07973cf064b07652c6faa38ef55222441c581c8946d2110225c23778",
+    "timing_sensitivity/models/step1_70701.json": "24c4bccc059ffad33168035626c460d575cc30f2977d9c3cc02615f04de94c4d",
+    "short_lead_20261213/frozen/submission_study/inputs/step1_70702.npz": "6b1bc75633ff48b1997e0d9b18644570888d418056a32d873e4518313520bf40",
+    "timing_sensitivity/models/step1_70702.json": "23087f1acad1317ecc3ed03a010a79b0bf14b40fe338476ac6ebd83a530308f7",
+    "short_lead_20261213/frozen/submission_study/inputs/step1_70703.npz": "1e64b38257b133d2881b1f9c39518583b36236dbcbc478b36ea83101635c0715",
+    "timing_sensitivity/models/step1_70703.json": "873152c19af06b81473fd4f3b720199f9f6d61a364ae03539dd01560f8dfc3e5",
+    "kv_e2e_20261213/firmware/src/kernel.c": "831afa8b1045ab15c74109589063f94e6ea4b168e9b7c7a9bc3898fa79347d7a",
+    "kv_e2e_20261213/firmware/src/ref/model/fine_parameters.h": "c70d890e2b2edc8763c3b567e086184b954c032126c492780ec9462190a6f8a8",
+    "kv_e2e_20261213/firmware/src/ref/prepare.c": "b6930fdae7d2a09be8db46b7af6fa0b7c63eb6526736209cfd07efd511abdd75",
+    "kv_e2e_20261213/firmware/src/ref/occ.c": "1b8007b76d98eade4d363bd0af72d5c07ee757f9266938b2a96f73bc0685776b",
+    "kv_e2e_20261213/firmware/steps.c": "0786e343fddf56d244d9ba5252f161a5a5399890f94b3ddccb583bf5f39f49c8",
+    "kv_e2e_20261213/firmware/client.c": "e2beb32e3695ce0bf31412f3a4599ebd66c930d2fc1a3626047b6d087e22b9ae"
+  }
+}

@@ -1,0 +1,31 @@
+﻿簡報頁,資料類型,項目,數值,單位,相對路徑,欄位或篩選條件,適用範圍
+3 / 10,案例,北上車的南北綠燈,11 → 13,s,02_Research/competition_auto/lead_sweep_20261213/control/inputs.csv,"seed=2067273827, profile=balanced, turn=0, cycle=4, y300 → y10",東西向為 24 減南北秒數
+7,訓練,CART 節點數,621,節點,02_Research/competition_auto/writing_20261213/deck/verifyModel/provenance.json,cart_original_nodes,案例重算檔只用 29 個節點
+8,訓練,Double DQN,3 × (8 → 32 → 16 → 9),網路架構,02_Research/competition_auto/writing_20261213/deck/verifyModel/provenance.json,"shape, network_seeds, per_net","每個網路 60,800 個狀態及 3,738 次更新"
+9,推論,局部修正,±2,s,02_Research/competition_auto/short_lead_20261213/frozen/submission_study/model.py,decide,平均增益高於增益標準差才採納神經網路修正
+11,案例,偵測碼 00、01、10、11,11 / 9 / 13 / 12,s,02_Research/competition_auto/writing_20261213/deck/verifyModel/provenance.json,ns_seconds_by_code,此狀態的南北綠燈，其他狀態會改變
+12,計算成本,可略過備表,1553 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/work.csv,"n=7296, skip_by_mask",取樣前已知會採高占用優先配時
+12,計算成本,平均候選評分,22972 / 7296 ≈ 3.15,組／決策,02_Research/competition_auto/lead_sweep_20261213/results/work.csv,full_scorings / n,相對固定 4 組約減 21.29%。不可換算為節電幅度
+13,設備,主機 CPU,Intel Core Ultra 5 225,型號,02_Research/competition_auto/short_lead_20261213/cpu/measured/metadata.json,cpu,主機負責 CPU 訓練及模擬，型號紀錄來自本機基準測試
+13,獨立影片測試,前景分割,RTX 3060 Ti,型號,02_Research/competition_auto/holdout/initial_prediction_record.json,"device, gpu_name, gpu_kernel_calls",CUDA 影像前處理，與配時模型訓練和板測分開
+13,設備,板上推論,MicroBlaze,軟核心,02_Research/competition_auto/kv_e2e_20261213/firmware/NOTES.md,MicroBlaze policy client,32 位元，FPGA 內執行，無 Arm 或 Linux 參與
+13,板測,校正時脈,48.249885,MHz,02_Research/competition_auto/kv_e2e_20261213/board/calibration.csv,hz_est,1e9 / hz_est 約為 20.73 ns
+14,固定車流,倒數 500 ms 配時差異,549 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=500, different_from_full, n, different_pct",7.52467%，基準為完整觀測
+14,固定車流,倒數 300 ms 配時差異,335 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=300, different_from_full, n, different_pct",4.59156%，基準為完整觀測
+14,固定車流,倒數 280 ms 配時差異,317 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=280, different_from_full, n, different_pct",4.34485%，基準為完整觀測
+14,固定車流,倒數 250 ms 配時差異,292 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=250, different_from_full, n, different_pct",4.00219%，基準為完整觀測
+14,固定車流,倒數 100 ms 配時差異,111 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=100, different_from_full, n, different_pct",1.52138%，基準為完整觀測
+14,固定車流,倒數 50 ms 配時差異,55 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=50, different_from_full, n, different_pct",0.75384%，基準為完整觀測
+14,固定車流,倒數 20 ms 配時差異,18 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=20, different_from_full, n, different_pct",0.24671%，基準為完整觀測
+14,固定車流,倒數 10 ms 配時差異,7 / 7296,次,02_Research/competition_auto/lead_sweep_20261213/results/cutoffs.csv,"early_ms=10, different_from_full, n, different_pct",0.09594%，基準為完整觀測
+16,板測案例,取樣至寫入,65.53 ms / 121.45 ms / 20.73 ns,依列示,02_Research/competition_auto/kv_e2e_20261213/board/trials.csv,"slot=224, method, post_us",依序為 direct、validate、four。原始單位 µs
+17,板測,direct 逾時筆數,147 / 256,次,02_Research/competition_auto/lead_sweep_20261213/results/measured.csv,"method=direct, above_gap, n",最後資料可讀到本地暫存器。four 在準備完成後才送出最後輸入
+17,板測,validate 逾時筆數,150 / 256,次,02_Research/competition_auto/lead_sweep_20261213/results/measured.csv,"method=validate, above_gap, n",最後資料可讀到本地暫存器。four 在準備完成後才送出最後輸入
+17,板測,four 逾時筆數,0 / 256,次,02_Research/competition_auto/lead_sweep_20261213/results/measured.csv,"method=four, above_gap, n",最後資料可讀到本地暫存器。four 在準備完成後才送出最後輸入
+17,板測,最大備表時間,277.57842397,ms,02_Research/competition_auto/lead_sweep_20261213/results/measured.csv,"method=four, pre_max_ms",與取樣後查表時間分開計算
+17,板測,查表和寫入,1,clock cycle,02_Research/competition_auto/kv_e2e_20261213/board/trials.csv,"method=four, post_ticks",196 筆走備表，60 筆採優先規則
+18,板測,直接推論的神經網路分支,147 / 147,次逾時,02_Research/competition_auto/kv_e2e_20261213/board/by_path.csv,"group=ensemble, method=direct, late, n",本批選取的資料
+19,SUMO 閉迴路,延誤減少／增加／持平,118 / 114 / 152,情境,02_Research/competition_auto/lead_sweep_20261213/results/closed_loop.csv,"sample=all, metric=network, improved_at_10, worsened_at_10, unchanged",2 種配時均假設準時送達
+19,SUMO 閉迴路,每車延誤差,25.67,ms,02_Research/competition_auto/lead_sweep_20261213/results/closed_loop.csv,"sample=all, metric=network, delta_s, lower_s, upper_s",300 ms 減 10 ms。95% 區間約 −6.8 至 +58.7 ms，涵蓋 0
+6,排程推算,預留餘裕,12.42,ms,02_Research/competition_auto/lead_sweep_20261213/results/sweep.csv,"lead_ms=300, min_ready_slack_ms",用 300 − 10 − 277.58 回推，獨立於板測
+補充,RTL 重播,選擇器測試,2816,筆,02_Research/competition_auto/lead_sweep_20261213/results/verified.json,counts.simulated_selector_traces,11 個提前量 × 256 筆。與 768 筆板上量測分開

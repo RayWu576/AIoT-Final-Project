@@ -1,0 +1,23 @@
+{
+  "i": 21,
+  "appendix": true,
+  "zh": "參考文獻",
+  "cue": "這頁供討論時查閱，不計入 20 分鐘主講。",
+  "script": "IntelliLight 是交通號誌控制的相關研究。決策樹與 Double DQN 的文獻分別對應基準配時和局部調整。車流模擬使用 SUMO。",
+  "trans": "",
+  "source": "https://doi.org/10.1145/3219819.3220096\nhttps://doi.org/10.1609/aaai.v30i1.10295\nhttps://doi.org/10.1109/ITSC.2018.8569938",
+  "text": [
+    "TrafficAgent",
+    "APPENDIX",
+    "21",
+    "References",
+    "Traffic signal control",
+    "H. Wei, G. Zheng, H. Yao and Z. Li, “IntelliLight: A Reinforcement Learning Approach for Intelligent Traffic Light Control,” KDD, 2018, pp. 2496–2505.",
+    "Decision trees",
+    "L. Breiman, J. H. Friedman, R. A. Olshen and C. J. Stone, Classification and Regression Trees, Wadsworth, 1984.",
+    "Double DQN",
+    "H. van Hasselt, A. Guez and D. Silver, “Deep Reinforcement Learning with Double Q-Learning,” AAAI, 2016, pp. 2094–2100.",
+    "Traffic simulation",
+    "P. A. Lopez et al., “Microscopic Traffic Simulation using SUMO,” IEEE ITSC, 2018, pp. 2575–2582."
+  ]
+}

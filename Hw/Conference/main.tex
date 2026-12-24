@@ -1,0 +1,96 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\input{authors}
+\hypersetup{pdftitle={Separating Preparation Time from Observation Cutoff in Fixed-Cycle Traffic Signal Control},pdfauthor={\FirstAuthor, \SecondAuthor, \ThirdAuthor}}
+\begin{document}
+\title{Separating Preparation Time from Observation Cutoff in Fixed-Cycle Traffic Signal Control}
+\author{\IEEEauthorblockN{\FirstAuthor\qquad \SecondAuthor\qquad \ThirdAuthor}}
+\maketitle
+\begin{abstract}
+A traffic signal controller can miss late arrivals if it stops sensing when it begins to compute the next green split. We separate these events by preparing plans for all four possible values of two final detection bits. In 7,296 matched decisions at a simulated intersection, moving the observation cutoff from 300 to 10~ms before the cycle boundary reduced disagreements with a full-window reference from 335 to 7. The policy evaluated 3.15 candidates per decision on average. On a KV260, preparation took up to 277.58~ms. After preparation, the selection circuit registered the plan in one clock cycle (20.73~ns) for all 256 test inputs. Across 384 paired scenarios, the confidence interval for the difference in mean vehicle delay included zero.
+\end{abstract}
+\begin{IEEEkeywords}
+traffic signal control, inference scheduling, FPGA, embedded systems
+\end{IEEEkeywords}
+
+\section{Introduction}
+A vehicle entered a detector zone 80~m upstream of a simulated intersection just 17~ms before the next signal cycle. A controller that sampled 20~ms before the boundary would have allocated 11~s of green to the north--south approach. Sampling 10~ms before the boundary changed that allocation to 13~s, but left only 10~ms to deliver the plan. Starting the full computation at that point took 65.53~ms on our embedded processor.
+
+Learning-based controllers such as IntelliLight~\cite{wei2018} use traffic observations to select signal actions. We study when a fixed controller can use those observations. Our design starts computation while the detectors are still active. We measure the cost of preparing multiple plans, the time required to select one, and the effect of the observation cutoff on subsequent traffic.
+
+\section{Controller and Scheduling}
+\subsection{Fixed policy}
+Each 30~s cycle allocates 24~s of green between two axes, with two 2~s yellow intervals and two 1~s all-red intervals. The north--south green duration ranges from 8 to 16~s in 1~s steps. The east--west approach receives the remaining green time.
+
+We train the policy offline in a simplified queue simulator. A classification tree~\cite{cart} maps two queue estimates and two detection counts to a baseline split. Labels minimize simulated cumulative queue length over the next cycle. Three independently trained Double DQNs~\cite{ddqn} also use detection counts from the preceding two cycles. Each network has eight inputs, hidden layers of 32 and 16 units, and nine action values. The controller handles persistent directional demand and high load with separate rules. Otherwise, it searches within 2~s of the tree output and accepts a change only when the mean gain in action value exceeds the standard deviation across networks. It predicts the split in both axis orderings, expresses both predictions as north--south durations, averages them and rounds half-second ties toward 12~s.
+
+\subsection{Preparing for the last observation}
+Let $T$ denote the cycle boundary. Preparation begins at $T-L$ and sensing ends at $T-h$, leaving $L-h$ for preparation before the sample. We freeze the history at the start of the final all-red second. For each possible pair of final detection bits $b$, the processor updates the input features and computes a candidate $A[b]$. At the cutoff, the first bit indicates north--south presence and the second east--west presence. In the opening example, the four entries for $00,01,10,11$ were 11, 9, 13 and 12~s, respectively.
+
+An occupancy rule takes precedence. For each axis the controller checks whether any detector reaches 50\% occupancy in the current or preceding two cycles. The current cycle uses a fixed 30~s denominator. If one axis qualifies, it receives 16~s. If both qualify, each receives 12~s. Once a flag is set, at least one priority rule will apply, so the processor can skip all four evaluations. Final flags still determine which rule applies.
+
+\section{Experimental Design}
+\subsection{Matched observations and closed-loop traffic}
+We used SUMO 1.28.0~\cite{sumo} with a 10~ms step. We combined 48 seeds, four traffic profiles (balanced, direction switch, bursty and overloaded) and two orientations. Each 600~s demand period began with a fixed split and yielded 19 subsequent decisions. The synthetic detector model assigned a 10\% miss probability to a positive observation. For an empty observation, the false detection probability was 2\% times the observed fraction of the second. All cutoffs shared the same random draw per axis and second.
+
+For each decision $i$, we recorded the split $g_i(h)$ at eight cutoffs along the same full-observation trajectory. Let $M(h)$ count decisions whose split differs from $g_i(0)$. The disagreement rate is
+\begin{equation}
+ d(h) = M(h)/N, \qquad N=7{,}296.
+\end{equation}
+The reference $g_i(0)$ observes the entire cycle with no time reserved for computation. It measures policy agreement and provides no guarantee of optimal traffic flow.
+
+We separately applied the 300 and 10~ms cutoff policies in closed loop under matched demand. Both policies assumed timely delivery. We measured stopped time plus insertion delay per trip after allowing the network to drain. We estimated a paired 95\% interval by resampling the 48 seeds 10,000 times, keeping each seed's profiles and orientations together.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\columnwidth]{cutoffs.pdf}
+\caption{Disagreement with the full-window policy. Each cutoff uses the same 7,296 states. A smaller cutoff leaves less time for the final response.}
+\label{fig:cut}
+\end{figure}
+
+\balance
+\subsection{KV260 measurement boundary}
+A 32-bit MicroBlaze soft processor in the KV260 programmable logic ran the policy in C with software double precision. We selected all 28 inputs whose detection or occupancy flags changed between 20 and 10~ms before the boundary, plus 228 other inputs. Each state ran all three schedules in rotating order. The sample deliberately overrepresents changes. Its deadline miss rates describe this workload.
+
+Direct evaluation starts at the final sample. Validation starts one plan at $T-20$~ms and recomputes if the input changes. In the prepared schedule the test circuit releases the last observation 256 clock cycles after preparation completes. This isolates lookup and register write time. A separate instruction model verified the firmware outputs for all 7,296 inputs under each schedule. The timer runs from availability of the final input to the local register write. It excludes communication with a physical signal. We calibrated the clock at 48.25~MHz.
+
+\section{Results}
+\subsection{Observation fidelity and work}
+Figure~\ref{fig:cut} shows a reduction from 4.592\% disagreement at 300~ms to 0.096\% at 10~ms. The paired reduction was 4.50 percentage points (95\% interval 3.95 to 5.04). The priority rule skipped 1,553 tables. The other 5,743 decisions required 22,972 candidate evaluations, averaging 3.15 across all 7,296 decisions. Relative to computing four plans for every input, the shortcut saved 21.29\% of candidate evaluations. Each candidate can follow a different path through the controller, so the count alone cannot predict energy consumption.
+
+\begin{table}[!b]
+\caption{KV260 response after the final input becomes available}
+\label{tab:kv}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\hline
+Schedule & Median & 99th percentile & Over 10~ms\\
+\hline
+Direct & 62.95~ms & 69.48~ms & 147/256\\
+Validate one plan & 53.40~ms & 126.93~ms & 150/256\\
+Prepared table & 20.73~ns & 20.73~ns & 0/256\\
+\hline
+\end{tabular*}
+\end{table}
+
+\subsection{Response time and preparation budget}
+All three schedules returned the same split on each input. The 147 direct misses all involved neural scoring. In the opening example, validation had to finish the first plan and then recompute, taking 121.45~ms after sampling. With the table ready, the FPGA selected and registered the plan in one clock cycle (Table~\ref{tab:kv}). Preparing this example took 267.43~ms. Across the batch, 196 inputs required tables and 60 used the occupancy rule.
+
+The longest preparation took 277.58~ms. At $L=300$~ms and $h=10$~ms, the projected minimum margin before sampling was 12.42~ms. To test independent arrivals, we replayed the measured durations in a separate RTL simulation. A buffer holds the earlier input until both are present, then registers the plan on the next clock edge. With $L=280$~ms, 46 tables arrived after the sample but all writes met the boundary. At 277~ms, four writes missed it. These projections distinguish a late table from a late decision.
+
+\subsection{Vehicle delay}
+Across 174,856 trips per policy, mean delay fell from 17.8617 to 17.8360~s. The paired difference (300~ms minus 10~ms cutoff) was 25.7~ms per trip, with a 95\% interval of $-6.8$ to $58.7$~ms. Delay fell in 118 scenarios, rose in 114 and stayed equal in 152. The example vehicle waited zero seconds under both splits. Shifting green time can benefit following vehicles while reducing service on the other axis.
+
+\section{Conclusion}
+Preparing four alternatives let the controller use a later observation while keeping the last operation to one clock cycle. The measured benefit was closer agreement with the full-window policy. The effect on vehicle delay varied by scenario. Future work will test independent sample timing on hardware and measure energy and end-to-end latency across multiple intersections.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with the experiment code, data analysis, figure preparation and drafting of the abstract and Sections I--V.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
+

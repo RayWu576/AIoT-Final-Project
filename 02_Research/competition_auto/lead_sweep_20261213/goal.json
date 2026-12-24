@@ -1,0 +1,15 @@
+{
+  "objective": "Separate computation launch from observation cutoff. Prepare reproducible results for manuscript writing without changing the board.",
+  "targets": {
+    "board_records": 768,
+    "firmware_model_outputs": 21888,
+    "simulated_selector_traces": 2816,
+    "rtl_leads": 11,
+    "matched_trajectories": 384,
+    "paired_states": 7296,
+    "passive_cutoffs": 8,
+    "ms_sweep_points": 991, "closed_loop_pairs": 384, "new_rollouts": 243
+  },
+  "scope": "No ARM or live traffic. Each new launch timing is a paired projection or RTL replay. Independent sample release on hardware remains open."
+}
+

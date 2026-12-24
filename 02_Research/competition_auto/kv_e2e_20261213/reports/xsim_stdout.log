@@ -1,0 +1,56 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Dec 13 04:36:12 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/e2e_model/xsim_script.tcl
+# xsim {e2e_model} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+boot           1 00000000 xxxxxxxx 0 0
+boot           2 00000000 xxxxxxxx 0 0
+boot           3 00000000 xxxxxxxx 0 0
+boot           4 00000000 xxxxxxxx 1 0
+boot           5 00000004 b0000001 1 1
+boot           6 00000008 3020fff0 1 1
+boot           7 0000000c 30400000 1 1
+boot           8 00000010 31a00000 1 1
+boot           9 00000014 b9fc0020 1 1
+boot          10 00000018 80000000 1 1
+boot          11 00000020 b8000000 1 1
+boot          12 00000024 b0004000 1 1
+boot          13 00000028 e8600000 1 1
+boot          14 0000002c bc430298 1 1
+boot          15 00000030 3021ff8c 1 1
+boot          16 00000034 fa610048 1 1
+boot          17 00000034 fac1004c 0 1
+WRITE          85 addr 40000014 value 00010001
+WRITE         557 addr 40000020 value 00010000
+WRITE         568 addr 40000028 value 00010002
+WRITE         618 addr 40000014 value 00020001
+WRITE         822 addr 40000018 value 00020000
+WRITE        5667 addr 40000020 value 00020000
+WRITE        5678 addr 40000028 value 00020002
+WRITE        5728 addr 40000014 value 00030001
+WRITE        5783 addr 40000018 value 00030000
+WRITE        6061 addr 40000028 value 00030002
+WRITE        6111 addr 40000014 value 00040001
+WRITE        7172 addr 40000018 value 00040000
+WRITE       11162 addr 40000020 value 00040007
+WRITE       11173 addr 40000028 value 00040002
+WRITE       11223 addr 40000014 value 00050001
+WRITE       14748 addr 40000018 value 00051177
+WRITE       15026 addr 40000028 value 00050002
+WRITE       15076 addr 40000014 value 00060001
+WRITE       16405 addr 40000020 value 00060007
+WRITE       16416 addr 40000028 value 00060002
+RESULT slot=          0 a=0001000000000000000000d8 b=00020100000000cc00000031 c=000302000000003700000001
+RESULT slot=          1 a=000600770000000000000431 b=000401770000042500000033 c=0005027700000dc500000001
+CPU_SIM_PASS trials=6
+$finish called at time : 164470 ns : File "PROJECT_ROOT/tmp/kv260/e2e/sim3/tb.sv" Line 27
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 04:36:17 2026...

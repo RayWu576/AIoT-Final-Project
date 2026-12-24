@@ -1,0 +1,25 @@
+% Requires \usepackage{booktabs} in the preamble.
+\begin{table}[t]
+\centering
+\caption{RTL replay of the same 256 preparation durations per lead. A recovered case lacks a table at sampling but reaches the register by the deadline. The cutoff is fixed at 10~ms.}
+\label{tab:ta-02-timing}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ (ms) & Not ready & Recovered & Missed \\
+\midrule
+1000 & 0 & 0 & 0 \\
+500 & 0 & 0 & 0 \\
+300 & 0 & 0 & 0 \\
+288 & 0 & 0 & 0 \\
+287 & 4 & 4 & 0 \\
+280 & 46 & 46 & 0 \\
+278 & 59 & 59 & 0 \\
+277 & 69 & 65 & 4 \\
+275 & 78 & 69 & 9 \\
+250 & 138 & 4 & 134 \\
+100 & 150 & 0 & 150 \\
+\bottomrule
+\end{tabular}
+\end{table}

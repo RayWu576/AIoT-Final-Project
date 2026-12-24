@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "counts": {
+    "board_records": 768,
+    "firmware_model_outputs": 21888,
+    "simulated_selector_traces": 2816,
+    "rtl_leads": 11,
+    "matched_trajectories": 384,
+    "paired_states": 7296,
+    "passive_cutoffs": 8,
+    "ms_sweep_points": 991,
+    "closed_loop_pairs": 384,
+    "new_rollouts": 243
+  },
+  "raw_sha256": "b370d13c349aa6576b2e8f49aeea1c9dd2d8534124a81dbeb91b72118ce405e9",
+  "firmware_sha256": "b54e3b04d750b7931b0e8b33e0e7b122c06a32568932ebf2c052c42690ff0612",
+  "control_sha256": "a529c849c133fa9c9103f5e5de98d35d73e019f6e749653d24ed1b8713758ec1"
+}

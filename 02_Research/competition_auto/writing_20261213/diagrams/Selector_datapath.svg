@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="540" viewBox="0 0 1260 540">
+  <title>Buffered selector datapath with independent input capture, occupancy override and deadline gating</title>
+  <rect width="1260" height="540" fill="#FFFFFF" />
+  <text x="14" y="75" fill="#182C27" font-size="26" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">Table</text>
+  <text x="14" y="106" fill="#496359" font-size="23" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">16 bits</text>
+  <text x="14" y="351" fill="#182C27" font-size="26" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">Sample</text>
+  <text x="14" y="382" fill="#496359" font-size="23" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">4 bits</text>
+  <rect x="148" y="27" width="230" height="138" fill="#DCEBE3" stroke="#164F41" stroke-width="2.5" />
+  <rect x="148" y="305" width="230" height="138" fill="#DCEBE3" stroke="#164F41" stroke-width="2.5" />
+  <polyline fill="none" points="86,85 147,85" stroke="#164F41" stroke-width="3" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="147,85 135,79.84 135,90.16" />
+  <polyline fill="none" points="100,363 147,363" stroke="#164F41" stroke-width="3" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="147,363 135,357.84 135,368.16" />
+  <polyline fill="none" points="148,128 162,137 148,146" stroke="#164F41" stroke-width="2.1" stroke-dasharray="none" />
+  <polyline fill="none" points="148,406 162,415 148,424" stroke="#164F41" stroke-width="2.1" stroke-dasharray="none" />
+  <text x="263" y="63" fill="#164F41" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Table register</text>
+  <text x="263" y="101" fill="#182C27" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">4 plan IDs × 4 bits</text>
+  <text x="268" y="143" fill="#496359" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">have_table</text>
+  <text x="263" y="342" fill="#164F41" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Sample register</text>
+  <text x="263" y="381" fill="#182C27" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Mask and index</text>
+  <text x="268" y="423" fill="#496359" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">have_sample</text>
+  <rect x="12" y="198" width="366" height="75" fill="#FFFFFF" stroke="#164F41" stroke-width="2.2" />
+  <text x="195" y="227" fill="#164F41" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Independent input checks</text>
+  <text x="195" y="257" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Valid, same tag, first arrival</text>
+  <polyline fill="none" points="262,198 262,166" stroke="#164F41" stroke-width="2.3" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="262,166 256.84,178 267.16,178" />
+  <text x="277" y="189" fill="#496359" font-size="21" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">EN</text>
+  <polyline fill="none" points="262,273 262,304" stroke="#164F41" stroke-width="2.3" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="262,304 267.16,292 256.84,292" />
+  <text x="277" y="297" fill="#496359" font-size="21" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">EN</text>
+  <polyline fill="none" points="509,17 625,51 625,207 509,241 509,17" stroke="#164F41" stroke-width="3" stroke-dasharray="none" />
+  <polyline fill="none" points="378,48 508,48" stroke="#164F41" stroke-width="2.6" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="508,48 496,42.84 496,53.16" />
+  <text x="533" y="56" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">00</text>
+  <polyline fill="none" points="378,80 448,80 448,96 508,96" stroke="#164F41" stroke-width="2.6" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="508,96 496,90.84 496,101.16" />
+  <text x="533" y="104" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">01</text>
+  <polyline fill="none" points="378,112 426,112 426,144 508,144" stroke="#164F41" stroke-width="2.6" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="508,144 496,138.84 496,149.16" />
+  <text x="533" y="152" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">10</text>
+  <polyline fill="none" points="378,144 404,144 404,192 508,192" stroke="#164F41" stroke-width="2.6" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="508,192 496,186.84 496,197.16" />
+  <text x="533" y="200" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">11</text>
+  <text x="584" y="134" fill="#164F41" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">4:1</text>
+  <polyline fill="none" points="378,348 567,348 567,225" stroke="#164F41" stroke-width="2.7" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="567,225 561.84,237 572.16,237" />
+  <text x="467" y="336" fill="#164F41" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Index [1:0]</text>
+  <polyline fill="none" points="813,85 930,119 930,289 813,323 813,85" stroke="#164F41" stroke-width="3" stroke-dasharray="none" />
+  <text x="873" y="47" fill="#8A481D" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Occupancy</text>
+  <text x="873" y="75" fill="#8A481D" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">override</text>
+  <polyline fill="none" points="625,129 812,129" stroke="#164F41" stroke-width="2.7" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="812,129 800,123.84 800,134.16" />
+  <text x="719" y="113" fill="#164F41" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID</text>
+  <text x="838" y="137" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">00</text>
+  <text x="838" y="187" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">01</text>
+  <text x="683" y="187" fill="#8A481D" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID 2</text>
+  <polyline fill="none" points="745,179 812,179" stroke="#8A481D" stroke-width="2.5" stroke-dasharray="none" />
+  <polygon fill="#8A481D" points="812,179 800,173.84 800,184.16" />
+  <text x="838" y="237" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">10</text>
+  <text x="683" y="237" fill="#8A481D" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID 1</text>
+  <polyline fill="none" points="745,229 812,229" stroke="#8A481D" stroke-width="2.5" stroke-dasharray="none" />
+  <polygon fill="#8A481D" points="812,229 800,223.84 800,234.16" />
+  <text x="838" y="287" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">11</text>
+  <text x="683" y="287" fill="#8A481D" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID 0</text>
+  <polyline fill="none" points="745,279 812,279" stroke="#8A481D" stroke-width="2.5" stroke-dasharray="none" />
+  <polygon fill="#8A481D" points="812,279 800,273.84 800,284.16" />
+  <text x="890" y="211" fill="#164F41" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">4:1</text>
+  <polyline fill="none" points="378,407 872,407 872,307" stroke="#8A481D" stroke-width="2.7" stroke-dasharray="none" />
+  <polygon fill="#8A481D" points="872,307 866.84,319 877.16,319" />
+  <text x="716" y="393" fill="#8A481D" font-size="24" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Mask [3:2]</text>
+  <rect x="1006" y="141" width="238" height="178" fill="#DCEBE3" stroke="#164F41" stroke-width="2.5" />
+  <polyline fill="none" points="930,204 1005,204" stroke="#164F41" stroke-width="2.7" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="1005,204 993,198.84 993,209.16" />
+  <polyline fill="none" points="1006,284 1020,293 1006,302" stroke="#164F41" stroke-width="2.1" stroke-dasharray="none" />
+  <text x="1125" y="180" fill="#164F41" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Output register</text>
+  <text x="1125" y="220" fill="#182C27" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Plan ID and tag</text>
+  <text x="1125" y="257" fill="#182C27" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">result_valid</text>
+  <text x="1125" y="296" fill="#182C27" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">eligible</text>
+  <rect x="1006" y="13" width="238" height="78" fill="#FFFFFF" stroke="#164F41" stroke-width="2.2" />
+  <text x="1125" y="44" fill="#164F41" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Both flags set</text>
+  <text x="1125" y="75" fill="#182C27" font-size="23" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">complete = 1</text>
+  <polyline fill="none" points="1125,91 1125,140" stroke="#164F41" stroke-width="2.5" stroke-dasharray="none" />
+  <polygon fill="#164F41" points="1125,140 1130.16,128 1119.84,128" />
+  <text x="1142" y="123" fill="#496359" font-size="21" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">EN</text>
+  <rect x="1006" y="366" width="238" height="77" fill="#FFFFFF" stroke="#8A481D" stroke-width="2.2" />
+  <text x="1125" y="397" fill="#8A481D" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Deadline check</text>
+  <text x="1125" y="428" fill="#182C27" font-size="24" font-weight="normal" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">now_tick ≤ due</text>
+  <polyline fill="none" points="1125,366 1125,320" stroke="#8A481D" stroke-width="2.6" stroke-dasharray="none" />
+  <polygon fill="#8A481D" points="1125,320 1119.84,332 1130.16,332" />
+  <polyline fill="none" points="12,464 1244,464" stroke="#BDCEC5" stroke-width="1.9" stroke-dasharray="none" />
+  <text x="12" y="507" fill="#182C27" font-size="25" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">Only table IDs 0 through 8 are accepted.</text>
+  <text x="1244" y="507" fill="#164F41" font-size="25" font-weight="bold" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">Use the plan only when result_valid and eligible are both high.</text>
+</svg>

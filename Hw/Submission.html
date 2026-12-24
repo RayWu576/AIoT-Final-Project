@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 13 組 · IoT 期末報告繳交單</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f7ef;color:#153c32;font:16px/1.6 "Microsoft JhengHei",sans-serif}main{width:min(940px,92%);margin:36px auto 44px}
+header,footer,.bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:3px solid;padding-bottom:10px;font-weight:700}header span{font:italic bold 21px Georgia}
+h1{font:600 clamp(25px,4vw,40px)/1.12 Georgia,serif;letter-spacing:-.6px;text-align:center;max-width:830px;margin:30px auto 8px;text-wrap:balance}
+.sub{text-align:center;font:italic 23px Georgia;color:#2b6756;margin:12px 0 22px}
+.authors{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:22px;gap:6px}
+.authors b{font:600 21px/1.4 Georgia;display:block;width:100%;overflow-wrap:anywhere}
+
+small,.id{color:#50665e;font-size:14px}.id{font:16px Georgia;letter-spacing:.6px;display:block}
+section{padding:16px 0;border-top:1px solid #a7b5ab}
+h2{font-size:20px;margin:0 0 5px}p{margin:5px 0 10px}
+a{color:#1e5747;text-underline-offset:4px}a:hover{color:#965522}.tools{justify-content:start;gap:9px 24px}
+label{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;margin:9px 0;font-weight:600}
+input{min-width:0;font:16px system-ui;padding:9px 12px;color:#143e34;border:1px solid #afbbb1;background:#fffef9}
+input:focus,button:focus{outline:2px solid #ab6334;outline-offset:2px}button{font:600 16px "Microsoft JhengHei",sans-serif;padding:9px 17px;border:1px solid #245541;color:white;background:#245541;cursor:pointer}
+button+button{background:none;color:#245541;margin-left:8px}
+footer{border-top:2px solid;padding-top:14px}#status{color:#90491c;font-weight:600}#preview{display:none}
+@media(max-width:620px){.authors{grid-template-columns:1fr;gap:12px}label{grid-template-columns:1fr}.tools{gap:10px 16px}main{margin-top:15px}}
+@media print{body{background:white;color:#142e25}main{width:100%}.screen,footer,header a,.authors,#links{display:none}#preview{display:block;white-space:pre-wrap;font:16px/1.8 "Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}h1{font-size:28px}a{color:inherit;text-decoration:none}}
+</style></head><body><main>
+<header><span>Internet of Things</span><a href="https://lms2020.nchu.edu.tw/course/homework/77230" target="_blank" rel="noopener">iLearning 期末報告</a><strong>第 13 組　繳交期限 2026.12.26</strong></header>
+<h1>Separating Preparation Time from Observation Cutoff in <span style="white-space:nowrap">Fixed-Cycle</span> Traffic Signal Control</h1>
+<div class="sub">TrafficAgent &nbsp; · &nbsp; Group 13</div>
+<div class="authors"><div><b>Po Sheng Wei</b><span class="id">7114056191</span></div><div><b>Jen Kai Chen</b><span class="id">7115056001</span></div><div><b>Chi Jui Wu</b><span class="id">7115056004</span></div></div>
+<section class="screen"><h2>課堂報告與錄影</h2><div class="tools"><a href="index.html">播放 Demo 網頁</a><a href="Group13_Recording_10m15s.pdf">10 分 15 秒口白</a><a href="Group13_Presentation.pdf">21 頁簡報</a><a href="Group13_Talk_20min.pdf">20 分鐘講稿</a></div></section>
+<section id="links"><h2>繳交連結</h2><small>請先核對既有課程儲存庫已包含這次專案，再填入公開網址。建議用登出狀態測試所有連結。</small>
+<label>GitHub<input type="url" id="repo" value="https://github.com/cachouuu/IoT"></label>
+<label>Demo 網頁<input type="url" id="demo" placeholder="已發布的網頁網址"></label>
+<label>YouTube<input type="url" id="video" placeholder="組員錄製並上傳的影片網址"></label>
+</section><pre id="preview"></pre>
+<section><h2>論文附件</h2><a href="Conference/TrafficAgent_ICCE_TW_2027.pdf">TrafficAgent_ICCE_TW_2027.pdf</a>　IEEE ICCE-TW 2027 英文雙欄稿，2 頁。
+<p class="screen"><small>由組長將連結及論文 PDF 一併繳交。論文附件及課堂報告使用同一作者順序，論文只顯示英文姓名。</small></p></section>
+<footer><span role="status" id="status"></span><div><button id="export">下載繳交文字</button><button id="print">列印或存成 PDF</button></div></footer>
+<p class="screen"><small>本頁只在瀏覽器處理輸入內容。請在關閉視窗前下載文字，並另外附上論文檔。</small></p>
+</main><script>
+const el=id=>document.getElementById(id), val=id=>el(id).value.trim();
+const labels={repo:'GitHub',demo:'Demo 網頁',video:'YouTube'};
+function refresh(){
+let missing=[];
+let lines=['Po Sheng Wei　7114056191','Jen Kai Chen　7115056001','Chi Jui Wu　7115056004',''];
+for (let id of Object.keys(labels)){
+let u=val(id),valid=false;try{let a=new URL(u);valid=/^https?:$/.test(a.protocol)&&!!a.hostname&&!a.username&&!a.password;if(id==='repo')valid=valid&&/(^|\.)github\.com$/i.test(a.hostname);if(id==='video')valid=valid&&/(^|\.)(youtube\.com|youtu\.be)$/i.test(a.hostname)}catch{}
+if(!valid)missing.push(labels[id]);lines.push(labels[id]+'　'+(valid?u:'待補有效網址'))}
+el('status').textContent=missing.length?'待補　'+missing.join('、'):'欄位已填妥，請確認連結可供老師開啟。';
+el('preview').textContent=lines.join('\n');return missing.length}
+document.addEventListener('input',refresh);refresh();window.addEventListener('beforeprint',refresh);
+el('print').onclick=()=>{refresh();window.print()};
+el('export').onclick=()=>{let n=refresh();let a=document.createElement('a');a.download=n?'Group13_Draft.txt':'Group13_Submission.txt';let txt=['IoT 期末報告　TrafficAgent · 第 13 組',document.querySelector('h1').textContent,'',el('preview').textContent,'','論文附件　TrafficAgent_ICCE_TW_2027.pdf'].join('\n').replace(/\n/g,'\r\n');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)};
+</script></body></html>

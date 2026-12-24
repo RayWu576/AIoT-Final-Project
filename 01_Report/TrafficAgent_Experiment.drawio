@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="ta-environment" name="Experimental setup">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1600" pageHeight="900" pageScale="1" background="#F8F6ED" connect="1" arrows="1" guides="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Experimental setup for TrafficAgent" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=51;fontStyle=0;fontColor=#153C32;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1500" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="The CPU prepares the models and traffic traces. The KV260 replays each input under three schedules." style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=29;fontStyle=2;fontColor=#824A20;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="100" width="1500" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=0;fontColor=#153C32;fillColor=none;strokeColor=#9AAFA5;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="183" width="520" height="433" as="geometry" />
+        </mxCell>
+        <mxCell id="pl" value="" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=0;fontColor=#153C32;fillColor=none;strokeColor=#9AAFA5;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="645" y="183" width="900" height="433" as="geometry" />
+        </mxCell>
+        <mxCell id="hosttitle" value="Host CPU    /    Intel Core Ultra 5 225" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=28;fontStyle=1;fontColor=#153C32;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="67" y="196" width="496" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="kvt" value="KV260 programmable logic    /    48.25 MHz" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=30;fontStyle=1;fontColor=#153C32;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="680" y="196" width="830" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="train" value="Train CART and 3 Double DQNs&#10;Python and NumPy" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=28;fontStyle=0;fontColor=#153C32;fillColor=#DDEAE2;strokeColor=#153C32;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="93" y="277" width="445" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="traces" value="Record traffic with SUMO 1.28.0&#10;History and final detector bits" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=0;fontColor=#153C32;fillColor=#DDEAE2;strokeColor=#153C32;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="93" y="451" width="445" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="proc" value="MicroBlaze soft CPU&#10;Compute candidate plans" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=1;fontColor=#153C32;fillColor=#DDEAE2;strokeColor=#153C32;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="685" y="277" width="360" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="buffer" value="Replay buffer&#10;Release the final sample" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=1;fontColor=#153C32;fillColor=#DDEAE2;strokeColor=#153C32;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="685" y="451" width="360" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="select" value="FPGA selector&#10;Read the prepared table" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=1;fontColor=#F8F6ED;fillColor=#153C32;strokeColor=#153C32;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="277" width="365" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="reg" value="Local register&#10;Store the selected plan" style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=27;fontStyle=1;fontColor=#F8F6ED;fillColor=#153C32;strokeColor=#153C32;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="451" width="365" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="params" value="" edge="1" parent="1" source="train" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#153C32;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ins" value="" edge="1" parent="1" source="traces" target="buffer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#153C32;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hist" value="" edge="1" parent="1" source="buffer" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#153C32;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tab" value="" edge="1" parent="1" source="proc" target="select" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#153C32;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="signal" value="" edge="1" parent="1" source="buffer" target="select" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#153C32;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.8;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="res" value="" edge="1" parent="1" source="select" target="reg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#153C32;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="time" value="Once the table is ready, selection and the register write take 1 clock cycle (20.73 ns)." style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=32;fontStyle=2;fontColor=#824A20;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="634" width="1490" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu" value="Separate video test" style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=32;fontStyle=3;fontColor=#824A20;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="58" y="744" width="384" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="gpudesc" value="The RTX 3060 Ti generates foreground masks. The host CPU tracks vehicles and counts crossings." style="rounded=0;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=28;fontStyle=0;fontColor=#153C32;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="455" y="726" width="1080" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="The measured timing path excludes the GPU, Arm CPU, JTAG transfers and physical signals." style="rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=24;fontStyle=2;fontColor=#51665A;fillColor=none;strokeColor=none;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="828" width="1490" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

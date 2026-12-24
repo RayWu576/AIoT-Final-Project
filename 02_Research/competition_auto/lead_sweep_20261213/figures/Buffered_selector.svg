@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="670" height="244" preserveAspectRatio="xMinYMin meet" viewBox="0 0 670 244" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="670" height="244"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-244)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="10" y="227" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(0%,41%,38%); stroke:none;" transform="translate(0,454) scale(1,-1)">T - 1 s   /   FREEZE</text>
+			<text x="174" y="227" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(0%,41%,38%); stroke:none;" transform="translate(0,454) scale(1,-1)">T - L   /   PREPARE</text>
+			<text x="10" y="104" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(64%,27%,7%); stroke:none;" transform="translate(0,208) scale(1,-1)">T - 10 ms   /   SAMPLE</text>
+			<text x="371" y="200" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(7%,22%,26%); stroke:none;" transform="translate(0,400) scale(1,-1)">FPGA LOGIC</text>
+			<text x="539" y="174" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(7%,22%,26%); stroke:none;" transform="translate(0,348) scale(1,-1)">BY T</text>
+			<rect x="10" y="146" width="139" height="70" style="stroke: rgb(0%,41%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="47.153999999999996" y="194.0" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,41%,38%); stroke:none;" transform="translate(0,388) scale(1,-1)">Prefix state</text>
+			<text x="37.1555" y="177.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,354) scale(1,-1)">8 features + flags</text>
+			<text x="56.576" y="160.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,320) scale(1,-1)">Cycle tag</text>
+			<rect x="174" y="146" width="170" height="70" style="stroke: rgb(0%,41%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="227.326" y="194.0" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,41%,38%); stroke:none;" transform="translate(0,388) scale(1,-1)">MicroBlaze</text>
+			<text x="220.775" y="177.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,354) scale(1,-1)">00 / 01 / 10 / 11</text>
+			<text x="204.594" y="160.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,320) scale(1,-1)">Skip if override certain</text>
+			<rect x="10" y="23" width="139" height="70" style="stroke: rgb(64%,27%,7%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,90%); fill-rule: evenodd;"/>
+			<text x="39.486" y="71.0" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(64%,27%,7%); stroke:none;" transform="translate(0,142) scale(1,-1)">Latest sample</text>
+			<text x="31.814999999999998" y="54.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,108) scale(1,-1)">NS / EW detections</text>
+			<text x="38.844" y="37.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,74) scale(1,-1)">Occupancy flags</text>
+			<rect x="174" y="23" width="170" height="70" style="stroke: rgb(64%,27%,7%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,90%); fill-rule: evenodd;"/>
+			<text x="213.982" y="71.0" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(64%,27%,7%); stroke:none;" transform="translate(0,142) scale(1,-1)">Sample register</text>
+			<text x="203.6645" y="54.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,108) scale(1,-1)">Capture independently</text>
+			<text x="220.18099999999998" y="37.0" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,74) scale(1,-1)">Check cycle tag</text>
+			<rect x="371" y="48" width="142" height="143" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="392.656" y="149.5" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,22%,26%); stroke:none;" transform="translate(0,299) scale(1,-1)">Buffered selector</text>
+			<text x="402.26800000000003" y="132.5" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,265) scale(1,-1)">Keep first arrival</text>
+			<text x="410.8205" y="115.5" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,231) scale(1,-1)">Wait for both</text>
+			<text x="399.8205" y="98.5" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,197) scale(1,-1)">Override or index</text>
+			<text x="399.8205" y="81.5" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,163) scale(1,-1)">Register next tick</text>
+			<rect x="539" y="78" width="121" height="83" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="563.152" y="132.5" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,22%,26%); stroke:none;" transform="translate(0,265) scale(1,-1)">Plan register</text>
+			<text x="574.5795" y="115.5" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,231) scale(1,-1)">Plan + tag</text>
+			<text x="569.547" y="98.5" style="font-family: Helvetica; font-size: 11px;fill: rgb(7%,17%,21%); stroke:none;" transform="translate(0,197) scale(1,-1)">On-time flag</text>
+			<path d="M 149,181 L 168,181 Z" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<polygon points="174 181, 167 177, 167 185" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,22%,26%); fill-rule: evenodd;"/>
+			<path d="M 344,181 L 365,181 Z" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<polygon points="371 181, 364 177, 364 185" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,22%,26%); fill-rule: evenodd;"/>
+			<path d="M 149,58 L 168,58 Z" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<polygon points="174 58, 167 54, 167 62" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,22%,26%); fill-rule: evenodd;"/>
+			<path d="M 344,58 L 365,58 Z" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<polygon points="371 58, 364 54, 364 62" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,22%,26%); fill-rule: evenodd;"/>
+			<path d="M 513,119.5 L 533,119.5 Z" style="stroke: rgb(7%,22%,26%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<polygon points="539 119.5, 532 115.5, 532 123.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,22%,26%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

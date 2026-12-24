@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="520" height="319" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 319" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="319"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-319)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="520" height="319" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="10" y="299" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 15px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,598) scale(1,-1)">Cutoff (ms)</text>
+			<text x="146.431884765625" y="299" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 17px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,598) scale(1,-1)">Plan disagreement (%)</text>
+			<text x="382.3203125" y="299" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,598) scale(1,-1)">Count</text>
+			<text x="468.0" y="299" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(9%,23%,20%); stroke:none;" transform="translate(0,598) scale(1,-1)">Share</text>
+			<path d="M 10,289 L 510,289 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 1.3;"/>
+			<path d="M 93,286 L 93,53 Z" style="stroke: rgb(28%,37%,35%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="89.25" y="36" style="font-family: 'Times New Roman', Times, serif; font-size: 15px;fill: rgb(28%,37%,35%); stroke:none;" transform="translate(0,72) scale(1,-1)">0</text>
+			<path d="M 161,286 L 161,53 Z" style="stroke: rgb(82%,86%,83%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="157.25" y="36" style="font-family: 'Times New Roman', Times, serif; font-size: 15px;fill: rgb(28%,37%,35%); stroke:none;" transform="translate(0,72) scale(1,-1)">2</text>
+			<path d="M 229,286 L 229,53 Z" style="stroke: rgb(82%,86%,83%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="225.25" y="36" style="font-family: 'Times New Roman', Times, serif; font-size: 15px;fill: rgb(28%,37%,35%); stroke:none;" transform="translate(0,72) scale(1,-1)">4</text>
+			<path d="M 297,286 L 297,53 Z" style="stroke: rgb(82%,86%,83%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="293.25" y="36" style="font-family: 'Times New Roman', Times, serif; font-size: 15px;fill: rgb(28%,37%,35%); stroke:none;" transform="translate(0,72) scale(1,-1)">6</text>
+			<path d="M 365,286 L 365,53 Z" style="stroke: rgb(82%,86%,83%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="361.25" y="36" style="font-family: 'Times New Roman', Times, serif; font-size: 15px;fill: rgb(28%,37%,35%); stroke:none;" transform="translate(0,72) scale(1,-1)">8</text>
+			<text x="37.0" y="267" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,534) scale(1,-1)">10</text>
+			<path d="M 93,272 L 96.262061,272 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="96.26206140350877" cy="272" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="417.0" y="267" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,534) scale(1,-1)">7</text>
+			<text x="456.0" y="267" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,534) scale(1,-1)">0.096%</text>
+			<text x="37.0" y="237" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,474) scale(1,-1)">20</text>
+			<path d="M 93,242 L 101.388158,242 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="101.38815789473685" cy="242" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="409.0" y="237" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,474) scale(1,-1)">18</text>
+			<text x="458.671875" y="237" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,474) scale(1,-1)">0.247%</text>
+			<text x="37.0" y="207" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,414) scale(1,-1)">50</text>
+			<path d="M 93,212 L 118.630482,212 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="118.63048245614036" cy="212" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="409.0" y="207" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,414) scale(1,-1)">55</text>
+			<text x="458.671875" y="207" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,414) scale(1,-1)">0.754%</text>
+			<text x="29.0" y="177" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,354) scale(1,-1)">100</text>
+			<path d="M 93,182 L 144.726974,182 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="144.72697368421052" cy="182" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="401.0" y="177" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,354) scale(1,-1)">111</text>
+			<text x="458.671875" y="177" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,354) scale(1,-1)">1.521%</text>
+			<text x="29.0" y="147" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,294) scale(1,-1)">250</text>
+			<path d="M 93,152 L 229.074561,152 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="229.07456140350877" cy="152" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="401.0" y="147" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,294) scale(1,-1)">292</text>
+			<text x="458.671875" y="147" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,294) scale(1,-1)">4.002%</text>
+			<text x="29.0" y="117" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,234) scale(1,-1)">280</text>
+			<path d="M 93,122 L 240.724781,122 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="240.72478070175438" cy="122" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="401.0" y="117" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,234) scale(1,-1)">317</text>
+			<text x="458.671875" y="117" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,234) scale(1,-1)">4.345%</text>
+			<text x="29.0" y="87" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(54%,28%,14%); stroke:none;" transform="translate(0,174) scale(1,-1)">300</text>
+			<path d="M 93,92 L 249.112939,92 Z" style="stroke: rgb(54%,28%,14%); stroke-linecap: butt; stroke-width: 2;"/>
+			<rect x="244.71293859649123" y="87.6" width="8.800000000000011" height="8.799999999999997" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(54%,28%,14%); fill-rule: evenodd;"/>
+			<text x="401.0" y="87" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(54%,28%,14%); stroke:none;" transform="translate(0,174) scale(1,-1)">335</text>
+			<text x="456.0" y="87" style="font-family: 'Times New Roman', Times, serif;font-weight:bold; font-size: 16px;fill: rgb(54%,28%,14%); stroke:none;" transform="translate(0,174) scale(1,-1)">4.592%</text>
+			<text x="29.0" y="57" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,114) scale(1,-1)">500</text>
+			<path d="M 93,62 L 348.838816,62 Z" style="stroke: rgb(9%,32%,25%); stroke-linecap: butt; stroke-width: 2;"/>
+			<circle cx="348.83881578947364" cy="62" r="4.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,32%,25%); fill-rule: evenodd;"/>
+			<text x="401.0" y="57" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,114) scale(1,-1)">549</text>
+			<text x="458.671875" y="57" style="font-family: 'Times New Roman', Times, serif; font-size: 16px;fill: rgb(9%,32%,25%); stroke:none;" transform="translate(0,114) scale(1,-1)">7.525%</text>
+			<text x="11" y="10" style="font-family: 'Times New Roman', Times, serif;font-style:italic; font-size: 15px;fill: rgb(28%,37%,35%); stroke:none;" transform="translate(0,20) scale(1,-1)">Each cutoff uses the same 7,296 states. The reference observes up to T.</text>
+		</g>
+	</g>
+</svg>

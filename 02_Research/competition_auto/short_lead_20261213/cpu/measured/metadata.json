@@ -1,0 +1,35 @@
+{
+  "compiler": "gcc.exe (MinGW-W64 x86_64-msvcrt-posix-seh, built by Brecht Sanders) 9.5.0",
+  "cpu": "Intel(R) Core(TM) Ultra 5 225",
+  "system": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "clock": "QPC_Hz=10000000",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-std=c11",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fno-lto",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DFINE_LOCAL_RADIUS2",
+    "-DUSE_PROOF=1"
+  ],
+  "sha": {
+    "cpu/measure.c": "6ccd934f6f69464cd52d7f9cb2df8d97b148e5d60ae02ed650fccbe251be45d4",
+    "cpu/steps.c": "0786e343fddf56d244d9ba5252f161a5a5399890f94b3ddccb583bf5f39f49c8",
+    "cpu/choice.c": "fcb9459bcc5b60addeddd3e8ff6b12a6e3f06ad6ff291a64f32180a5ca8aa4b4",
+    "cpu/src/kernel.c": "831afa8b1045ab15c74109589063f94e6ea4b168e9b7c7a9bc3898fa79347d7a",
+    "cpu/src/ref/occ.c": "1b8007b76d98eade4d363bd0af72d5c07ee757f9266938b2a96f73bc0685776b",
+    "cpu/src/ref/prepare.c": "b6930fdae7d2a09be8db46b7af6fa0b7c63eb6526736209cfd07efd511abdd75",
+    "cpu/src/producer.h": "1faf4900e0ad545bfff74f3771e268ecb0d059e595f45bf350089222ada40eb2",
+    "cpu/src/ref/occ.h": "049ed608b1e7fb2f4b170c090eb177e4543ad89ac6e6e5550434d511a31bddcf",
+    "cpu/src/ref/model/fine_model.h": "15049c44bcd13c0ad756cfce5faa9567977a71868205b0f6813eb356761fa8e4",
+    "cpu/src/ref/model/fine_parameters.h": "c70d890e2b2edc8763c3b567e086184b954c032126c492780ec9462190a6f8a8",
+    "snap10/inputs.csv": "f5dc4be252d505bb2ce26c6064fc2995b082b928082980ea8a3f7c3f41756252",
+    "cpu/bench.py": "66e8c69b434016270359d8c99e1f7f53233576fad49ddb667176f8254ecdfc7c"
+  },
+  "raw": "e69956094a67f6ccb520c739620ccbad60238acc04f2b967c5a591bf541564d9"
+}

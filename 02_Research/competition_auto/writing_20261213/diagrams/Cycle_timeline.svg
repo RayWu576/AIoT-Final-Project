@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="540" viewBox="0 0 1260 540">
+  <title>30-second signal cycle and preparation intervals for the 300 ms example</title>
+  <rect width="1260" height="540" fill="#FFFFFF" />
+  <polyline fill="none" points="1190,109 30,194" stroke="#BDCEC5" stroke-width="1.8" stroke-dasharray="none" />
+  <polyline fill="none" points="1230,109 1230,194" stroke="#BDCEC5" stroke-width="1.8" stroke-dasharray="none" />
+  <polyline fill="none" points="870,261 30,356" stroke="#BDCEC5" stroke-width="1.8" stroke-dasharray="none" />
+  <polyline fill="none" points="1230,261 1230,356" stroke="#BDCEC5" stroke-width="1.8" stroke-dasharray="none" />
+  <rect x="30" y="52" width="440" height="57" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <text x="250" y="90" fill="#FFFFFF" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">NS green   11 s</text>
+  <rect x="470" y="52" width="80" height="57" fill="#E9C47A" stroke="none" stroke-width="2.5" />
+  <text x="510" y="90" fill="#182C27" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Y</text>
+  <rect x="550" y="52" width="40" height="57" fill="#914638" stroke="none" stroke-width="2.5" />
+  <text x="570" y="90" fill="#FFFFFF" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">R</text>
+  <rect x="590" y="52" width="520" height="57" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <text x="850" y="90" fill="#FFFFFF" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">EW green   13 s</text>
+  <rect x="1110" y="52" width="80" height="57" fill="#E9C47A" stroke="none" stroke-width="2.5" />
+  <text x="1150" y="90" fill="#182C27" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Y</text>
+  <rect x="1190" y="52" width="40" height="57" fill="#914638" stroke="none" stroke-width="2.5" />
+  <text x="1210" y="90" fill="#FFFFFF" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">R</text>
+  <text x="30" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">0</text>
+  <polyline fill="none" points="30,39 30,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="470" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">11</text>
+  <polyline fill="none" points="470,39 470,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="550" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">13</text>
+  <polyline fill="none" points="550,39 550,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="590" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">14</text>
+  <polyline fill="none" points="590,39 590,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="1110" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">27</text>
+  <polyline fill="none" points="1110,39 1110,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="1190" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">29</text>
+  <polyline fill="none" points="1190,39 1190,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="1230" y="32" fill="#182C27" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">30</text>
+  <polyline fill="none" points="1230,39 1230,51" stroke="#182C27" stroke-width="1.5" stroke-dasharray="none" />
+  <text x="92" y="32" fill="#496359" font-size="24" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">seconds</text>
+  <rect x="31" y="128" width="22" height="22" fill="#E9C47A" stroke="none" stroke-width="2.5" />
+  <text x="64" y="148" fill="#182C27" font-size="24" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">Y = yellow</text>
+  <rect x="205" y="128" width="22" height="22" fill="#914638" stroke="none" stroke-width="2.5" />
+  <text x="239" y="148" fill="#182C27" font-size="24" font-weight="normal" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">R = all red</text>
+  <text x="30" y="183" fill="#164F41" font-size="27" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">T − 1 s</text>
+  <text x="870" y="183" fill="#8A481D" font-size="27" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">T − L</text>
+  <text x="1218" y="183" fill="#182C27" font-size="27" font-weight="bold" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">T</text>
+  <rect x="30" y="194" width="840" height="67" fill="#DCEBE3" stroke="none" stroke-width="2.5" />
+  <rect x="870" y="194" width="360" height="67" fill="#F4E8DA" stroke="none" stroke-width="2.5" />
+  <text x="450" y="237" fill="#164F41" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Prefix fixed at 29 s. Sensing continues.</text>
+  <text x="1050" y="237" fill="#8A481D" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">L = 300 ms</text>
+  <polyline fill="none" points="30,193 30,262" stroke="#182C27" stroke-width="2" stroke-dasharray="none" />
+  <polyline fill="none" points="870,193 870,262" stroke="#182C27" stroke-width="2" stroke-dasharray="none" />
+  <polyline fill="none" points="1230,193 1230,262" stroke="#182C27" stroke-width="2" stroke-dasharray="none" />
+  <text x="30" y="292" fill="#182C27" font-size="25" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">29.000 s</text>
+  <text x="870" y="292" fill="#8A481D" font-size="25" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">29.700 s</text>
+  <text x="1221" y="292" fill="#182C27" font-size="25" font-weight="bold" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">30.000 s</text>
+  <rect x="24" y="319" width="213" height="31" fill="#FFFFFF" stroke="none" stroke-width="2.5" />
+  <text x="30" y="344" fill="#164F41" font-size="25" font-weight="bold" text-anchor="start" font-family="Times New Roman, Times, Liberation Serif, serif">Start preparation</text>
+  <text x="1168" y="343" fill="#8A481D" font-size="25" font-weight="bold" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">Final sample at T − 10 ms</text>
+  <polyline fill="none" points="1190,315 1190,354" stroke="#8A481D" stroke-width="2" stroke-dasharray="none" />
+  <polygon fill="#8A481D" points="1190,354 1195.16,342 1184.84,342" />
+  <rect x="30" y="356" width="1110.314" height="65" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <rect x="1140.314" y="356" width="49.686" height="65" fill="#DCEBE3" stroke="none" stroke-width="2.5" />
+  <rect x="1190" y="356" width="40" height="65" fill="#E9C47A" stroke="none" stroke-width="2.5" />
+  <text x="585.157" y="397" fill="#FFFFFF" font-size="29" font-weight="bold" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif">Longest measured preparation    277.58 ms</text>
+  <polyline fill="none" points="30,355 30,423" stroke="#182C27" stroke-width="1.9" stroke-dasharray="none" />
+  <polyline fill="none" points="1140.314,355 1140.314,423" stroke="#182C27" stroke-width="1.9" stroke-dasharray="none" />
+  <polyline fill="none" points="1190,355 1190,423" stroke="#182C27" stroke-width="1.9" stroke-dasharray="none" />
+  <polyline fill="none" points="1230,355 1230,423" stroke="#182C27" stroke-width="1.9" stroke-dasharray="none" />
+  <polyline fill="none" points="1140.314,422 1140.314,450 664,450" stroke="#164F41" stroke-width="1.9" stroke-dasharray="none" />
+  <ellipse cx="1140.314" cy="423" rx="4" ry="4" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <text x="651" y="458" fill="#164F41" font-size="25" font-weight="normal" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">Table ready at 29.97758 s</text>
+  <polyline fill="none" points="1165.157,390 1165.157,485 863,485" stroke="#164F41" stroke-width="1.9" stroke-dasharray="none" />
+  <ellipse cx="1165.157" cy="390" rx="4" ry="4" fill="#164F41" stroke="none" stroke-width="2.5" />
+  <text x="851" y="493" fill="#164F41" font-size="25" font-weight="bold" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">Slack before sampling    12.42 ms</text>
+  <polyline fill="none" points="1210,390 1210,518 1079,518" stroke="#8A481D" stroke-width="1.9" stroke-dasharray="none" />
+  <ellipse cx="1210" cy="390" rx="4" ry="4" fill="#8A481D" stroke="none" stroke-width="2.5" />
+  <text x="1067" y="526" fill="#8A481D" font-size="25" font-weight="bold" text-anchor="end" font-family="Times New Roman, Times, Liberation Serif, serif">Sample to deadline    10 ms</text>
+</svg>

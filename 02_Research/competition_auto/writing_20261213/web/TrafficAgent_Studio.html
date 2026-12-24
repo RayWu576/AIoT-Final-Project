@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Separating Preparation Time from Observation Cutoff in Fixed-Cycle Traffic Signal Control · TrafficAgent · Group 13</title>
+<style>
+:root{--green:#153C32;--ever:#153C32;--teal:#2e6956;--ink:#182f29;--brown:#7E4B22;--gold:#ead3a4;--red:#9a422e;--paper:#F8F6ED;--rule:#b2beb0;--pale:#e6ede4;--soft:#4F665C;--font:"Times New Roman","Songti TC","Noto Serif TC","PMingLiU",serif;--sans:"Segoe UI",Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+body,html{background:#0b1d17;color:var(--ink);margin:0;width:100%;height:100%;overflow:hidden;font-family:var(--sans);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{background:none;padding:0;border:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ce8138;outline-offset:3px}
+button:disabled{opacity:.3;cursor:default}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;background:var(--paper);overflow:hidden;--fg:var(--green);--low:var(--soft);--line:var(--rule);--accent:var(--brown)}
+#stage.dark{background:var(--ever);--fg:var(--paper);--low:#c1d3c6;--line:#719082;--accent:var(--gold)}
+#stage.clean{cursor:none}#stage.clean button{cursor:none}
+#view{height:100%;padding:0 75px;color:var(--fg)}
+.top{height:83px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font:italic bold 29px var(--font);letter-spacing:-1px}.top small{font-size:18px;margin-left:31px;letter-spacing:.07em;color:var(--low)}
+.index{display:flex;align-items:center;gap:20px;color:var(--low);font-size:17px;letter-spacing:.05em}.index b{font:italic 27px var(--font);color:var(--fg);letter-spacing:0}
+#view h1{font:700 55px/1.3 var(--font);margin:30px 0 11px;letter-spacing:.01em}
+.subtitle{font-size:25px;line-height:1.6;color:var(--low)}
+.spread{display:grid;align-items:center;gap:65px;height:515px}
+.left-rule{border-left:1px solid var(--line);padding-left:48px}
+.kicker{font-size:19px;font-weight:600;color:var(--low);letter-spacing:.075em;margin:0 0 17px}
+.byline{font:italic 27px var(--font);color:var(--accent)}
+div.copy{font-size:26px;line-height:1.65;color:var(--ink)}
+.copy p{margin:0 0 24px}.copy p:last-child{margin:0}
+.copy strong,.strong{font-weight:700;color:var(--fg)}
+.sidenote{font-size:21px;line-height:1.6;color:var(--low)}
+.caption{font-size:20px;line-height:1.6;color:var(--low);margin-top:12px}
+.pull{font:italic 700 32px/1.48 var(--font);color:var(--accent);font-synthesis:weight style}
+.divider{height:1px;background:var(--line);margin:22px 0}
+.tail{position:absolute;bottom:78px;left:75px;right:75px;padding-top:13px;border-top:1px solid var(--line);font-size:20px;display:flex;justify-content:space-between;color:var(--low);align-items:center}
+.tail i{font:italic 22px var(--font);color:var(--accent)}
+.cover{display:grid;grid-template-columns:890px 532px;gap:28px;align-items:center;height:674px}
+.cover .titleBlock{width:100%;text-align:center}
+#view .cover h1#title{font:normal 56px/1.12 var(--font);margin:0;letter-spacing:0;color:var(--fg);white-space:pre-line}
+#view .cover .groupTitle{font:italic 37px/1.2 var(--font);color:var(--gold);margin-top:18px}
+.cover .authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:0;margin:35px auto 0;list-style:none}
+.cover .authors li{display:grid;gap:6px;align-items:end;justify-items:center;text-align:center;min-width:0}
+.cover .authors .person{font:normal 32px/1.2 var(--font);overflow-wrap:anywhere}
+.cover .authors .student{font:normal 24px/1.3 var(--font);letter-spacing:.07em;color:#cbddce}
+.cover .topic{border-top:1px solid var(--line);margin:37px 6px 0;padding:25px 0 0;text-align:left}
+.cover .topic h2{font:600 31px/1.45 var(--sans);color:var(--accent);margin:0 0 10px}
+.cover .leadNote{margin:0;height:85px;color:var(--fg);font:normal 26px/1.6 var(--sans);letter-spacing:.01em;text-wrap:balance}
+#bar{position:absolute;bottom:0;left:75px;right:75px;height:68px;display:flex;align-items:center;gap:14px;color:var(--fg);transition:opacity .15s}
+#bar button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 9px;white-space:nowrap;font-size:19px}
+#bar button:not(:disabled):hover{background:#84998927}
+#bar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#bar time{font-size:19px;white-space:nowrap;letter-spacing:.025em}
+#bar .grow{flex:1;position:relative;display:flex;align-items:center;height:36px}
+input[type=range]{accent-color:var(--accent);cursor:pointer}
+#seek{appearance:none;-webkit-appearance:none;width:100%;height:24px;background:transparent;position:relative;z-index:2;margin:0}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;background:var(--accent);width:13px;height:13px;border:0;border-radius:50%}
+#seek::-moz-range-thumb{background:var(--accent);width:13px;height:13px;border:0;border-radius:50%}
+#rail{height:3px;position:absolute;left:5px;right:5px;background:var(--line)}
+#fill{height:3px;background:var(--accent);width:0}
+#rail i{background:var(--low);position:absolute;top:-3px;width:1px;height:9px}
+#stage.clean #bar{opacity:0;pointer-events:none}
+#stage #reveal{display:none}#stage.clean #reveal{display:block;position:absolute;left:0;right:0;bottom:0;height:74px;width:100%;cursor:none}
+#panel{position:absolute;top:0;bottom:73px;right:0;width:648px;z-index:5;padding:46px 48px 35px;background:var(--paper);color:var(--ink);border-left:2px solid var(--teal);box-shadow:-3px 0 18px #0d412426;overflow:auto}
+#panel[hidden]{display:none}#panel h3{font:700 32px var(--font);line-height:1.35;margin:22px 0 14px}
+.panelTools{display:flex;align-items:center;gap:25px;font-size:19px;color:var(--brown);padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.panelTools strong{flex:1;color:var(--green)}
+#prose{font-size:22px;line-height:1.68;white-space:pre-line}
+#notice{position:absolute;left:50%;top:35px;transform:translate(-50%,-20px);padding:11px 24px;background:#162f27;color:#fff;font-size:21px;opacity:0;pointer-events:none;transition:all .2s;box-shadow:0 2px 6px #0a473021;z-index:10}
+#notice.visible{opacity:1;transform:translate(-50%,0)}
+#toc{display:grid;gap:0;font-size:22px}
+#toc button{display:flex;align-items:center;text-align:left;gap:18px;padding:15px 0;border-bottom:1px solid var(--rule)}
+#toc button span{font-size:18px;color:var(--soft)}#toc button.on{color:var(--brown);font-weight:700}
+.shortcuts{font-size:19px;line-height:1.9;padding-top:10px;color:var(--soft)}
+svg.art{display:block;width:100%;height:auto;overflow:visible}
+svg.art text{font-family:var(--sans);fill:var(--fg)}
+svg.art text.en{font-family:var(--font);font-style:italic}
+svg.art text.dim{fill:var(--low)}svg.art text.accent{fill:var(--accent)}
+svg.art text.white{fill:#FFF}
+svg.art .car,svg.art .fill{transition:transform .8s,fill .4s}
+button.linebutton{display:grid;text-align:left;align-items:center;position:relative;width:100%;border-bottom:1px solid var(--line);padding:0 15px;gap:0;transition:background .25s}
+button.linebutton:hover{background:#a1bca627}
+button.linebutton.on{background:var(--pale);color:var(--green);font-weight:700;box-shadow:inset 5px 0 var(--teal)}
+button.linebutton.on span:first-child{color:var(--brown)}
+.rowhead{display:grid;border-bottom:2px solid var(--green);padding:0 15px;font-size:21px;line-height:2.6;color:var(--low);font-weight:600;align-items:center}
+.tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:22px;border-bottom:2px solid var(--line);padding:7px 13px 9px;color:var(--low)}
+.tabs button:hover{background:#b3bb9d2a}
+.tabs button.on{color:var(--accent);font-weight:700;border-color:var(--accent);background:#e9dbc83d}
+.stat{font:italic bold 33px var(--font);color:var(--accent)}
+.sampleView{grid-template-columns:530px 1fr;gap:82px}
+.samp button,.samp .rowhead{grid-template-columns:1.35fr 1fr 1fr 1fr}
+.samp button{height:56px;font-size:24px}
+.samp .linebutton span:nth-child(2){font-family:Consolas,monospace;letter-spacing:3px}
+.samp .pull{font-size:30px}
+.phase{display:flex;align-items:center;gap:28px;margin:12px 0 17px;font-size:22px;color:var(--soft)}.phase span{flex:1}
+.split{display:flex;height:58px;color:white;align-items:stretch;font-size:25px}
+.split span{display:flex;justify-content:center;align-items:center;white-space:nowrap;transition:width .4s}.split span:first-child{background:var(--teal)}.split span:last-child{background:#845634}
+.figcap{font-size:21px;line-height:1.45;color:var(--low);margin-top:9px}
+.timeBox{margin-top:23px}
+.timeInfo{display:flex;gap:30px;align-items:center;margin:9px 0 0}
+.timeInfo strong{font-size:23px}.timeInfo .tabs{flex:1}
+p.tip{font-size:24px;color:var(--fg);margin:23px 0 0;line-height:1.6}
+.planView{grid-template-columns:689px 1fr}
+.plan button,.plan .rowhead{grid-template-columns:.9fr 1.6fr 1fr 1fr}
+.plan button{height:72px;font-size:26px}
+.plan button span:first-child{font-family:Consolas,monospace;letter-spacing:3px}
+.plan .rowhead{font-size:21px}
+.planInput{margin-top:5px}
+.planCode{display:flex;align-items:center;gap:26px;margin:8px 0 13px;font-size:24px}
+.planCode .bit{font:700 36px Consolas,monospace;letter-spacing:.17em;color:var(--accent)}
+.planInput .tabs button{font-size:21px}
+.planView .copy{font-size:24px}
+.planInput .tabs{gap:5px}.planInput .tabs button{padding:6px 8px;font-size:20px}
+.costRows{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0;font-size:23px}
+.costRows>*{padding:13px 0;border-bottom:1px solid var(--line)}.costRows strong{text-align:right;color:var(--green)}
+.planInput .costEq{margin:20px 0 12px;font-weight:600;font-size:30px;color:var(--accent)}
+.conclusion .summary.active{color:var(--paper)}.conclusion .summary.muted{color:var(--low)}
+.conclusion .summary.muted h2{color:var(--low)}
+.conclusion .summary.active h2{color:var(--gold)}
+.conclusion .finalCase .split{max-width:600px;margin:24px 0 0;font-size:24px}
+.conclusion .finalCase .split span:first-child{background:var(--gold);color:var(--green)}
+.conclusion .finalCase .split span:last-child{background:#456d60;color:var(--paper)}
+.measure.batch button span:first-child small{display:block;font-size:19px;font-weight:400;color:var(--low);margin-top:5px}
+.single button span:first-child small{display:block;font-size:18px;font-weight:400;color:var(--low);margin-top:5px}
+.planView .tabs button:last-child{color:var(--brown)}
+#view .summary h2{font-size:25px}
+#view .summary{font-size:25px}
+#view .timeInfo .tipText{font-size:23px;color:var(--accent);min-width:600px}
+#view .timeBox svg.art .focus{font-weight:700;fill:var(--brown)}
+#view .samp .bitHelp{display:flex;gap:25px;font-size:21px;color:var(--low);margin-top:18px}
+#view .samp .bitHelp strong{color:var(--green)}
+#view .single button span:last-child{font-weight:700}
+#view .subtle{color:var(--low);font-size:22px;line-height:1.55}
+#view .planInput .kicker{font-size:21px;line-height:1.45;letter-spacing:0}
+
+.cutView{grid-template-columns:855px 1fr;gap:35px}.cut .rowhead,.cut button{grid-template-columns:134px 1fr 93px 126px}.cut button{height:51px;font-size:23px}
+.cut button span:nth-child(3),.cut button span:nth-child(4),.cut .rowhead span:nth-child(3),.cut .rowhead span:nth-child(4){text-align:right}
+.cut .bar{position:relative;height:16px;border-left:1px solid var(--line)}
+.cut .bar i{position:absolute;height:100%;width:var(--w);background:#54816f}.cut button.on .bar i{background:var(--accent)}
+.cut .rowhead{font-size:20px}
+.measure{margin-top:30px}
+.measure button.linebutton{height:89px;font-size:26px}
+.measure button.linebutton span:last-child,.measure .rowhead span:last-child{text-align:right}
+.single .rowhead,.single button{grid-template-columns:270px 335px 367px 276px 1fr}
+.single button span:nth-child(4){font-size:30px;font-variant-numeric:tabular-nums}
+.single .late{color:var(--brown)}.single .ok{color:var(--green)}
+.resultText{display:grid;grid-template-columns:441px 1fr;align-items:start;gap:42px;margin-top:40px}
+.resultText .pull{font-size:32px}.resultText p{margin:0;line-height:1.62;font-size:26px}
+.batch .rowhead,.batch button{grid-template-columns:312px 215px 1fr 156px 150px}
+.batch button span:nth-last-child(2),.batch .rowhead span:nth-last-child(2){text-align:right}
+.batchTrack{height:29px;display:flex;background:var(--line)}
+.batchTrack i,.compareTrack i{display:block;background:var(--teal);height:100%}
+.batchTrack i+i{background:var(--brown)}
+.miniKey{display:inline-block;background:var(--teal);width:17px;height:17px;margin:0 9px 0 0}.miniKey.warm{background:var(--brown);margin-left:22px}
+.delayView{display:grid;grid-template-columns:744px 1fr;align-items:center;gap:60px;height:411px}
+.delayView h2{margin:0 0 11px;color:var(--fg);font-size:25px}
+.delayView .rowhead,.delayView button{grid-template-columns:288px 1fr 1fr;text-align:right}
+.delayView .rowhead span:first-child,.delayView button span:first-child{text-align:left}
+.delayView button.linebutton{height:75px;font-size:26px;text-align:right}
+.scenarios{border-left:1px solid var(--line);padding-left:53px}
+.scenarios .compareItem{display:grid;align-items:center;grid-template-columns:140px 1fr 103px;gap:17px;height:66px;font-size:24px}
+.compareItem strong{text-align:right}
+.compareTrack{height:24px;background:color-mix(in srgb,var(--line) 30%,transparent)}
+.scenarios .copy{font-size:22px;color:var(--low);margin-top:13px}
+.impactNote{border-top:1px solid var(--line);padding:21px 0;display:flex;align-items:center;gap:40px}
+.impactNote .pull{font-size:31px;min-width:385px}
+.impactNote .copy{font-size:24px}
+.conclusion .finalCase{font:29px/1.6 var(--sans);color:var(--low)}
+.conclusion{display:grid;grid-template-columns:1.1fr 1fr;gap:94px;align-items:center;height:660px}
+.conclusion h1#title{font-size:60px;margin:0 0 28px}
+.conclusion h1 em{font-style:italic;color:var(--gold)}
+.conclusion .summary{font-size:26px;line-height:1.75;padding:20px 0 26px;border-top:1px solid var(--line)}
+.conclusion .summary:last-child{border-bottom:1px solid var(--line)}
+.conclusion h2{margin:0 0 9px;font-size:23px;font-weight:600;color:var(--accent)}
+.conclusion .sub{font:italic 30px/1.5 var(--font);color:var(--low)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<div id="stage">
+<main id="view" aria-label="TrafficAgent 錄影簡報"></main>
+<nav id="bar" aria-label="播放操作">
+<button id="menu" aria-label="場景目錄與快速鍵" title="場景目錄與快速鍵 (M)"></button>
+<button id="prev" aria-label="前一場" title="前一場 (←)"></button>
+<button id="play" title="自動播放或暫停（空白鍵）"></button>
+<button id="next" aria-label="下一場" title="下一場 (→)"></button>
+<time id="timer">00:00 / 10:15</time>
+<div class="grow"><div id="rail"><div id="fill"></div></div><input type="range" id="seek" aria-label="時間軸" min="0" max="615" step="0.1" value="0"></div>
+<button id="restart" aria-label="回到開頭" title="回到開頭 (R)"></button>
+<button id="notes" title="逐場講稿 (N)"></button>
+<button id="hide" title="隱藏操作列或重新顯示 (H)"></button>
+<button id="full" title="全螢幕 (F)"></button>
+</nav>
+<button id="reveal" aria-label="顯示操作列"></button>
+<aside id="panel" hidden>
+<div class="panelTools"><strong id="panelTitle">講稿</strong><button id="detach">另開講稿視窗</button><button id="close">關閉 ×</button></div>
+<div id="panelBody"></div>
+</aside><div id="notice" role="status"></div>
+</div>
+<script>
+'use strict';
+const chapters=[{"title":"先算好 4 種配時，再用最新車流選擇","seconds":57,"cue":"先口頭介紹既有研究，再用右圖說明最後取樣的時機。","marks":[0,15,29,40],"script":"大家好，我們是第 13 組。今天要介紹的是 TrafficAgent。我們把固定週期號誌的配時計算提前，讓控制器在計算的同時，繼續接收車流資料。\n\n在 2018 年的 KDD 會議上，Wei 等人提出了 IntelliLight，透過深度強化學習，讓控制器依照路口車流調整號誌。\n\n實際運作時，太早決定配時，會漏掉稍後進入偵測區的車。太晚開始計算，又可能趕不上號誌切換。\n\n我們在停止線前設置偵測器。南北向和東西向各有偵測到車和沒偵測到車 2 種情況。控制器先算好 4 種組合的配時，再用最新的偵測結果選出 1 組。","section":"Introduction","label":"研究動機","paperTitle":"Separating Preparation Time\nfrom Observation Cutoff\nin Fixed-Cycle Traffic Signal Control","authors":[{"name":"Po Sheng Wei","studentId":"7114056191"},{"name":"Jen Kai Chen","studentId":"7115056001"},{"name":"Chi Jui Wu","studentId":"7115056004"}],"group":13},{"title":"1 輛車讓下一輪南北向綠燈多了 2 秒","seconds":73,"cue":"偵測值 10 逐位念。時間 10 ms 念成 10 毫秒。","marks":[0,4,25,37,51,61],"script":"我們先說明偵測器如何協助配時。\n\n左圖是用 SUMO 車流模擬軟體去模擬的路口。每個週期 30 秒，最後 1 秒兩邊都是紅燈。扣掉黃燈和紅燈的秒數，剩 24 秒綠燈，是東西向和南北向可以去做分配的秒數。T 是下一個紅綠燈週期開始的時刻。\n\n右表的偵測值，左邊的 bit 代表南北向，右邊的 bit 代表東西向。各方向只要偵測到至少 1 輛車就記 1，沒偵測到就記 0。\n\n距離Ｔ倒數 300 毫秒和 20 毫秒時，兩邊都沒偵測到，所以是 00。這個週期中，東西向偵測到車的時間比較長。依照當時的車流和排隊紀錄，南北分到 11 秒，東西分到 13 秒。\n\n接著假如距離Ｔ倒數約 17 毫秒的時候，有 1 輛車由南往北，進入停止線前 80 公尺的偵測區。\n\n所以倒數 10 毫秒再讀，偵測值會變成 10，表示只有南北向偵測到車。因此下一輪南北增加到 13 秒，東西減為 11 秒。","section":"Traffic example","label":"模擬案例"},{"title":"控制器開始計算後，偵測器繼續收集車流","seconds":69,"cue":"先指深綠色長條，再沿著淺綠色長條指出北上車進入偵測區和最後取樣的時間。","marks":[0,12,27,51],"script":"深綠色長條表示控制器正在計算下一輪可能用到的配時。\n\n控制器把 4 種偵測值各自對應的綠燈秒數先算好，存成 1 張表，我們後續稱為備表。以剛才那個路口的車流為例，算好這 4 組配時花了 267.43 毫秒。\n\nL 是開始計算備表到切換的時間，這裡是 300 毫秒。下方淺綠色長條表示同時還在偵測車流。小圓點是車子進入偵測區的時刻。倒數 10 毫秒讀最後 1 次資料，這個動作叫取樣。小寫 h 就是取樣到切換間的時間。\n\n若計算時間過長或是過晚才開始計算，就會趕不上下一個配時週期。所以我們的目的就是要在最後取樣前，計算完成當前路口可能發生的 4 種情況，所對應的配時。","section":"Timing model","label":"時序模型"},{"title":"2 個方向的偵測結果，對應 4 種配時","seconds":80,"cue":"依序念 00、01、11。右側先示範 50% 門檻，再說明 1,553 次跳過備表。","marks":[0,13,27,43],"script":"左表就是所謂的備表或稱作候選表。控制器保留前面累積的車流和排隊紀錄，只改變最後 1 秒的 2 個偵測位元。\n\n00 這列索引，南北是 11 秒。01 表示只有東西向偵測到車，南北就分到 9 秒。11 表示兩邊都偵測到車，就各分 12 秒。\n\n右邊另舉 1 個例子。占用率是偵測區有車的時間對於 1 個紅綠燈週期的比例。假設只有南北向達到 50%，控制器就優先給南北 16 秒。\n\n當控制器能事先確定會使用優先配時，就可以省下備表的運算。在 7,296 次決策中，有 1,553 次可以跳過備表。其餘每次算 4 組，平均每次算 3.15 組。和每次都算 4 組相比，總共少算了 6,212 組，計算組數減少約 21.29%。","section":"Candidate selection","label":"候選表與優先配時"},{"title":"越晚取樣，配時越接近完整觀測的結果","seconds":76,"cue":"先看總次數，再看棕色標出的差異筆數和右欄百分比。每列都和完整觀測比較。","marks":[0,16,32,55,65],"script":"接下來看全部測試。我們用 48 組隨機產生的車流，搭配 4 種需求和 2 種路口方向。每個情境做 19 次決策，總共 7,296 次。\n\n我們先讓偵測器記錄到週期結束，再用整段紀錄算出配時。這叫做完整觀測。它沒有預留運算時間，只用來當比較基準。\n\n接著固定車流，只改變最後取樣的時間。左邊的截點 h，就是最後取樣到切換的時間。倒數 300 毫秒取樣，有 335 次配時跟基準不同。除以總次數，就是右邊的差異率，約 4.6%。\n\n延到倒數 100 毫秒取樣，差異降到 111 次。到倒數 10 毫秒，就只剩 7 次。\n\n所以，越晚取樣，配時就越接近這套控制方法在完整觀測下的結果。","section":"Evaluation","label":"配時差異"},{"title":"備表後只需 1 個 clock cycle 就能寫入","seconds":67,"cue":"從上往下比較同一筆車流資料的 3 種做法。每列都從取樣開始計時，和剩下的 10 毫秒比較。","marks":[0,5,21,32,53],"script":"接著我們來比較有沒有先行計算備表的差異。\n\n我們把剛才那輛北上車進入偵測區時的車流資料，放到 KV260 開發板上測試。倒數 10 毫秒取樣，所以從讀到偵測值，到把配時寫進板上的暫存器，只有 10 毫秒。\n\n第 1 種做法是讀到偵測值 10 才開始算。從取樣到寫入花了 65.53 毫秒，超過 10 毫秒的期限。\n\n第 2 種在倒數 20 毫秒就先算 1 組。當時的偵測值是 00，預計給南北 11 秒。10 毫秒後，第 1 組還沒算完，偵測值就變成 10。等它算完還得重算，從取樣到寫入總共花了 121.45 毫秒。\n\n第 3 種先算好 4 組。讀到偵測值 10，電路就直接選出南北 13 秒那一列，只需 1 個 clock cycle，約 20.73 奈秒，就能寫入開發板上的暫存器。","section":"Evaluation","label":"單筆實測"},{"title":"準備完成後，256 筆都在 10 毫秒內寫完","seconds":85,"cue":"每列都是 256 筆。綠色代表在 10 毫秒內寫完，棕色代表超過 10 毫秒。","marks":[0,12,24,33,46,57,72],"script":"剛才只看了 1 筆車流資料。接著把同一批 256 筆車流資料，分別用這 3 種做法在開發板上各跑 1 次。\n\n同一筆資料，3 種做法算出的綠燈秒數都一樣。差別在於能不能在 10 毫秒內寫完。圖上綠色代表準時，棕色代表逾時。\n\n第 1 列，等到取樣才開始算，有 109 筆準時，147 筆逾時。\n\n第 2 列，先算 1 組再核對，有 106 筆準時，150 筆逾時。像剛才那樣，事先算的那組用不上時，控制器還得再算 1 次。\n\n第 3 列，196 筆先備好 4 組配時，另外 60 筆可以直接用優先規則。這 256 筆都準時。每筆從取樣到寫入只花 1 個 clock cycle，約 20.73 奈秒。\n\n不過，準備這張表也需要時間。剛才那筆車流資料花了 267.43 毫秒，整批最久的 1 筆花了 277.58 毫秒。\n\n這組測試等準備工作完成，才送出最後的偵測值。所以這 1 個 clock cycle 只包含查表和寫入。要做到這一點，就得提早把 4 組配時算好。","section":"Evaluation","label":"整批實測"},{"title":"晚取樣後，整體車輛延誤的變化","seconds":71,"cue":"先看左表這輛北上車的 2 個 0 和全體平均，再比較右側 3 組情境的數量。","marks":[0,12,24,36,52,64],"script":"接著回到模擬路口。南北向的綠燈從 11 秒增加到 13 秒，但剛才那輛北上車在 2 次模擬中，停等時間都是 0 秒。\n\n多出來的 2 秒，可能讓排在後面的車趕上綠燈。同時，東西向也少了 2 秒，所以我們把 2 個方向一起算。\n\n同一批車流跑 2 次，1 次倒數 300 毫秒取樣，另 1 次倒數 10 毫秒取樣。2 次都假設配時準時送達。\n\n把停等和排隊進入路口的時間加起來，早取樣時，每車平均延誤 17.862 秒，晚取樣是 17.836 秒。平均少等約 26 毫秒。\n\n再看右邊。384 個情境裡，有 118 個延誤減少，114 個增加，152 個沒有變化。\n\n車輛延誤隨情境有增有減。回到配時本身，和完整觀測不同的次數從 335 次降到 7 次。","section":"Evaluation","label":"車輛延誤"},{"title":"將計算提前，把決定留到最後","seconds":37,"cue":"先回顧北上車與寫入時間，再說明功耗和多路口測試。","marks":[0,19],"script":"最後回到這輛北上車。它在切換前 17 毫秒才進入偵測區。我們把計算提前，等到倒數 10 毫秒才決定配時，讓南北向的綠燈從 11 秒增加到 13 秒。\n\n平均每次要先算 3.15 組配時。表格備妥後，只需 1 個 clock cycle 就能把配時寫進暫存器。後續研究會量測動態功耗，並測試 1 顆處理器能同時控制幾個路口。","section":"Conclusion and future work","label":"結論與未來工作"}],db={"decisions":7296,"skip":1553,"batchSkip":60,"example":{"lead":17.0446653,"plans":[11,9,13,12],"samples":[[300,"00",11],[20,"00",11],[10,"10",13],[0,"10",13]],"prep":267.42845156299995,"post":[65.530270347,121.451792378,2.0725e-05],"vehicleDelay":[0.0,0.0],"replayGreen":[11,13]},"cutoffs":[[500.0,549.0,7.52467],[300.0,335.0,4.59156],[280.0,317.0,4.34485],[250.0,292.0,4.00219],[100.0,111.0,1.52138],[50.0,55.0,0.75384],[20.0,18.0,0.24671],[10.0,7.0,0.09594]],"bench":[[0.0,69.48296372,147.0],[69.85879881,126.9303754,150.0],[277.57842397,2.073e-05,0.0]],"delay":[[174856.0,17.8617169,17.83604709,0.02566981,-0.00677015,0.05873921],[484.0,4.86047521,4.82119835,0.03927686,0.004,0.07737307],[142092.0,20.59771613,20.56600329,0.03171283,-0.0082726,0.07165669],[341.0,5.06882698,5.04290323,0.02592375,-0.0157109,0.07071197]],"scenarioCounts":[118,114,152],"batchSize":256};
+const $=id=>document.getElementById(id),stage=$('stage'),view=$('view'),bar=$('bar');
+const ex=db.example,fmt=t=>Math.floor(t/60).toString().padStart(2,"0")+":"+Math.floor(t%60).toString().padStart(2,"0");
+let total=0;
+chapters.forEach(c=>{c.start=total;total+=c.seconds;c.end=total;c.range=fmt(c.start)+' – '+fmt(c.end)});
+const signals=['均無偵測','僅東西向','僅南北向','兩向皆有'],masks=['無高占用','東西高占用','南北高占用','兩向高占用'];
+const shapes={menu:'M3 5h18M3 12h18M3 19h18',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',play:'M6 4l13 8-13 8Z',pause:'M7 4v16M17 4v16',restart:'M4 10a8.3 8.3 0 1 1 2 8M4 4v6h6',notes:'M5 3h14v18H5zM8 8h8M8 12h8M8 16h4',hide:'M3 3l18 18M5 7Q3 9 2 12q6 9 15 5M9 6Q17 4 22 12q-1 2-3 4',full:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6'};
+function icon(k,t=''){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shapes[k]}"/></svg>${t}`}
+for(const [k,t] of Object.entries({menu:"目錄",prev:"",next:"",restart:"",notes:"講稿",hide:"隱藏 H",full:"全螢幕"}))$(k).innerHTML=icon(k,t);
+function scale(){stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+scale();addEventListener("resize",scale);
+const svg=(w,h,body,title)=>`<svg class="art" role="img" aria-label="${title}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const txt=(x,y,t,s=22,c='',a='start',wt=400)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${wt}" text-anchor="${a}" class="${c}">${t}</text>`;
+const line=(x,y,x2,y2,col='var(--line)',wid=1,dash='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${wid}" stroke-dasharray="${dash||'none'}"/>`;
+const circle=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const rect=(x,y,w,h,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/>`;
+const radio=(i,j)=>`data-step="${j}" aria-pressed="${i===j}" class="${i===j?'on':''}"`;
+const tabs=(labels,i)=>labels.map((v,j)=>`<button ${radio(i,j)}>${v}</button>`).join('');
+const choice=(i,j)=>`data-step="${j}" aria-pressed="${i===j}" class="linebutton ${i===j?'on':''}"`;
+const split=g=>`<div class="split"><span style="width:${g/24*100}%">南北　${g} 秒</span><span style="width:${(24-g)/24*100}%">東西　${24-g} 秒</span></div>`;
+const chartLabels=chapters.map(c=>c.section);
+const captions=chapters.map(c=>c.label);
+function head(j,sub,body,cite,caption){
+ const n=String(j+1).padStart(2,'0');
+ return `<header class="top"><div><span class="brand">${j===0?'Internet of Things':'TrafficAgent'}</span><small>${captions[j]}</small></div><div class="index"><b>${chartLabels[j]}</b>${n} / 09</div></header>
+ ${sub?`<h1 id="title">${chapters[j].title}</h1><div class="subtitle">${sub}</div>`:''}
+ ${body}
+ <footer class="tail"><span>${cite}</span><i>${caption}</i></footer>`
+}
+
+function intersection(dark,seen){
+ const road=dark?'#244c41':'#dae0d5',outline=dark?'#8fae99':'#627c70',mark=dark?'#9db9a5':'#83998d',divider=dark?'#c5ac76':'#92794d',light=dark?'#ff9270':'#ac3f2e',brick=dark?'#f5d89f':'#7E4B22',pale=dark?'#3d5f52':'#eef0e5';
+ const block=`<path d="M 217 8 V132 Q217 154 195 154 H14" stroke="${outline}" fill="none" stroke-width="2"/>
+ <path d="M 194 8 V110 Q194 131 174 131 H14 M 178 8 V98 Q178 115 160 115 H14" stroke="${mark}" fill="none" stroke-width="1" opacity=".55"/>
+ <path d="M 267 10 V112 M273 10 V112" stroke="${divider}" stroke-width="1.4"/>
+ <path d="M 226 8 V149 M314 8 V149" stroke="${mark}" fill="none" stroke-width="1.6"/>
+ <path d="M 227 121 H263" stroke="${outline}" stroke-width="4"/>
+ <path d="M 245 42 V85 M 238 77 L245 86 252 77" fill="none" stroke="${outline}" stroke-width="2"/>
+ ${Array.from({length:10},(_,i)=>rect(228+i*8.55,133,5,17,mark)).join('')}
+ <rect x="198" y="96" width="13" height="33" rx="6.5" fill="${dark?'#0e2a23':'#234039'}"/>
+ ${circle(204.5,103,4.2,light)}${circle(204.5,112,3,'#677770')}${circle(204.5,121,3,'#677770')}`;
+ let body=`<path d="M217 8 H323V132Q323 154 345 154H526V260H345Q323 260 323 282V408H217V282Q217 260 195 260H14V154H195Q217 154 217 132Z" fill="${road}"/>
+ <g>${block}</g>
+ <g transform="translate(540 414) rotate(180)">${block}</g>
+ ${[90,270].map(rot=>`<g transform="rotate(${rot} 270 207)">${block.replaceAll('M 217 8','M 217 -49').replaceAll('M 194 8','M 194 -49').replaceAll('M 178 8','M 178 -49').replaceAll('M 267 10','M 267 -49').replaceAll('M273 10','M273 -49').replaceAll('M 226 8','M 226 -49').replaceAll('M314 8','M314 -49').replaceAll('H14','H71')}</g>`).join('')}
+ ${rect(217,390,106,148,road)}
+ ${[217,226,267,273,314,323].map(x=>line(x,392,x,540,(x===267||x===273)?divider:outline,(x===217||x===323)?2:1.5)).join('')}
+ <path d="M 33 84V25M26 42L33 25 40 42" stroke="${outline}" fill="none" stroke-width="2"/>${txt(57,43,'N',21,'en')}
+ ${txt(470,97,'T − 1 s',22,'en dim','end')}${txt(470,63,'全紅',23,'','end',600)}
+ ${line(156,292,156,424,outline,1.6)}${line(145,292,211,292,outline,1.4)}${line(145,424,211,424,outline,1.4)}
+ ${txt(138,359,'80 m',25,'en','end')}${txt(138,390,'距停止線',18,'dim','end')}
+ <rect x="276" y="405" width="35" height="19" fill="${seen?brick:'none'}" fill-opacity=".42" stroke="${brick}" stroke-width="2.3"/>
+ ${line(313,413,355,413,brick,1.6)}${txt(367,420,'上游偵測器',21,'accent','start',600)}
+ <g id="vehicle" transform="translate(293 ${seen?408:457})">
+ <rect x="-12" y="0" width="24" height="47" rx="6" fill="${brick}" stroke="${dark?'#f5eacb':'#703817'}" stroke-width="1.5"/>
+ <path d="M-10 8H10L8 16H-8ZM-8 31H8L10 38H-10Z" fill="${dark?'#3c523e':'#eed6b3'}"/>
+ ${rect(-10,2,7,2,'#fcedc8')}${rect(3,2,7,2,'#fcedc8')}${line(12,30,38,48,brick,1.5)}${txt(49,56,'北上車',22,'accent','start',600)}
+ </g>
+ ${txt(140,503,'由南往北',21,'','end')}${line(149,496,208,496,outline,1.6)}
+ `;
+ return svg(540,551,body,'全紅期間由南往北的車輛，位於停止線上游 80 公尺偵測器附近。示意圖未依比例繪製。')
+}
+function cover(i){
+ const scene=chapters[0],safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const intro=[
+ ['固定週期號誌的提前推論','控制器開始計算配時後，偵測器繼續觀察車流。'],
+ ['根據車流調整號誌','控制器依照路口的車流變化，分配南北向與東西向的綠燈秒數。'],
+ ['取樣越晚，留給計算的時間越短','太早選定配時，會漏掉剛到的車。太晚開始計算，又可能趕不上號誌切換。'],
+ ['先算好 4 種配時，再用最新車流選擇','南北向和東西向各有 2 種偵測結果。控制器先準備 4 組配時，最後再依偵測值選出 1 組。']
+ ][i];
+ const names=scene.authors.map(a=>`<li><span class="person">${safe(a.name)}</span><span class="student">${safe(a.studentId)}</span></li>`).join('');
+ return head(0,'',`<div class="cover"><div class="titleBlock">
+ <h1 id="title">${safe(scene.paperTitle)}</h1>
+ <div class="groupTitle">TrafficAgent &nbsp;·&nbsp; Group ${scene.group}</div>
+ <ul class="authors" aria-label="作者與學號">${names}</ul>
+ <div class="topic"><h2>${intro[0]}</h2><p class="leadNote">${intro[1]}</p></div></div>
+ <div class="crossing">${intersection(true,i>=3)}</div></div>`,
+ '固定週期號誌控制　｜　右圖為 SUMO 路口示意。','SUMO &nbsp; / &nbsp; AMD Kria KV260')
+}
+function encounter(i){
+ const [t,b,g]=ex.samples[i];
+ return head(1,'每輪 30 秒，扣除黃燈和全紅後，南北與東西共用 24 秒綠燈。最後 1 秒全紅，T 為下一輪的起點。',
+ `<div class="spread sampleView">
+ <div style="width:470px;margin:auto">${intersection(false,i>=2)}</div>
+ <div class="samp">
+ <div class="rowhead"><span>距週期交界</span><span>偵測值</span><span>南北綠燈</span><span>東西綠燈</span></div>
+ ${ex.samples.map(([a,v,n],j)=>`<button ${choice(i,j)}><span>${a?a+' ms':'完整觀測'}</span><span>${v}</span><span>${n} 秒</span><span>${24-n} 秒</span></button>`).join('')}
+ <div class="phase"><span>下一週期的綠燈分配</span><span style="text-align:right">${t?'T − '+t+' ms':'T'}</span></div>${split(g)}
+ <div class="caption">左位代表南北向，右位代表東西向。最後 1 秒內，偵測到車記 1，否則記 0。</div>
+ <div class="pull" style="margin-top:21px">${b==='00'?'00　兩向都沒偵測到車':'10　只有南北向偵測到車'}</div>
+ </div></div>`,
+ '這輛北上車在切換前約 17 毫秒（ms）進入偵測區。圖中車距為示意。','SUMO &nbsp; / &nbsp; Northbound traffic')
+}
+function timing(i,phase){
+ const L=[300,280,260,250][i],dur=ex.prep,slack=L-10-dur,finish=L-dur;
+ const x=t=>234+(320-t)*3.33,start=x(L),h=x(10),end=x(0),ready=x(finish);
+ let a=`${rect(h,64,end-h,222,'#f1e2c7')}
+ ${line(x(320),88,x(-25),88,'var(--soft)',1.9)}
+ ${[300,250,200,150,100,50,0].map(t=>line(x(t),80,x(t),283,t===0?'var(--green)':'var(--line)',t===0?2:1,t===0?'':'6 5')+txt(x(t),61,t===0?'T':('−'+t),22,'','middle')).join('')}
+ ${txt(8,61,'相對時間 (ms)',21,'dim')}
+ ${line(start,18,end,18,'var(--green)',1.8)}${line(start,12,start,25,'var(--green)',2)}${line(end,12,end,25,'var(--green)',2)}
+ ${rect((start+end)/2-88,0,176,34,'var(--paper)')}${txt((start+end)/2,27,`L = ${L} ms`,26,'en','middle',600)}
+ ${txt(8,160,'候選表準備',25,'','start',600)}
+ ${rect(start,128,ready-start,50,'var(--teal)')}${txt((start+ready)/2,161,'計算 4 組配時，共耗時 '+dur.toFixed(2)+' ms',24,'white','middle',600)}
+ ${line(ready,118,ready,192,'var(--brown)',3)}${line(h,92,h,291,'var(--brown)',2,'6 5')}
+ ${txt(8,246,'車流觀測',25,'','start',600)}
+ ${rect(x(320),214,h-x(320),48,'#c6d9ce')}${txt((x(320)+h)/2,245,'持續接收最新偵測',24,'','middle',600)}
+ ${circle(x(ex.lead),238,7,'var(--brown)')}${line(x(ex.lead),249,x(ex.lead)-40,301,'var(--brown)',1.8)}
+ ${txt(x(ex.lead)-51,313,'北上車進入偵測區',22,'accent','end')}
+ ${line(h,291,h,335,'var(--brown)',1.5)}${line(h,328,end,328,'var(--brown)',1.8)}${line(end,291,end,335,'var(--brown)',1.5)}
+ ${txt(end+14,336,'h = 10 ms',23,'en accent','start',600)}
+ ${txt(8,313,'觀測起點早於圖示範圍。',19,'dim')}`;
+ return head(2,'L 從開始備表算到切換，h 從最後取樣算到切換。深綠色表示備表時間，淺綠色表示持續偵測車流。',
+ `<div class="timeBox">${svg(1450,351,a,'控制器一邊計算配時，偵測器一邊記錄車流。時間軸依開發板實測的備表時間推算。')}
+ <div class="timeInfo"><strong>備表提前量 L</strong><div class="tabs">${tabs(['300 ms','280 ms','260 ms','250 ms'],i)}</div>
+ <div class="pull" style="font-size:30px">${slack>=0?'取樣前還剩':'取樣後還需'} ${Math.abs(slack).toFixed(2)} ms</div></div>
+ <p class="tip">${phase===0?"深綠色長條表示控制器正在計算下一輪可能用到的配時。":phase===1?"控制器先把 4 種偵測值對應的配時存入候選表。":phase===2?"棕色圓點表示這輛北上車進入偵測區。虛線是倒數 10 毫秒的最後取樣點。":`取樣前共 <strong>${L} − 10 = ${L-10} ms</strong>。扣除 267.43 ms，${slack>=0?'剩下':'還差'} <strong>${Math.abs(slack).toFixed(2)} ms</strong>。${finish<0?'這張表要到切換後才會算完。':slack<0?'偵測值會先到，需要暫存至表格就緒。':'這張表能在最後取樣前備妥。'}`}</p></div>`,
+ '時間軸依這筆車流資料在開發板上的實測結果推算。取樣前可用時間為 L 減去 h。','Timing &nbsp; / &nbsp; L − h')
+}
+function candidates(i,mask){
+ const code=i.toString(2).padStart(2,'0'),cost=mask>=4,g=mask&&!cost?[0,8,16,12][mask]:ex.plans[i];
+ const menu=[...masks,'計算成本'].map((x,j)=>`<button data-mask="${j}" class="${Math.min(mask,4)===j?'on':''}" aria-pressed="${Math.min(mask,4)===j}">${x}</button>`).join('');
+ const count= db.decisions,skip=db.skip,combos=(count-skip)*4;
+ const summary=`<div class="costRows"><span>提前確定優先配時</span><strong>${skip.toLocaleString('en-US')} 次，跳過備表</strong>
+ <span>其餘決策</span><strong>${(count-skip).toLocaleString('en-US')} 次，各算 4 組</strong>
+ <span>總計算組數</span><strong>${combos.toLocaleString('en-US')} 組</strong></div>
+ <div class="costEq">${combos.toLocaleString('en-US')} ÷ ${count.toLocaleString('en-US')} ≈ ${(combos/count).toFixed(2)} 組／次</div>
+ <div class="subtle">${mask===4?'提前確定適用優先規則，就能省下這次決策的 4 組計算。':'每次都算 4 組需 29,184 組。這批資料少算 6,212 組，候選組數減少 21.29%。'}</div>`;
+ const result=`<div class="planCode"><span class="bit">${mask?'50%':code}</span><span>${mask?'採用'+masks[mask]+'規則':'依偵測值查表'}</span></div>
+ ${split(g)}
+ <div class="caption">${mask?'這裡假設占用率達到門檻。剛才北上車的例子未達門檻。':i===2?'偵測到這輛北上車後，南北配時從 11 秒調整為 13 秒。':'表內每一列的兩向綠燈合計都是 24 秒。'}</div>
+ <div class="divider"></div><div class="copy">${mask?'如果已能確定適用優先規則，就可以略過 4 組候選配時的計算。':'只改變最後 1 秒的 2 個偵測位元。先前的排隊估計與車流紀錄保持不變。'}</div>`;
+ return head(3,'左表沿用剛才的車流資料。右側另示範高占用率時的優先配時。',`
+ <div class="spread planView">
+ <div class="plan"><div class="kicker">下一輪的候選配時表</div>
+ <div class="rowhead"><span>索引</span><span>末秒偵測</span><span>南北</span><span>東西</span></div>
+ ${ex.plans.map((v,j)=>`<button ${choice(mask?-1:i,j)}><span>${j.toString(2).padStart(2,'0')}</span><span>${signals[j]}</span><span>${v} 秒</span><span>${24-v} 秒</span></button>`).join('')}
+ <div class="caption">索引就是 2 個偵測位元。左位看南北向，右位看東西向。</div>
+ </div><div class="planInput left-rule">
+ <div class="kicker">${cost?'7,296 次決策需要預先計算的配時組數':'占用率是偵測區有車的時間比例。優先門檻為 50%。'}</div>
+ <div class="tabs">${menu}</div><div class="divider"></div>${cost?summary:result}
+ </div></div>`,
+ cost?'計算成本以候選配時的組數表示，基準為每次決策都計算 4 組。':'每個週期都會依新的車流狀態重新準備候選表。',cost?'Computation &nbsp; / &nbsp; n = 7,296':'Candidate selection &nbsp; / &nbsp; 2 bits')
+}
+function cutoffs(i){
+ const [t,n,p]=db.cutoffs[i];
+ return head(4,'48 組隨機車流 × 4 種需求 × 2 種路口方向 × 19 次決策，共 7,296 次。每次都與相同車流下的完整觀測配時相比。',
+ `<div class="spread cutView">
+ <div class="cut"><div class="rowhead"><span>截點 h</span><span>配時不同的狀態</span><span>筆數</span><span>差異率</span></div>
+ ${db.cutoffs.map(([a,b,c],j)=>`<button ${choice(i,j)}><span>${a} ms</span><span class="bar"><i style="--w:${100*b/550}%"></i></span><span>${b}</span><span>${c.toFixed(3)}%</span></button>`).join('')}
+ </div><div class="left-rule copy">
+ <div class="kicker">當觀測到 T 前 ${t} ms 為止</div>
+ <div class="pull">有 ${n} 次配時不同，<br>占全部狀態的 ${p.toFixed(3)}%。</div>
+ <div class="divider"></div>
+ <p>從 300 ms 延後到 10 ms 才停止觀測，差異從 335 筆降至 7 筆。</p>
+ <p class="sidenote">完整觀測會記錄到週期結束。差異率越低，表示取樣得到的配時越接近這個基準。</p>
+ </div></div>`,
+ 'SUMO 車流模擬。各次比較只改變最後取樣時間，車流與偵測紀錄保持不變。','Matched states &nbsp; / &nbsp; n = 7,296')
+}
+const methods=['取樣後才算','先算 1 組再核對','先備好 4 組配時'];
+function bench(i){
+ const before=['等候最新資料','倒數 20 ms 先算 00','先算好 00、01、10、11'];
+ const after=['開始計算 10 的配時','等第 1 組算完，再重算','查表選出 10 的配時'];
+ const note=[
+ ['剩下 10 ms 可用','取樣後才開始算，得到南北 13 秒、東西 11 秒。等到寫入時，已經超過 10 毫秒的期限。'],
+ ['從 00 變成 10','取樣時，原先預計給南北 11 秒的那一組還沒算完。等算完，又得根據新資料改算南北 13 秒。'],
+ ['讀到 10，選南北 13 秒','這筆資料提前花了 '+ex.prep.toFixed(2)+' ms 備表。取樣後只需 1 個 clock cycle，約 20.73 奈秒，就能把南北 13 秒、東西 11 秒寫入暫存器。']
+ ][i];
+ return head(5,'KV260 開發板實測。沿用北上車的例子，從倒數 10 毫秒取樣，計時到配時寫入板上暫存器。',`
+ <div class="measure single"><div class="rowhead"><span>方法</span><span>最後取樣前</span><span>讀到偵測值 10 後</span><span>取樣到寫入</span><span>結果</span></div>
+ ${methods.map((m,j)=>`<button ${choice(i,j)}><span>${m}</span><span>${before[j]}</span><span>${after[j]}</span><span>${j<2?ex.post[j].toFixed(2)+' ms':'1 個 clock cycle'}</span><span class="${ex.post[j]>10?'late':'ok'}">${ex.post[j]>10?'逾時':'準時'}</span></button>`).join('')}</div>
+ <div class="resultText"><div class="pull">${note[0]}</div><p>${note[1]}</p></div>`,
+ '3 種方法都選出南北 13 秒、東西 11 秒。從最後資料可讀開始計時，到寫入暫存器為止。','KV260 &nbsp; / &nbsp; 10 ms deadline');
+}
+function batch(i){
+ const size=db.batchSize,ns=(db.bench[2][1]*1e6).toFixed(2),peak=db.bench[2][0].toFixed(2);
+ const note=[
+ ['相同配時，不同寫入時間','同一筆資料，3 種方法都算出相同的配時。差別在於寫入時間。等到取樣才開始算，有 147 筆超過 10 毫秒。'],
+ ['只算 1 組可能要重算','取樣時若偵測值已改變，原先算的配時就可能用不上。這一批有 106 筆準時，150 筆逾時。'],
+ ['取樣後只需 1 個 clock cycle','電路依偵測值查表或套用優先規則，選取到寫入只需 1 個 clock cycle，約 '+ns+' 奈秒。'],
+ ['備表花費另計','剛才那筆車流資料的備表時間為 '+ex.prep.toFixed(2)+' 毫秒。這批資料中，準備時間最長的 1 筆花了 '+peak+' 毫秒。'],
+ ['準時的前提是表已備妥','需要備表時，測試電路等候選表算完才送出最後的偵測值。這 1 個 clock cycle 只涵蓋選取和寫入。']
+ ][i];
+ return head(6,'KV260 開發板實測。每種方法各測 256 筆，最後取樣後 10 毫秒內寫完就算準時。',`
+ <div class="measure batch"><div class="rowhead"><span>方法</span><span>測試筆數</span><span><i class="miniKey"></i>準時<i class="miniKey warm"></i>逾時</span><span>準時</span><span>逾時</span></div>
+ ${db.bench.map(([a,b,miss],j)=>`<button ${choice(Math.min(i,2),j)}><span>${j===2?'4 候選法<small>含占用率優先規則</small>':methods[j]}</span><span>${size}</span><span class="batchTrack" aria-hidden="true"><i style="width:${100*(size-miss)/size}%"></i><i style="width:${100*miss/size}%"></i></span><span>${size-miss} 筆</span><span>${miss} 筆</span></button>`).join('')}</div>
+ <div class="resultText"><div class="pull">${note[0]}</div><p>${note[1]}</p></div>`,
+ '4 候選法中有 '+(size-db.batchSkip)+' 筆備表，'+db.batchSkip+' 筆可直接用優先規則。準備時間與取樣後的寫入時間分開計算。','KV260 &nbsp; / &nbsp; 256 samples');
+}
+function impact(i){
+ const [cars,early,late,diff]=db.delay[0],nc=db.scenarioCounts,all=nc.reduce((m,n)=>m+n,0);
+ const rows=[['南北向綠燈',...ex.replayGreen],['這輛北上車的延誤',...ex.vehicleDelay],['全體每車平均延誤',early.toFixed(3),late.toFixed(3)]];
+ const notes=[
+ ['多了 2 秒綠燈','這輛北上車在 2 次模擬中都沒有停等。多出的綠燈可能讓後面的車通過，東西向則少了 2 秒。'],
+ ['這輛車都沒停等','綠燈長度是分給一個方向的通行時間。每輛車實際等了多久，還得看它到達的時間和前面的車隊。'],
+ ['每車平均少等約 '+Math.round(diff*1000)+' 毫秒','延誤包含停車等候和排隊進入路網的時間。這裡統計兩個方向的所有車次。'],
+ ['各情境的結果不同','晚取樣後有 118 個情境延誤減少、114 個增加，另外 152 個沒有變化。'],
+ ['配時更接近完整觀測','延誤隨車流情境有增有減。把取樣時間從倒數 300 毫秒移到 10 毫秒，與完整觀測不同的配時從 335 次降到 7 次。']
+ ][i];
+ return head(7,'用同一批車流模擬 2 次，分別在切換前 300 毫秒和 10 毫秒取樣。2 次都假設配時準時送達。',`
+ <div class="delayView"><div><h2>從這輛北上車到整個路口</h2>
+ <div class="rowhead"><span>比較項目</span><span>倒數 300 ms</span><span>倒數 10 ms</span></div>
+ ${rows.map(([name,x,y],j)=>`<button ${choice(Math.min(i,2),j)}><span>${name}</span><span>${x} 秒</span><span>${y} 秒</span></button>`).join('')}</div>
+ <div class="scenarios"><h2>晚取樣後，${all} 個情境的延誤變化</h2>
+ ${nc.map((v,j)=>`<div class="compareItem"><span>${['延誤減少','延誤增加','沒有變化'][j]}</span><span class="compareTrack" aria-hidden="true"><i style="width:${v/Math.max(...nc)*100}%;background:var(--${['teal','brown','rule'][j]})"></i></span><strong>${v} 個</strong></div>`).join('')}
+ <div class="copy">每個情境都比較南北向和東西向合計的結果。</div></div></div>
+ <div class="impactNote"><div class="pull">${notes[0]}</div><div class="copy">${notes[1]}</div></div>`,
+ 'SUMO 車流模擬，共 '+cars.toLocaleString('en-US')+' 車次。每車延誤差（早取樣減晚取樣）的 95% 信賴區間為 −6.8 至 +58.7 毫秒。','SUMO &nbsp; / &nbsp; Vehicle delay');
+}
+function endSlide(i){
+ return head(8,'',`<div class="conclusion">
+ <div><div class="byline" style="margin-bottom:32px">TrafficAgent</div>
+ <h1 id="title">將計算提前，<br><em>把決定留到最後</em></h1>
+ <div class="finalCase">這輛北上車在切換前 17 毫秒進入偵測區。<br>倒數 10 毫秒取樣，南北綠燈從 11 秒增至 13 秒。
+ ${split(13)}
+ </div></div>
+ <div><div class="summary ${i===0?'active':'muted'}"><h2>多保留 290 毫秒的車流資訊</h2>將取樣時間從倒數 300 毫秒延後到 10 毫秒，與完整觀測不同的配時從 335 次降到 7 次。</div>
+ <div class="summary ${i===1?'active':'muted'}"><h2>每次平均預先計算 3.15 組配時</h2>備表完成後，從取樣到寫入暫存器只需 1 個 clock cycle，約 20.73 奈秒。</div>
+ <div class="summary ${i===2?'active':'muted'}"><h2>Future Work　功耗與多路口控制</h2>比較啟用優先規則前後的動態功耗，測試 1 顆處理器能同時控制幾個路口。</div>
+ </div></div>`,'後續將從感測器收到車流訊號開始計時，量到實際燈號切換為止。','TrafficAgent &nbsp; / &nbsp; Group 13');
+}
+const scenes=[cover,encounter,timing,candidates,cutoffs,bench,batch,impact,endSlide];
+const cues=[chapters[0].marks.map((sec,n)=>[sec,n]),[[0,0],[42,1],[61,2],[71,3]],[[0,0],[12,0,1],[27,0,2],[51,0,3]],[[0,0],[17,1],[22,3],[27,2,2],[49,2,4],[62,2,5]],[[0,1],[55,4],[60,7]],[[0,0],[32,1],[53,2]],[[0,0],[33,1],[46,2],[57,3],[72,4]],[[0,1],[12,0],[24,1],[36,2],[52,3],[64,4]],[[0,0],[19,1],[29,2]]];
+const defaults=[0,0,0,0,1,0,0,1,0],counts=[4,4,4,4,8,3,5,5,3];
+let time=0,scene=-1,step=0,mask=0,playing=false,start=0,clean=false,mode='',prompter=null,lastPrompt='',lastCue=-1,msgID;
+const bound=(a,lo,hi)=>Math.max(lo,Math.min(hi,a));
+function announce(t){$('notice').textContent=t;$('notice').classList.add('visible');clearTimeout(msgID);msgID=setTimeout(()=>$('notice').classList.remove('visible'),2600)}
+function repaint(){
+ const which=view.dataset.scene;
+ const previous=view.querySelector('#vehicle')?.getAttribute('transform');
+ const widths=Array.from(view.querySelectorAll('.split span'),n=>n.style.width);
+ view.dataset.scene=String(scene);view.dataset.index=String(step);
+ stage.classList.toggle('dark',scene===0||scene===8);
+ view.innerHTML=scenes[scene](step,mask);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || !view.animate)return;
+ if(which!==String(scene)){
+   view.animate([{opacity:.5},{opacity:1}],{duration:220,easing:'ease-out'});
+   return;
+ }
+ const car=view.querySelector('#vehicle');
+ if(previous&&car&&previous!==car.getAttribute('transform')){
+   car.animate([{transform:'translate(293px,'+(step>=2?457:408)+'px)'},{transform:'translate(293px,'+(step>=2?408:457)+'px)'}],{duration:520,easing:'ease-in-out'});
+ }
+ view.querySelectorAll('.split span').forEach((n,j)=>{
+   if(widths[j]&&widths[j]!==n.style.width)n.animate([{width:widths[j]},{width:n.style.width}],{duration:510,easing:'ease-in-out'});
+ });
+
+}
+function hide(h){
+ clean=h;stage.classList.toggle('clean',h);bar.inert=h;
+ if(h)panel('');
+}
+function refresh(force=false){
+ const idx=chapters.findIndex(c=>time<c.end),j=idx<0?8:idx,diff=j!==scene;
+ if(diff){scene=j;mask=0;step=defaults[j];lastCue=-1}
+ const offset=time-chapters[j].start;
+ const ci=cues[j].reduce((p,v,k)=>v[0]<=offset?k:p,0);
+ let changed=false;
+ if((playing||force)&&ci!==lastCue){const [,v,m=0]=cues[j][ci];changed=v!==step||m!==mask;step=v;mask=m;lastCue=ci}
+ if(diff||changed||force)repaint();
+ if(diff&&mode)panel(mode);
+ $('timer').textContent=fmt(time)+' / '+fmt(total);$('seek').value=time;
+ $('fill').style.width=(time/total*100)+'%';
+ $('prev').disabled=scene===0;$('next').disabled=scene===8;
+ const l=playing?'暫停':time>=total?'重播':time===0?'播放 '+fmt(total):'自動播放';
+ if($('play').dataset.state!==l){$('play').dataset.state=l;$('play').innerHTML=icon(playing?'pause':'play',l)}
+ updatePrompt();
+}
+function pause(){playing=false;refresh()}
+function jump(j){
+ if(j<0||j>8)return;
+ playing=false;scene=-1;time=chapters[j].start;refresh();
+}
+function scrub(t){
+ playing=false;time=bound(t,0,total);lastCue=-1;refresh(true)
+}
+function play(){
+ if(playing){pause();hide(false);return}
+ if(time>=total){time=0;scene=-1}
+ lastCue=-1;start=performance.now()-1000*time;playing=true;hide(true);refresh(true)
+}
+function tick(){
+ if(!playing)return;
+ time=Math.min(total,(performance.now()-start)/1000);
+ if(time>=total)playing=false;
+ refresh();
+}
+function move(i,override=null){
+ if(counts[scene]===1)return;
+ if(override!=null)mask=override;else if(scene===2)mask=3;else if(scene===3&&mask>=4)mask=0;
+ step=bound(i,0,counts[scene]-1);repaint();updatePrompt();
+}
+function panel(k){
+ mode=k;$('panel').hidden=!k;
+ if(!k)return;
+ $('panelTitle').textContent=k==='notes'?chapters[scene].range:'場景目錄與快速鍵';
+ $('detach').hidden=k!=='notes';
+ $('panelBody').innerHTML=k==='notes'?`<h3>${chapters[scene].title}</h3><div id="prose">${chapters[scene].script}</div>`:
+ `<div id="toc">${chapters.map((c,j)=>`<button class="${j===scene?'on':''}" data-goto="${j}"><span>${fmt(c.start)}</span>${c.title}</button>`).join('')}</div>
+ <div class="shortcuts">← → 換場　 ↑ ↓ 調整選項　 1–9 指定場景<br>空白鍵 自動播放／暫停　 R 回到開頭<br>F 全螢幕　H 隱藏或顯示操作列　N 講稿<br>P 獨立講稿　M 目錄　點底部也可顯示操作列</div>`;
+ $('panel').scrollTop=0;
+}
+function toggle(k){if(clean)hide(false);panel(mode===k?'':k)}
+function updatePrompt(){
+ if(!prompter||prompter.closed)return;
+ const d=prompter.document,c=chapters[scene];
+ if(!d.getElementById('stamp'))return;
+ d.getElementById('stamp').textContent=(playing?'播放中　':'已暫停　')+fmt(time)+' / '+fmt(total)+'　　本段還有 '+Math.ceil(c.end-time)+' 秒';
+ const at=time-c.start;
+ const index=(c.marks||[0]).reduce((r,v,k)=>v<=at?k:r,0);
+ const key=scene+'/'+playing+'/'+index;
+ if(lastPrompt===key)return;
+ lastPrompt=key;
+ if(d.body.dataset.scene!==String(scene)){
+   d.body.dataset.scene=String(scene);d.getElementById('words').scrollTop=0;
+   d.getElementById('index').textContent=c.range+'　 '+c.title;
+   const words=d.getElementById('words');
+   words.replaceChildren(...c.script.split(/\n\s*\n/).map(text=>{const para=d.createElement('p');para.textContent=text;return para}));
+   d.getElementById('nextcue').textContent=scene<8?'下一場　'+chapters[scene+1].title:'結束後停在本頁。';
+ }
+ const words=d.getElementById('words');
+ const parts=Array.from(words.children);
+ parts.forEach((item,j)=>item.classList.toggle('now',j===index));
+ const cur=parts[index];
+ if(cur){
+   const top=cur.getBoundingClientRect().top-words.getBoundingClientRect().top;
+   if(top<0||top+cur.offsetHeight>words.clientHeight-5)words.scrollTop+=top-10;
+ }
+ d.getElementById('play').textContent=playing?'暫停':'播放';
+}
+function pop(){
+ if(prompter&&!prompter.closed){prompter.focus();return}
+ prompter=window.open('','_blank','popup,width=710,height=830');
+ if(!prompter){hide(false);panel('notes');announce('請允許此頁開啟彈出視窗，或使用內嵌講稿。');return}
+ const d=prompter.document;lastPrompt='';d.open();
+ d.write(`<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><title>TrafficAgent　中文講稿</title><style>*{box-sizing:border-box}body{padding:24px;margin:0;height:100vh;display:flex;flex-direction:column;gap:14px;font:19px/1.55 "Microsoft JhengHei","PingFang TC",sans-serif;color:#153c32;background:#f8f6ed}b{font-size:22px}#words{overflow:auto;font-size:23px;flex:1;padding-right:9px;overscroll-behavior:contain}#words p{margin:0 0 .65em;padding:0 .25em 0 .56em;border-left:3px solid transparent}#words p.now{border-left-color:#8a481d;background:#e9ecdf}footer{border-top:1px solid #98afa3;padding-top:10px;font-size:17px;color:#4f665c}button{font:inherit;background:none;border:1px solid #153c32;color:#153c32;padding:5px 13px;margin-right:5px;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px}#stamp{color:#7e4b22;font-weight:bold}</style><body><span id="stamp"></span><b id="index"></b><div id="words"></div><footer id="nextcue"></footer><nav><button id="prev">上一場</button><button id="play">播放</button><button id="next">下一場</button><button id="sm">字−</button><button id="lg">字＋</button></nav></body></html>`);d.close();
+ for(const b of ['prev','play','next'])d.getElementById(b).onclick=()=>$(b).click();
+ let size=23;
+ for(const [name,delta] of [['sm',-2],['lg',2]])d.getElementById(name).onclick=()=>d.getElementById('words').style.fontSize=(size=bound(size+delta,16,45))+'px';
+ prompter.addEventListener('keydown',ev=>{if(ev.key!=='p'&&ev.key!=='P')keys(ev)});
+ panel('');updatePrompt()
+}
+async function fullscreen(){
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)
+ }catch{hide(false);announce('請使用瀏覽器的全螢幕功能。')}
+}
+function keys(e){
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+ const k=e.key.toLowerCase();
+ if((k===' '||k==='enter')&&e.target.localName==='button'&&e.target.matches(':focus-visible')&&e.target.ownerDocument===document&&!clean&&k==='enter')return;
+ if(e.repeat&&[' ','p','h','n','m','f','r'].includes(k))return;
+ const ops={' ':play,'arrowleft':()=>jump(scene-1),'arrowright':()=>jump(scene+1),'arrowup':()=>move(step-1),'arrowdown':()=>move(step+1),'p':pop,'n':()=>toggle('notes'),'m':()=>toggle('menu'),'h':()=>hide(!clean),'f':fullscreen,'r':()=>{jump(0);hide(false);panel('')},'escape':()=>{panel('');hide(false)}};
+ if(ops[k]){e.preventDefault();ops[k]()}else if(/^[1-9]$/.test(k)){e.preventDefault();jump(Number(k)-1);panel('')}
+}
+for(const [id,fn] of Object.entries({menu:()=>toggle('menu'),prev:()=>jump(scene-1),next:()=>jump(scene+1),play,notes:()=>toggle('notes'),hide:()=>hide(true),reveal:()=>hide(false),full:fullscreen,restart:()=>{jump(0);panel('')},close:()=>panel(''),detach:pop}))$(id).onclick=fn;
+$('seek').oninput=e=>scrub(Number(e.target.value));
+$('rail').insertAdjacentHTML('beforeend',chapters.slice(1).map(c=>`<i style="left:${c.start*100/total}%"></i>`).join(''));
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-step],[data-mask],[data-goto]');
+ if(!btn)return;
+ if(btn.dataset.goto!=null){jump(+btn.dataset.goto);panel('')}
+ else if(btn.dataset.mask!=null)move(step,+btn.dataset.mask);
+ else move(+btn.dataset.step)
+});
+document.addEventListener('keydown',keys);
+let touch=null;
+view.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+view.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.clientX,dy=t.clientY-touch.clientY;touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*2)jump(scene+(dx<0?1:-1))},{passive:true});
+window.addEventListener('pagehide',()=>{if(prompter&&!prompter.closed)prompter.close()});
+refresh();
+setInterval(tick,100);
+</script>
+</body></html>
